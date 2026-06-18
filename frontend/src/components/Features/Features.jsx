@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Layers, FileText, CheckCircle, ArrowRight, ShieldCheck, Zap, Scale, BarChart3, Clock, Wallet } from 'lucide-react';
+import { Layers, FileText, CheckCircle, ArrowRight, ShieldCheck, Zap, Scale, BarChart3, Clock, Wallet, Terminal, Network, UserCheck, ShieldAlert } from 'lucide-react';
 import './Features.css';
 
 export default function Features() {
   const [activeTab, setActiveTab] = useState(0);
   const [isPlatformAction, setIsPlatformAction] = useState(true);
+  const autoPlayRef = useRef(null);
 
   const segments = [
     { 
@@ -14,7 +15,9 @@ export default function Features() {
       desc: 'Convert structural lookups automatically with dynamic questionnaire forms that pass clearance logs directly into active databases.',
       icon: <Scale className="tab-embed-icon" />,
       bullets: ['Automated milestone checking metrics', 'Seamless customer data mapping'],
-      mockType: 'form'
+      mockType: 'form',
+      themeColor: 'from-emerald-500 to-teal-600',
+      glowColor: 'rgba(16, 185, 129, 0.15)'
     },
     { 
       title: 'Matter Management', 
@@ -22,7 +25,9 @@ export default function Features() {
       desc: 'Maintain a single pane of glass workflow for litigation life cycles, compliance frameworks, and cross-entity file connections.',
       icon: <Layers className="tab-embed-icon" />,
       bullets: ['Predictive phase progression gauges', 'Asynchronous timeline logging updates'],
-      mockType: 'timeline'
+      mockType: 'timeline',
+      themeColor: 'from-blue-600 to-indigo-600',
+      glowColor: 'rgba(37, 99, 235, 0.15)'
     },
     { 
       title: 'Document AI', 
@@ -30,7 +35,9 @@ export default function Features() {
       desc: 'Draft structural complex agreements seamlessly, compile conditional attachments, and manage verification protocols instantly.',
       icon: <FileText className="tab-embed-icon" />,
       bullets: ['Native digital signature token arrays', 'Conditional clauses clause generator'],
-      mockType: 'docs'
+      mockType: 'docs',
+      themeColor: 'from-purple-600 to-pink-600',
+      glowColor: 'rgba(147, 51, 234, 0.15)'
     },
     { 
       title: 'Time & Invoicing', 
@@ -38,7 +45,9 @@ export default function Features() {
       desc: 'Transform operational minutes into automated ledger files directly matching target parameters without invoicing friction.',
       icon: <Clock className="tab-embed-icon" />,
       bullets: ['LEDES standard file output loops', 'Dynamic tiered rate allocation rules'],
-      mockType: 'chart'
+      mockType: 'chart',
+      themeColor: 'from-amber-500 to-orange-600',
+      glowColor: 'rgba(245, 158, 11, 0.15)'
     },
     { 
       title: 'Spend Analytics', 
@@ -46,16 +55,51 @@ export default function Features() {
       desc: 'Track third-party legal retainers, validate automated cap triggers, and eliminate processing waste natively.',
       icon: <Wallet className="tab-embed-icon" />,
       bullets: ['Vendor rate threshold monitors', 'Predictive exposure allocation layers'],
-      mockType: 'metrics'
+      mockType: 'metrics',
+      themeColor: 'from-cyan-500 to-blue-600',
+      glowColor: 'rgba(6, 182, 212, 0.15)'
     }
   ];
+
+  useEffect(() => {
+    startAutoPlay();
+    return () => stopAutoPlay();
+  }, [activeTab]);
+
+  const startAutoPlay = () => {
+    stopAutoPlay();
+    autoPlayRef.current = setInterval(() => {
+      setActiveTab((prevTab) => (prevTab + 1) % segments.length);
+    }, 5500); 
+  };
+
+  const stopAutoPlay = () => {
+    if (autoPlayRef.current) clearInterval(autoPlayRef.current);
+  };
+
+  const handleTabClick = (idx) => {
+    stopAutoPlay();
+    setActiveTab(idx);
+  };
 
   return (
     <div className="features-wrapper">
       
-      {/* Blueprint Dark Header Band */}
+      {/* Premium Multi-Layered Dark Grid Section */}
       <section className="dark-grid-strip">
         <div className="grid-overlay" />
+        <div className="neon-glow-center" />
+        <div className="neon-glow-indigo" />
+        
+        <div className="strip-floating-node node-pos-left">
+          <Terminal className="w-4 h-4 text-cyan-400/50" />
+          <span className="text-[10px] font-mono text-cyan-400/40">ENGINE_STATE_OK</span>
+        </div>
+        <div className="strip-floating-node node-pos-right">
+          <Network className="w-4 h-4 text-indigo-400/50" />
+          <span className="text-[10px] font-mono text-indigo-400/40">MATRIX_SYNC_TRUE</span>
+        </div>
+
         <div className="strip-content">
           <motion.h2 
             initial={{ opacity: 0, y: 15 }}
@@ -63,11 +107,10 @@ export default function Features() {
             viewport={{ once: true }}
             className="strip-heading"
           >
-            Trade in your <span className="strikethrough text-slate-500">system of record</span> <br />
+            Trade in your <span className="strikethrough text-slate-600">system of record</span> <br />
             for a <span className="underline-accent">platform of action</span>.
           </motion.h2>
           
-          {/* Enhanced Ultra-Premium Switch Layout */}
           <div className="toggle-badge-dock" onClick={() => setIsPlatformAction(!isPlatformAction)}>
             <div className="toggle-track-container">
               <motion.div 
@@ -82,7 +125,7 @@ export default function Features() {
         </div>
       </section>
 
-      {/* Main Core Features Tab Deck Layout View */}
+      {/* Main Core Features Tab Section */}
       <section className="core-features-deck">
         <div className="deck-container">
           <div className="deck-header-text">
@@ -92,50 +135,63 @@ export default function Features() {
             </h3>
           </div>
 
-          {/* Sub Tab Navigation Horizontal Chip Scroll Track */}
+          {/* Upgraded High-Contrast Navigation Track */}
           <div className="features-tab-bar-scroller">
             <div className="features-tab-bar">
               {segments.map((item, idx) => (
                 <button 
                   key={idx}
-                  onClick={() => setActiveTab(idx)}
+                  onClick={() => handleTabClick(idx)}
                   className={`tab-btn-pill ${activeTab === idx ? 'tab-active' : 'tab-inactive'}`}
+                  style={{ '--active-accent': activeTab === idx ? 'rgba(37,99,235,0.05)' : 'transparent' }}
                 >
-                  {item.icon}
-                  <span>{item.title}</span>
+                  <div className={`tab-icon-frame ${activeTab === idx ? 'text-blue-600' : 'text-slate-400'}`}>
+                    {item.icon}
+                  </div>
+                  <span className="tab-title-string">{item.title}</span>
+                  
+                  {activeTab === idx && (
+                    <motion.div 
+                      className={`tab-progress-line bg-gradient-to-r ${item.themeColor}`}
+                      initial={{ width: "0%" }}
+                      animate={{ width: "100%" }}
+                      transition={{ duration: 5.5, ease: "linear" }}
+                    />
+                  )}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Active Canvas Frame Card View Block */}
-          <div className="active-card-frame">
+          {/* Active Dynamic Interface Showcase Area */}
+          <div className="active-card-frame" style={{ '--dynamic-glow': segments[activeTab].glowColor }}>
             <div className="card-frame-grid">
               
+              {/* Left Column: Descriptive Text Parameters */}
               <div className="card-text-panel">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeTab}
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 0, x: -24 }}
                     animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 20 }}
-                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    exit={{ opacity: 0, x: 24 }}
+                    transition={{ duration: 0.35, ease: "easeInOut" }}
                     className="space-y-6"
                   >
-                    <span className="panel-tagline-text">{segments[activeTab].tagline}</span>
-                    <h4 className="panel-main-title">{segments[activeTab].title}</h4>
-                    <p className="panel-desc-para">{segments[activeTab].desc}</p>
+                    <span className="panel-tagline-text uppercase tracking-widest text-[11px] font-extrabold text-blue-600">{segments[activeTab].tagline}</span>
+                    <h4 className="panel-main-title text-3xl font-black text-slate-900 tracking-tight">{segments[activeTab].title}</h4>
+                    <p className="panel-desc-para text-slate-600 text-[15px] leading-relaxed font-medium">{segments[activeTab].desc}</p>
                     
-                    <ul className="panel-bullet-list">
+                    <ul className="panel-bullet-list space-y-3.5 pt-2">
                       {segments[activeTab].bullets.map((b, bIdx) => (
                         <motion.li 
-                          initial={{ opacity: 0, y: 5 }}
+                          initial={{ opacity: 0, y: 8 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: bIdx * 0.1 }}
+                          transition={{ delay: bIdx * 0.12 }}
                           key={bIdx} 
-                          className="bullet-item"
+                          className="bullet-item flex items-center gap-3 text-sm font-bold text-slate-800"
                         >
-                          <CheckCircle className="bullet-check-icon" />
+                          <CheckCircle className="bullet-check-icon w-5 h-5 text-emerald-500 shrink-0" />
                           <span>{b}</span>
                         </motion.li>
                       ))}
@@ -144,7 +200,7 @@ export default function Features() {
                 </AnimatePresence>
               </div>
 
-              {/* Upgraded Premium Floating Canvas Visualizer Frame */}
+              {/* Right Column: Upgraded Colorful Live Graphical Sandbox */}
               <div className="card-media-panel">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -152,84 +208,120 @@ export default function Features() {
                     initial={{ opacity: 0, scale: 0.97, y: 15 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.97, y: -15 }}
-                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.4 }}
                     className="media-frame-container"
                   >
                     <div className="dashboard-mock-window">
                       <div className="mock-window-header">
                         <div className="mock-dots">
-                          <span className="dot bg-slate-300" />
-                          <span className="dot bg-slate-300" />
-                          <span className="dot bg-slate-300" />
+                          <span className="dot bg-red-400" />
+                          <span className="dot bg-amber-400" />
+                          <span className="dot bg-emerald-400" />
                         </div>
                         <div className="mock-search-bar">techcrm://network-node/{segments[activeTab].title.toLowerCase().replace(" ", "-")}</div>
                       </div>
 
                       <div className="mock-window-body">
+                        
+                        {/* 🟢 Intake Management: Active Form Interface */}
                         {segments[activeTab].mockType === 'form' && (
-                          <div className="mock-inner-animate space-y-3.5">
-                            <div className="h-6 bg-slate-100 rounded-md w-1/4" />
-                            <div className="h-10 bg-slate-50 border border-slate-100 rounded-xl w-full" />
-                            <div className="h-10 bg-slate-50 border border-slate-100 rounded-xl w-full" />
-                            <div className="h-10 bg-slate-50 border border-slate-100 rounded-xl w-4/5" />
-                          </div>
+                          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 text-left w-full">
+                            <div className="flex items-center gap-2.5 bg-emerald-50 border border-emerald-100 p-3 rounded-xl">
+                              <UserCheck className="w-5 h-5 text-emerald-600" />
+                              <div>
+                                <span className="text-xs font-black text-slate-800 block">Lead Validation Target Locked</span>
+                                <span className="text-[10px] text-emerald-700 font-semibold">Dynamic questionnaires validated securely</span>
+                              </div>
+                            </div>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="h-10 bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] font-bold text-slate-400">Client: A. Ramirez</div>
+                              <div className="h-10 bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] font-bold text-slate-400">Class Action Type</div>
+                            </div>
+                            <div className="h-10 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center text-white text-xs font-bold shadow-md">Execute Ingestion Sequence</div>
+                          </motion.div>
                         )}
 
+                        {/* 🔵 Matter Management: Live Pipeline Discovery Track */}
                         {segments[activeTab].mockType === 'timeline' && (
-                          <div className="mock-inner-animate space-y-5 relative py-2">
-                            <div className="absolute left-[23px] top-4 bottom-4 w-0.5 bg-slate-100" />
-                            {['Lead Extraction System', 'Automated Conflict Validation', 'Matter Profile Dispatched'].map((t, i) => (
-                              <div key={i} className="flex items-center gap-4 pl-4">
-                                <div className="w-4 h-4 rounded-full bg-blue-600 ring-4 ring-blue-50 z-10" />
-                                <div className="h-9 bg-slate-50 rounded-xl flex-1 text-xs font-semibold text-slate-700 flex items-center px-4 border border-slate-100/70 shadow-2xs">{t}</div>
+                          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 relative py-2 w-full text-left">
+                            <div className="absolute left-[23px] top-4 bottom-4 w-0.5 bg-blue-100" />
+                            {[
+                              { label: 'Ingestion Parsing Layer', active: true, desc: 'Structured matrix conversion logs verified' },
+                              { label: 'Conflict Verification Array', active: true, desc: '0 matching entities located across active nodes' },
+                              { label: 'Matter Node Generation', active: false, desc: 'Awaiting deployment execution signatures' }
+                            ].map((step, i) => (
+                              <div key={i} className="flex items-start gap-4 pl-4 relative">
+                                <div className={`w-4 h-4 rounded-full mt-1.5 z-10 ring-4 ${step.active ? 'bg-blue-600 ring-blue-100' : 'bg-slate-200 ring-slate-100'}`} />
+                                <div className="bg-slate-50 rounded-xl flex-1 p-3 border border-slate-100/70 shadow-2xs">
+                                  <h5 className="text-xs font-black text-slate-800">{step.label}</h5>
+                                  <p className="text-[10px] text-slate-400 font-medium mt-0.5">{step.desc}</p>
+                                </div>
                               </div>
                             ))}
-                          </div>
+                          </motion.div>
                         )}
 
+                        {/* 🟣 Document AI: Micro-Clause Framework */}
                         {segments[activeTab].mockType === 'docs' && (
-                          <div className="mock-inner-animate space-y-3">
-                            <div className="h-3.5 bg-slate-200 rounded w-2/3" />
-                            <div className="h-3.5 bg-slate-100 rounded w-5/6" />
-                            <div className="h-12 bg-emerald-500/5 border border-emerald-500/15 rounded-xl p-4 flex items-center justify-between text-emerald-800 font-bold text-xs mt-6 shadow-2xs">
+                          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3.5 text-left w-full">
+                            <div className="border border-purple-100 bg-purple-50/40 p-3.5 rounded-xl space-y-2">
+                              <div className="h-3 bg-purple-200 rounded w-1/3" />
+                              <div className="h-2.5 bg-slate-200 rounded w-5/6" />
+                              <div className="h-2.5 bg-slate-100 rounded w-2/3" />
+                            </div>
+                            <div className="bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 rounded-xl p-3.5 flex items-center justify-between text-purple-900 font-bold text-xs shadow-2xs">
                               <span className="flex items-center gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
-                                Global Signatures Secured
+                                <span className="w-2 h-2 rounded-full bg-purple-600 animate-ping" />
+                                Custom Retainer Vault Sync Complete
                               </span>
-                              <span className="bg-emerald-600 text-white px-2.5 py-0.5 rounded-md text-[10px]">Vault Verified</span>
+                              <span className="bg-purple-600 text-white px-2 py-0.5 rounded-md text-[9px] uppercase tracking-wider font-black">Verified</span>
                             </div>
-                          </div>
+                          </motion.div>
                         )}
 
+                        {/* 🟡 Time & Invoicing: Real-Time Ledger Graph Charts */}
                         {segments[activeTab].mockType === 'chart' && (
-                          <div className="mock-inner-animate flex items-end gap-4 h-32 pt-4 justify-around px-4">
-                            <div className="w-10 bg-slate-100 h-1/3 rounded-t-lg transition-all" />
-                            <div className="w-10 bg-slate-100 h-2/3 rounded-t-lg transition-all" />
-                            <div className="w-10 bg-gradient-to-t from-blue-600 to-sky-400 h-full rounded-t-lg shadow-md shadow-blue-500/10" />
-                            <div className="w-10 bg-slate-100 h-1/2 rounded-t-lg transition-all" />
-                          </div>
+                          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="w-full">
+                            <div className="flex items-end gap-3.5 h-28 justify-around px-4 border-b border-slate-100 pb-2">
+                              <motion.div initial={{ height: 0 }} animate={{ height: '40%' }} className="w-9 bg-slate-100 rounded-t-lg" />
+                              <motion.div initial={{ height: 0 }} animate={{ height: '70%' }} className="w-9 bg-slate-100 rounded-t-lg" />
+                              <motion.div initial={{ height: 0 }} animate={{ height: '100%' }} className="w-9 bg-gradient-to-t from-amber-500 to-orange-500 rounded-t-lg shadow-md shadow-orange-500/10 relative group">
+                                <span className="absolute -top-6 left-1/2 transform -translate-x-1/2 text-[9px] font-black bg-slate-900 text-white px-1.5 py-0.5 rounded">100%</span>
+                              </motion.div>
+                              <motion.div initial={{ height: 0 }} animate={{ height: '55%' }} className="w-9 bg-slate-100 rounded-t-lg" />
+                            </div>
+                            <div className="flex justify-between text-[10px] font-bold text-slate-400 mt-2 px-2 uppercase tracking-wider">
+                              <span>Q1 Log</span><span>Q2 Sync</span><span>Active Track</span><span>Projected</span>
+                            </div>
+                          </motion.div>
                         )}
 
+                        {/* 🔵 Spend Analytics: Corporate Financial Blocks */}
                         {segments[activeTab].mockType === 'metrics' && (
-                          <div className="mock-inner-animate grid grid-cols-2 gap-4">
-                            <div className="border border-slate-100 p-4 rounded-2xl bg-slate-50/60 shadow-2xs">
-                              <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">Retainer Caps</span>
-                              <span className="text-2xl font-black text-slate-800 tracking-tight mt-1 block">$14,200</span>
+                          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid grid-cols-2 gap-4 w-full text-left">
+                            <div className="border border-slate-100 p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-white shadow-2xs relative overflow-hidden group">
+                              <div className="absolute top-0 right-0 w-16 h-16 bg-cyan-500/5 rounded-bl-full pointer-events-none" />
+                              <span className="text-[10px] font-extrabold text-slate-400 block uppercase tracking-wider">Retainer Leakage Cap</span>
+                              <span className="text-2xl font-black text-slate-800 tracking-tight mt-1.5 block">$14,200</span>
+                              <span className="text-[10px] text-emerald-600 font-bold mt-1 block">✓ Within safe boundary boundaries</span>
                             </div>
-                            <div className="border border-slate-100 p-4 rounded-2xl bg-slate-50/60 shadow-2xs">
-                              <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">Leakage Index</span>
-                              <span className="text-2xl font-black text-blue-600 tracking-tight mt-1 block">0.00%</span>
+                            <div className="border border-slate-100 p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-white shadow-2xs relative overflow-hidden group">
+                              <div className="absolute top-0 right-0 w-16 h-16 bg-blue-500/5 rounded-bl-full pointer-events-none" />
+                              <span className="text-[10px] font-extrabold text-slate-400 block uppercase tracking-wider">Algorithmic Risk Index</span>
+                              <span className="text-2xl font-black text-blue-600 tracking-tight mt-1.5 block">0.00%</span>
+                              <span className="text-[10px] text-blue-500 font-bold mt-1 block">Optimal network state mapping</span>
                             </div>
-                          </div>
+                          </motion.div>
                         )}
+
                       </div>
                     </div>
 
-                    {/* Integrated Translucent Glass Overlays */}
+                    {/* Translucent Glass Overlays Footer Label */}
                     <div className="glass-card-overlay">
                       <div className="overlay-header">
-                        <Zap className="overlay-icon animate-pulse" />
-                        <span className="overlay-text">Engine Optimized</span>
+                        <Zap className="overlay-icon text-blue-600" />
+                        <span className="overlay-text font-black text-[10px] text-slate-800">AUTOMATION MATRIX ACTIVE</span>
                       </div>
                     </div>
                   </motion.div>
