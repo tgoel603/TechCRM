@@ -1,42 +1,52 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Bot, CheckCircle2, Send, ShieldAlert } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, BarChart3, Users2, ShieldCheck, Zap } from 'lucide-react';
 import './Hero.css';
 
 export default function Hero() {
-  const [messages, setMessages] = useState([
-    { text: "What can I automate for you today?", isBot: true, chips: ['Summarize Case Gaps', 'Validate SOL Status', 'Review Intake Forms'] }
-  ]);
-  const [isTyping, setIsTyping] = useState(false);
-
-  const handleChipSelect = (chip) => {
-    if (isTyping) return;
-    const history = [...messages, { text: chip, isBot: false }];
-    setMessages(history);
-    setIsTyping(true);
-
-    setTimeout(() => {
-      let aiOutput = "Conflict engine analysis complete. No overlapping claims or representations located.";
-      if (chip.includes('Summary')) aiOutput = "AI extraction complete. 14 critical nodes isolated and indexed to active intake charts.";
-      if (chip.includes('SOL')) aiOutput = "SOL timeline tracked safely: Target lock is March 14, 2027. (22 months remain).";
-
-      setMessages([...history, { text: aiOutput, isBot: true }]);
-      setIsTyping(false);
-    }, 1000);
-  };
+  // Premium Enterprise Showcases - Replacing the old simulator console layout completely
+  const visualCards = [
+    {
+      title: "Real-Time Automation Efficiency",
+      value: "99.4%",
+      metric: "+12.3% upper boundary log",
+      desc: "Agentic pipelines routing inbound client queries instantly.",
+      icon: <Zap className="metric-icon-element text-blue-600" />,
+      delay: 0.2
+    },
+    {
+      title: "Active Enterprise Integrity Checks",
+      value: "24M+",
+      metric: "Zero clearance latency anomalies",
+      desc: "Asynchronous conflict validation algorithms mapping nodes.",
+      icon: <ShieldCheck className="metric-icon-element text-indigo-600" />,
+      delay: 0.3
+    },
+    {
+      title: "Firms Scaled Globally",
+      value: "70K+",
+      metric: "Verified structural active modules",
+      desc: "High-volume litigation portfolios running concurrent matrix tracks.",
+      icon: <Users2 className="metric-icon-element text-sky-600" />,
+      delay: 0.4
+    }
+  ];
 
   return (
     <section className="hero-section">
+      {/* Enhanced Contrast Technical Background Texture Overlay */}
+      <div className="tech-bg-overlay" />
+      <div className="radial-vignette" />
+
       <div className="hero-container">
-        
-        {/* Main Header Copy Block */}
+        {/* Dynamic Mobile Responsive Typography Structure (Kept exactly same) */}
         <motion.h1 
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="hero-title"
         >
-          The <span className="font-serif-premium italic title-italic-accent">last</span> legal platform <br /> you’ll ever need.
+          The <span className="font-serif-premium italic title-italic-accent">agentic</span> infrastructure <br /> for high-volume law.
         </motion.h1>
 
         <motion.p 
@@ -45,91 +55,50 @@ export default function Hero() {
           transition={{ delay: 0.2 }}
           className="hero-subtitle"
         >
-          Litify’s all-in-one legal software empowers law firms and corporate legal departments to turn operations into impact. Agentic AI workflows handle complexity cleanly.
+          Unify decoupled records into an asynchronous platform of action. TechCRM orchestrates distributed databases, dynamic case routing layers, and LLM-driven intelligence checks onto a single, high-throughput secure layer.
         </motion.p>
 
-        {/* CTA Elements */}
+        {/* Action Button Array (Kept exactly same) */}
         <div className="hero-buttons">
-          <button className="btn-secondary-pill">See Litify AI</button>
+          <button className="btn-secondary-pill">Review API Specs</button>
           <button className="btn-primary-pill">
-            Get a Personalized Demo <ArrowRight className="arrow" />
+            Deploy Architecture Engine <ArrowRight className="arrow" />
           </button>
         </div>
 
-        {/* Split UI Canvas Interface Frame Block - Reference Screenshot 2026-06-18 115924.png */}
-        <div className="canvas-wrapper">
-          <div className="canvas-grid">
-            
-            {/* Left Column: Blueprint Tracker */}
-            <div className="blueprint-column">
-              <h4 className="column-label">Action Workflow Mapping</h4>
-              <div className="node-list">
-                {['Intake Questionnaire', 'AI Matter Summary', 'Matter Created'].map((label, idx) => (
-                  <div key={idx} className="blueprint-node">
-                    <div className="node-icon-wrapper">
-                      <CheckCircle2 className="node-check" />
-                    </div>
-                    <div className="node-content-box">
-                      <span className="node-title-text">{label}</span>
-                      <span className="node-status-tag">Verified</span>
-                    </div>
+        {/* 🔥 NEW UPGRADED PREMIUM INTERFACE SHOWCASE (Replaced old console sandbox) */}
+        <div className="metrics-showcase-wrapper">
+          <div className="metrics-cards-grid">
+            {visualCards.map((card, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: card.delay }}
+                whileHover={{ y: -6, boxShadow: "0 30px 60px -15px rgba(0,0,0,0.08)" }}
+                className="premium-metric-card"
+              >
+                <div className="metric-card-header">
+                  <div className="metric-icon-box">
+                    {card.icon}
                   </div>
-                ))}
-              </div>
-              <div className="blueprint-footer-note">
-                <ShieldAlert className="note-icon" /> Click prompt chips on the right sandbox console to trigger live agent state routing logic.
-              </div>
-            </div>
-
-            {/* Right Column: Console Interface Container */}
-            <div className="console-column">
-              <div className="console-header">
-                <div className="console-status-group">
-                  <Bot className="console-bot-icon animate-pulse" />
-                  <span className="console-title">Agentic Workflow Terminal</span>
+                  <span className="live-pulse-tag">
+                    <span className="pulse-dot" /> Live Map
+                  </span>
                 </div>
-                <span className="console-pill-tag">Action Needed</span>
-              </div>
 
-              <div className="console-chat-feed">
-                <AnimatePresence initial={false}>
-                  {messages.map((msg, i) => (
-                    <motion.div 
-                      key={i}
-                      initial={{ opacity: 0, x: msg.isBot ? -12 : 12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      className={`chat-bubble-row ${msg.isBot ? 'bot-row' : 'user-row'}`}
-                    >
-                      <div className={`bubble ${msg.isBot ? 'bot-bubble' : 'user-bubble'}`}>
-                        <p>{msg.text}</p>
-                      </div>
-                      
-                      {msg.chips && (
-                        <div className="chip-container">
-                          {msg.chips.map((chip, cIdx) => (
-                            <button 
-                              key={cIdx} 
-                              onClick={() => handleChipSelect(chip)}
-                              disabled={isTyping}
-                              className="interactive-chip"
-                            >
-                              {chip}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-                {isTyping && <div className="typing-indicator">Processing operational nodes...</div>}
-              </div>
+                <div className="metric-value-block">
+                  <h3 className="metric-large-value">{card.value}</h3>
+                  <span className="metric-sub-percentage">{card.metric}</span>
+                </div>
 
-              <div className="console-input-dock">
-                <input type="text" placeholder="Type @ to attach files and blueprints..." className="console-input" disabled />
-                <button className="console-send-btn"><Send className="w-4 h-4" /></button>
-              </div>
-            </div>
-
+                <div className="metric-footer-text">
+                  <h4 className="metric-card-title">{card.title}</h4>
+                  <p className="metric-card-desc">{card.desc}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
 

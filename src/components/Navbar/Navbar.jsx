@@ -46,9 +46,9 @@ export default function Navbar() {
           </div>
 
           <div className="nav-actions">
-            <button className="btn-login">Log In</button>
+            
             <motion.button whileTap={{ scale: 0.95 }} className="btn-demo">
-              Request Demo
+              Login
             </motion.button>
           </div>
         </div>
