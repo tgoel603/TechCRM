@@ -1,5 +1,5 @@
 .app-footer {
-  background-color: #01040f; /* Deep obsidian corporate black */
+  background-color: #2f4ec0; /* Deep obsidian corporate black */
   color: #ffffff;
   padding: 7rem 0 3.5rem 0;
   position: relative;
@@ -154,7 +154,7 @@
 .brand-pitch-text {
   margin-top: 18px;
   font-size: 14px;
-  color: #475569;
+  color: #ffffff !important;
   max-w: 24rem;
   line-height: 1.6;
   font-weight: 500;
@@ -168,14 +168,14 @@
   gap: 10px;
   background-color: rgba(16, 185, 129, 0.03);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.25);
   padding: 8px 16px;
   border-radius: 9999px;
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.8);
+  color: #ffffff !important;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -216,12 +216,14 @@
   .links-column { grid-column: span 2 / span 2; }
 }
 
+/* ⚪ ALL WHITE UPGRADE - Overrode inline class colors to maintain pure white text layout */
 .column-header-title-premium {
   font-size: 11px;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 24px;
+  color: #ffffff !important; /* 👈 Forces parent categories highlighted in edited-image.png to pure white */
 }
 
 .routes-list-premium {
@@ -229,7 +231,7 @@
   flex-direction: column;
   gap: 14px;
   font-size: 13.5px;
-  color: #64748b;
+  color: #ffffff !important;
   font-weight: 600;
 }
 
@@ -265,7 +267,7 @@
   align-items: center;
   gap: 24px;
   font-size: 12px;
-  color: #334155;
+  color: #ffffff !important;
   font-weight: 600;
 }
 
@@ -281,16 +283,18 @@
 }
 
 .copyright-string {
-  color: #1e293b;
+  color: #ffffff !important;
+  opacity: 0.8;
 }
 
 .interactive-legal-span {
+  color: #ffffff !important;
   cursor: pointer;
-  transition: color 0.2s;
+  transition: opacity 0.2s;
 }
 
 .interactive-legal-span:hover {
-  color: #ffffff;
+  opacity: 0.8;
   text-decoration: underline;
 }
 
@@ -305,7 +309,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  color: #334155;
+  color: #ffffff !important;
 }
 
 .social-vector-btn {
@@ -313,10 +317,10 @@
   border: none;
   padding: 0;
   margin: 0;
-  color: #475569;
+  color: #ffffff !important;
   cursor: pointer;
   display: flex;
-  transition: color 0.2s ease;
+  transition: transform 0.2s, color 0.2s ease;
 }
 
 .vector-icon {
@@ -328,7 +332,7 @@
 .divider-vertical-line {
   width: 1px;
   height: 20px;
-  background-color: rgba(15, 30, 61, 0.6);
+  background-color: rgba(255, 255, 255, 0.15);
 }
 
 .btn-scroll-top-premium {
@@ -336,12 +340,12 @@
   height: 36px;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #64748b;
+  color: #ffffff !important;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

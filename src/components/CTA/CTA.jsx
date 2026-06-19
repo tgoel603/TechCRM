@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, Send, PhoneCall, Terminal, Cpu, Database, Network } from 'lucide-react';
+import { X, Sparkles, Send, Terminal, Cpu, Database, Network } from 'lucide-react';
 import './CTA.css';
 
 export default function CTA() {

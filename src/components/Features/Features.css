@@ -6,12 +6,12 @@
 /* Cyberpunk Dark Strip Styles */
 .dark-grid-strip {
   position: relative;
-  background-color: #020617; 
+  background-color: #4666f0; 
   color: #ffffff;
-  padding: 2rem 1.5rem;
+  padding: 2rem 1rem;
   text-align: center;
   overflow: hidden;
-  border-bottom: 1px solid rgba(37, 99, 235, 0.12);
+  border-bottom: 1px solid rgba(14, 38, 89, 0.12);
 }
 
 .grid-overlay {
@@ -30,7 +30,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 45rem;
+  width: min(45rem, 100vw);
   height: 22rem;
   background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
   filter: blur(90px);
@@ -42,7 +42,7 @@
   position: absolute;
   bottom: -20%;
   left: 25%;
-  width: 40rem;
+  width: min(40rem, 100vw);
   height: 25rem;
   background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, transparent 65%);
   filter: blur(100px);
@@ -59,6 +59,7 @@
   border: 1px solid rgba(255, 255, 255, 0.05);
   padding: 8px 14px;
   border-radius: 12px;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   z-index: 3;
 }
@@ -87,14 +88,14 @@
 .strip-content {
   position: relative;
   z-index: 10;
-  max-w: 48rem;
+  max-width: 48rem;
   margin: 0 auto;
 }
 
 .strip-heading {
   font-size: 34px;
   font-weight: 900;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
   line-height: 1.15;
 }
 
@@ -123,9 +124,10 @@
 }
 
 .toggle-badge-dock {
-  margin-top: 3.5rem;
+  margin-top: 2.5rem;
   display: inline-flex;
   background-color: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 4px;
@@ -157,7 +159,7 @@
 
 .toggle-label-span {
   flex: 1;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: #475569;
   text-align: center;
@@ -170,9 +172,9 @@
   color: #0f172a !important;
 }
 
-/* 🔥 CORE FEATURES SECTION - Injected Soft Bluish Radial Blend Background */
+/* Core features section with soft bluish radial blend background */
 .core-features-deck {
-  padding: 6.5rem 0;
+  padding: 4.5rem 0;
   position: relative;
   /* Soft bluish layered wash vignette */
   background: radial-gradient(circle at 50% 50%, #c7dbf0 10%, #e4eaf0 40%, #ffffff 100%);
@@ -181,9 +183,9 @@
 .deck-container {
   position: relative;
   z-index: 5;
-  max-w: 80rem;
+  max-width: 80rem;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
 }
 
 .deck-header-text {
@@ -207,7 +209,7 @@
   font-size: 36px;
   font-weight: 950;
   color: #0f172a;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   margin-top: 20px;
   line-height: 1.15;
 }
@@ -227,7 +229,6 @@
   overflow-x: auto;
   padding-bottom: 12px;
   margin-bottom: 3.5rem;
-  scrollbar-width: none;
 }
 
 .features-tab-bar-scroller::-webkit-scrollbar {
@@ -236,20 +237,21 @@
 
 .features-tab-bar {
   display: flex;
-  background-color: rgba(241, 245, 249, 0.7);
+  background-color: rgba(193, 209, 255, 0.7);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(226, 232, 240, 0.8);
   padding: 6px;
   border-radius: 24px;
-  min-width: 62rem;
+  min-width: 48rem;
   margin: 0 auto;
 }
 
 .tab-btn-pill {
   position: relative;
   flex: 1;
-  padding: 16px 20px;
-  font-size: 14px;
+  padding: 14px 16px;
+  font-size: 13px;
   font-weight: 700;
   border-radius: 18px;
   border: none;
@@ -298,11 +300,12 @@
 
 /* Main Active View Card */
 .active-card-frame {
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(242, 244, 248, 0.9);
+  -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(241, 245, 249, 0.8);
-  border-radius: 40px;
-  padding: 32px;
+  border-radius: 24px;
+  padding: 20px;
   box-shadow: 0 30px 60px -15px var(--dynamic-glow, rgba(15, 23, 42, 0.03));
   transition: box-shadow 0.4s ease;
 }
@@ -344,7 +347,7 @@
 }
 
 .media-frame-container {
-  border-radius: 24px;
+  border-radius: 20px;
   overflow: hidden;
   border: 1px solid #e2e8f0;
   background-color: #ffffff;
@@ -359,11 +362,11 @@
 
 .mock-window-header {
   background-color: #f8fafc;
-  padding: 16px 24px;
+  padding: 14px 16px;
   display: flex;
   align-items: center;
   border-bottom: 1px solid #f1f5f9;
-  gap: 24px;
+  gap: 14px;
 }
 
 .mock-dots {
@@ -393,7 +396,7 @@
 }
 
 .mock-window-body {
-  padding: 36px;
+  padding: 24px;
   min-height: 240px;
   display: flex;
   align-items: center;
@@ -407,6 +410,7 @@
   bottom: 20px;
   right: 20px;
   background-color: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.6);
   padding: 12px 20px;
@@ -427,4 +431,53 @@
 
 .overlay-text {
   letter-spacing: 0.06em;
+}
+
+@media (min-width: 640px) {
+  .dark-grid-strip {
+    padding: 2rem 1.5rem;
+  }
+
+  .toggle-badge-dock {
+    margin-top: 3.5rem;
+  }
+
+  .toggle-label-span {
+    font-size: 13px;
+  }
+
+  .core-features-deck {
+    padding: 6.5rem 0;
+  }
+
+  .deck-container {
+    padding: 0 1.5rem;
+  }
+
+  .features-tab-bar {
+    min-width: 62rem;
+  }
+
+  .tab-btn-pill {
+    padding: 16px 20px;
+    font-size: 14px;
+  }
+
+  .active-card-frame {
+    border-radius: 40px;
+    padding: 32px;
+  }
+
+  .media-frame-container {
+    border-radius: 24px;
+  }
+
+  .mock-window-header {
+    padding: 16px 24px;
+    gap: 24px;
+  }
+
+  .mock-window-body {
+    padding: 36px;
+  }
 }

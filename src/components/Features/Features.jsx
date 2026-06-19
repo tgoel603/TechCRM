@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Layers, FileText, CheckCircle, ArrowRight, ShieldCheck, Zap, Scale, BarChart3, Clock, Wallet, Terminal, Network, UserCheck, ShieldAlert } from 'lucide-react';
+import { Layers, FileText, CheckCircle, ArrowRight, Zap, Scale, Clock, Wallet, Terminal, Network, UserCheck } from 'lucide-react';
 import './Features.css';
 
 export default function Features() {
@@ -62,23 +62,17 @@ export default function Features() {
   ];
 
   useEffect(() => {
-    startAutoPlay();
-    return () => stopAutoPlay();
-  }, [activeTab]);
-
-  const startAutoPlay = () => {
-    stopAutoPlay();
-    autoPlayRef.current = setInterval(() => {
+    const intervalId = setInterval(() => {
       setActiveTab((prevTab) => (prevTab + 1) % segments.length);
-    }, 5500); 
-  };
+    }, 5500);
 
-  const stopAutoPlay = () => {
-    if (autoPlayRef.current) clearInterval(autoPlayRef.current);
-  };
+    autoPlayRef.current = intervalId;
+
+    return () => clearInterval(intervalId);
+  }, [activeTab, segments.length]);
 
   const handleTabClick = (idx) => {
-    stopAutoPlay();
+    if (autoPlayRef.current) clearInterval(autoPlayRef.current);
     setActiveTab(idx);
   };
 
@@ -223,7 +217,7 @@ export default function Features() {
 
                       <div className="mock-window-body">
                         
-                        {/* 🟢 Intake Management: Active Form Interface */}
+                        {/* Intake Management: Active form interface */}
                         {segments[activeTab].mockType === 'form' && (
                           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 text-left w-full">
                             <div className="flex items-center gap-2.5 bg-emerald-50 border border-emerald-100 p-3 rounded-xl">
@@ -241,7 +235,7 @@ export default function Features() {
                           </motion.div>
                         )}
 
-                        {/* 🔵 Matter Management: Live Pipeline Discovery Track */}
+                        {/* Matter Management: Live pipeline discovery track */}
                         {segments[activeTab].mockType === 'timeline' && (
                           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 relative py-2 w-full text-left">
                             <div className="absolute left-[23px] top-4 bottom-4 w-0.5 bg-blue-100" />
@@ -261,7 +255,7 @@ export default function Features() {
                           </motion.div>
                         )}
 
-                        {/* 🟣 Document AI: Micro-Clause Framework */}
+                        {/* Document AI: Micro-clause framework */}
                         {segments[activeTab].mockType === 'docs' && (
                           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3.5 text-left w-full">
                             <div className="border border-purple-100 bg-purple-50/40 p-3.5 rounded-xl space-y-2">
@@ -279,7 +273,7 @@ export default function Features() {
                           </motion.div>
                         )}
 
-                        {/* 🟡 Time & Invoicing: Real-Time Ledger Graph Charts */}
+                        {/* Time & Invoicing: Real-time ledger graph charts */}
                         {segments[activeTab].mockType === 'chart' && (
                           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="w-full">
                             <div className="flex items-end gap-3.5 h-28 justify-around px-4 border-b border-slate-100 pb-2">
@@ -296,14 +290,14 @@ export default function Features() {
                           </motion.div>
                         )}
 
-                        {/* 🔵 Spend Analytics: Corporate Financial Blocks */}
+                        {/* Spend Analytics: Corporate financial blocks */}
                         {segments[activeTab].mockType === 'metrics' && (
                           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid grid-cols-2 gap-4 w-full text-left">
                             <div className="border border-slate-100 p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-white shadow-2xs relative overflow-hidden group">
                               <div className="absolute top-0 right-0 w-16 h-16 bg-cyan-500/5 rounded-bl-full pointer-events-none" />
                               <span className="text-[10px] font-extrabold text-slate-400 block uppercase tracking-wider">Retainer Leakage Cap</span>
                               <span className="text-2xl font-black text-slate-800 tracking-tight mt-1.5 block">$14,200</span>
-                              <span className="text-[10px] text-emerald-600 font-bold mt-1 block">✓ Within safe boundary boundaries</span>
+                              <span className="text-[10px] text-emerald-600 font-bold mt-1 block">Within safe boundaries</span>
                             </div>
                             <div className="border border-slate-100 p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-white shadow-2xs relative overflow-hidden group">
                               <div className="absolute top-0 right-0 w-16 h-16 bg-blue-500/5 rounded-bl-full pointer-events-none" />

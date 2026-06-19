@@ -9,7 +9,7 @@
 
 .announcement-bar {
   width: 100%;
-  background: linear-gradient(to right, #020617, #0b1534, #020617);
+  background: linear-gradient(to right, #1f41dc, #d0d8ee, #173eee);
   color: #ffffff;
   padding: 10px 0;
   overflow: hidden;
@@ -47,14 +47,14 @@
 }
 
 .announcement-text {
-  color: #38bdf8;
+  color: #0d173c;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .cta-link {
-  color: #93c5fd;
+  color: #03264d;
   text-decoration: underline;
   display: flex;
   align-items: center;
@@ -63,7 +63,7 @@
 }
 
 .main-nav {
-  max-w: 80rem;
+  max-width: 80rem;
   margin: 0 auto;
   padding: 0 1.5rem;
   height: 5rem;
@@ -247,6 +247,7 @@
   position: absolute;
   inset: 0;
   background-color: rgba(2, 6, 23, 0.55);
+  -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
 
@@ -407,7 +408,7 @@
   height: 38px;
   align-items: center;
   cursor: pointer;
-  user-select: none;
+  -webkit-user-select: none;
 }
 
 .role-active-bg-pill {

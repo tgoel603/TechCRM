@@ -5,7 +5,7 @@
 }
 
 .cta-inner-container {
-  max-w: 80rem;
+  max-width: 80rem;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
@@ -32,7 +32,7 @@
 .panel-content-lock {
   position: relative;
   z-index: 10;
-  max-w: 42rem;
+  max-width: 42rem;
   margin: 0 auto;
 }
 
@@ -96,6 +96,7 @@
 .btn-cta-secondary {
   width: 100%;
   background-color: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #ffffff;
@@ -130,6 +131,7 @@
   position: absolute;
   inset: 0;
   background-color: rgba(2, 6, 23, 0.6);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
 
@@ -410,7 +412,7 @@
   font-size: 14px;
   color: #64748b;
   line-height: 1.6;
-  max-w: 24rem;
+  max-width: 24rem;
   margin: 0 auto;
   font-weight: 500;
 }
