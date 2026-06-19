@@ -6,7 +6,15 @@
   z-index: 50;
   border-bottom: 1px solid #f1f5f9;
 }
+.nav-links a {
+  text-decoration: none;
+}
 
+.nav-item-active {
+  color: #2563eb !important;
+  border-bottom: 2px solid #2563eb;
+  padding-bottom: 4px;
+}
 .announcement-bar {
   width: 100%;
   background: linear-gradient(to right, #1f41dc, #d0d8ee, #173eee);
