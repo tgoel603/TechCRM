@@ -1,105 +1,197 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-// 🏛️ ALL ROADMAP, SLIDER & ENGINE ARROWS REGISTERED NATIVELY HERE
-import { Shield, Cpu, Scale, Zap, ArrowUpRight, Network, Command, Terminal, Globe, Users2, Layers, Database, ArrowLeft, ArrowRight } from 'lucide-react';
+import {
+  Shield,
+  Cpu,
+  Scale,
+  Zap,
+  ArrowUpRight,
+  Search,
+  Command,
+  Globe,
+  Users2,
+  Layers,
+  Database,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+} from 'lucide-react';
 import './AboutUs.css';
 
-export default function AboutUs() {
-  
-  const values = [
-    { num: "01", icon: <Shield className="v-ico" />, title: "Ironclad Ledger Integrity", desc: "Every telemetry signal, matter detail, and operational log is permanently authenticated across client nodes using strict TLS 1.3 standards safely." },
-    { num: "02", icon: <Cpu className="v-ico" />, title: "Agentic Network Autonomy", desc: "Moving completely past old linear database setups to live neural graph structures that map out jurisdictional overlaps automatically." },
-    { num: "03", icon: <Scale className="v-ico" />, title: "Automated Compliance Sync", desc: "Instant automated parsing of fast-changing global compliance changes to match active enterprise courtroom dynamics perfectly." },
-    { num: "04", icon: <Zap className="v-ico" />, title: "Sub-Millisecond Execution", desc: "Wiping out the operational slowdowns caused by old index tracking models through the use of lightning-fast compiled system arrays." }
-  ];
+const VALUES = [
+  {
+    num: '01',
+    icon: <Shield className="v-ico" />,
+    title: 'Audit-First Architecture',
+    desc: 'Every document view, edit, and share is written to an immutable log with user, IP, and timestamp — built for firms that get audited, not just inspected.',
+  },
+  {
+    num: '02',
+    icon: <Cpu className="v-ico" />,
+    title: 'Role-Based by Design',
+    desc: 'Attorneys, paralegals, accountants, and clients each see only what their role permits. Permissions are configured once, enforced everywhere.',
+  },
+  {
+    num: '03',
+    icon: <Scale className="v-ico" />,
+    title: 'Compliance Without the Spreadsheet',
+    desc: 'IOLTA-compliant trust ledgers and jurisdiction-aware deadline tracking replace manual reconciliation with a system that flags problems before they happen.',
+  },
+  {
+    num: '04',
+    icon: <Zap className="v-ico" />,
+    title: 'Built for Billable Time',
+    desc: 'From stopwatch time entry to auto-generated invoices, every workflow is measured against one goal: getting attorneys back to billable work faster.',
+  },
+];
 
-  // Professional Layer Spring Variants for ultra-premium entry feel
+const TICKER_STATS = [
+  { num: '7', txt: 'Core Modules in One Platform' },
+  { num: '15min', txt: 'JWT Access Token Lifetime' },
+  { num: '50MB', txt: 'Per-File Secure Upload Limit' },
+  { num: '99.9%', txt: 'Target Platform Uptime' },
+];
+
+const ROADMAP = [
+  {
+    year: '2024',
+    title: 'Core Practice Management Launch',
+    d: 'Shipped client intake, case management, document vault, and role-based access — the foundation every other module builds on.',
+    badge: 'Phase 1 — Core',
+    stats: 'Modules: 4 shipped',
+    image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
+    imageAlt: 'Legal practice management launch',
+    vector: <Database className="roadmap-luxury-infographic-vector" />,
+  },
+  {
+    year: '2025',
+    title: 'Billing, Trust Accounting & Calendar',
+    d: 'Added time tracking, automated invoicing, Stripe/Razorpay payments, and a shared calendar with statutory deadline reminders.',
+    badge: 'Phase 2–3 — Finance & Ops',
+    stats: 'Modules: 7 shipped',
+    image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80',
+    imageAlt: 'Billing and trust accounting',
+    vector: <Cpu className="roadmap-luxury-infographic-vector" />,
+  },
+  {
+    year: '2026',
+    title: 'Analytics & AI-Assisted Workflows',
+    d: 'Rolling out a custom report builder, predictive case-outcome scoring, and smart document classification across the platform.',
+    badge: 'Phase 4–5 — Intelligence',
+    stats: 'Reports: Fully configurable',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+    imageAlt: 'Analytics and AI workflows',
+    vector: <Globe className="roadmap-luxury-infographic-vector" />,
+  },
+];
+
+const TEAM = [
+  {
+    n: 'Aanya Kapoor',
+    r: 'Head of Product, Legal Ops',
+    o: 'Former Practice Manager, 40-attorney firm',
+    b: 'Shapes every workflow around how case teams actually work day to day, not how a spec sheet imagines they should.',
+    photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
+    icon: <Command className="team-abstract-mesh-icon" />,
+    bgClass: 'team-mesh-sky',
+  },
+  {
+    n: 'Daniel Osei',
+    r: 'Lead Security Architect',
+    o: 'Built RBAC systems for fintech & healthcare',
+    b: 'Owns the JWT auth flow, encryption standards, and audit logging that keep privileged case data where it belongs.',
+    photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+    icon: <Globe className="team-abstract-mesh-icon" />,
+    bgClass: 'team-mesh-royal',
+  },
+  {
+    n: 'Priya Raman',
+    r: 'Director of Client Success',
+    o: 'Onboarded 80+ law firms to legal-tech tools',
+    b: "Runs the onboarding process that gets a firm's full case history migrated and staff trained inside two weeks.",
+    photo: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80',
+    icon: <Users2 className="team-abstract-mesh-icon" />,
+    bgClass: 'team-mesh-cyan',
+  },
+];
+
+const TRUST_LOGOS = [
+  { name: 'Deloitte', img: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Deloitte_Logo.png' },
+  { name: 'KPMG', img: 'https://upload.wikimedia.org/wikipedia/commons/9/9d/KPMG_logo.svg' },
+  { name: 'PwC', img: 'https://upload.wikimedia.org/wikipedia/commons/0/05/PricewaterhouseCoopers_Logo.svg' },
+  { name: 'EY', img: 'https://upload.wikimedia.org/wikipedia/commons/3/34/EY_logo_2019.svg' },
+  { name: 'McKinsey', img: 'https://upload.wikimedia.org/wikipedia/commons/3/36/McKinsey_and_Company_logo.svg' },
+];
+
+export default function AboutUs() {
   const dynamicFadeUp = {
     hidden: { opacity: 0, y: 35, scale: 0.99 },
-    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
   };
 
   const staggerContainer = {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.12 } }
+    visible: { opacity: 1, transition: { staggerChildren: 0.12 } },
   };
 
   return (
     <div className="premium-about-canvas">
-      
-      {/* 🌌 SECTION 1: HERO BANNER TECH-GRIDS & EXTRA LUXURY GLOWS */}
-      <section className="premium-about-hero">
-        <div className="premium-about-bg-grid" />
-        <div className="premium-about-aura-glow" />
-        <div className="premium-secondary-neon-glow" />
-        <div className="premium-ambient-wave-line" />
-        
-        <div className="premium-about-container">
-          <div className="hero-split-layout">
-            <motion.div 
-              initial="hidden"
-              animate="visible"
-              variants={dynamicFadeUp}
-              className="hero-left-text"
-            >
-              <div className="hero-micro-badge">
-                <Command className="w-3.5 h-3.5 mr-1.5 animate-spin-slow" />
-                <span>SYSTEM ORIGIN MATRIX</span>
-              </div>
-              <h1 className="hero-main-title">
-                The absolute standard for <br />
-                <span className="brand-blue-accent-text-glow">high-throughput</span> enterprise legal engines.
-              </h1>
-              <p className="hero-subtitle-paragraphs">
-                Litify CRM is engineered as an elastic architectural framework that handles complex file intake parameters and secure data compilation for high-stakes law firms.
-              </p>
-              <div className="hero-btn-group-flex">
-                <button className="hero-filled-blue-btn">
-                  Explore Systems <ArrowUpRight className="w-4 h-4 ml-1.5 inline" />
-                </button>
-                <button className="hero-ghost-tech-btn">Infrastructure Specs</button>
-              </div>
-            </motion.div>
 
-            {/* Asymmetric 3D Glass Layer Node Frame */}
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.93, x: 40 }}
-              animate={{ opacity: 1, scale: 1, x: 0 }}
-              transition={{ duration: 0.9, cubicBezier: [0.16, 1, 0.3, 1] }}
-              className="hero-right-visual-frame"
-            >
-              <div className="luxury-outer-border-trail">
-                <div className="luxury-image-mockup-placeholder group">
-                  <div className="abstract-tech-crosshairs" />
-                  <div className="laser-scanner-line-simulation" />
-                  <div className="ambient-inner-radial-shimmer" />
-                  <Network className="center-floating-vector-icon" />
-                  <div className="card-overlay-telemetry-badge">
-                    <span className="telemetry-pulse-dot" /> SYSTEM_STREAM_ONLINE
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+      {/* 1. HERO BANNER */}
+      <section className="res-hero-banner about-hero-banner">
+        <div className="res-hero-bg-overlay" />
+        <div className="premium-about-container">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center-alignment hero-text-block"
+          >
+            <div className="roadmap-micro-tag-badge center-tag mb-4">
+              <Command className="w-3.5 h-3.5 mr-1.5" />
+              <span>WHO WE ARE</span>
+            </div>
+            <h1 className="hero-main-title text-center">
+              Built by people who managed cases before they wrote code for them.
+            </h1>
+            <p className="section-sub-heading-center">
+              Tech Legal CRM exists because spreadsheets, email threads, and four
+              disconnected tools were never going to scale with a growing firm.
+            </p>
+            <div className="res-search-container mt-8">
+              <Search className="search-icon" />
+              <input type="text" placeholder="Search our story, team, or platform milestones..." />
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Hero floating image cards */}
+       
+      </section>
+
+      {/* TRUST BAR */}
+      <section className="about-trust-bar-section">
+        <div className="premium-about-container">
+          <p className="trust-bar-label">Trusted by teams at</p>
+          <div className="trust-logos-row">
+            {TRUST_LOGOS.map((logo) => (
+              <img key={logo.name} src={logo.img} alt={logo.name} className="trust-logo-img" />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 📊 SECTION 2: METRIC MATRIX LEDGER TICKER */}
+      {/* 2. METRIC TICKER */}
       <section className="premium-ticker-section">
         <div className="premium-about-container">
-          <motion.div 
+          <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: true, margin: '-50px' }}
             variants={staggerContainer}
             className="ticker-grid-framework"
           >
-            {[
-              { num: "$4.2B+", txt: "Active Case Capital Verified" },
-              { num: "12M+", txt: "Secure Immutable Ledger Nodes" },
-              { num: "0.00ms", txt: "Search Response Query Latency" },
-              { num: "100%", txt: "Conflict Diagnostics Precision" }
-            ].map((stat, i) => (
+            {TICKER_STATS.map((stat, i) => (
               <motion.div variants={dynamicFadeUp} key={i} className="ticker-card-cell">
                 <div className="ticker-interior-box">
                   <h2 className="ticker-giant-number">{stat.num}</h2>
@@ -112,297 +204,322 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* 🏛️ SECTION 3: CORE PLATFORM THESIS STATEMENT */}
+      {/* 3. THESIS STATEMENT — with image */}
       <section className="premium-thesis-section">
         <div className="premium-about-container">
-          <motion.div 
+          <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: '-100px' }}
             variants={dynamicFadeUp}
             className="thesis-split-grid"
           >
             <div className="thesis-left-header">
-              <div className="thesis-caps-badge">THE ARCHITECTURE DILEMMA</div>
-              <h2 className="thesis-main-heading">Why standard database structures introduce operational latency.</h2>
+              <div className="thesis-caps-badge">THE PROBLEM WE SAW</div>
+              <h2 className="thesis-main-heading">
+                Most firms run on four tools that were never built to talk to each other.
+              </h2>
+              {/* Thesis image */}
+              <div className="thesis-image-frame">
+                <img
+                  src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80"
+                  alt="Team collaboration in a law firm"
+                />
+                <div className="thesis-img-caption">
+                  <span>Real firms. Real workflows.</span>
+                </div>
+              </div>
             </div>
             <div className="thesis-right-description">
               <div className="thesis-quote-border-bracket" />
               <p className="thesis-heavy-p">
-                Traditional CRM architecture treats high-stakes case profiles as static rows. When ingestion demand scales across thousands of data points, these rigid rows fail to sync properly.
+                A client's intake form lives in one inbox, their documents in a shared
+                drive, their invoices in accounting software, and their hearing dates
+                in someone's personal calendar. Nothing updates the others.
               </p>
               <p className="thesis-light-p">
-                Our alternative is a completely active, multi-tenant network graph layer that anticipates file distribution pathways, invoice processing parameters, and audit-ready legal nodes natively.
+                We built one system of record instead — client, case, document, and
+                invoice all tied together, so a status change in one place is visible
+                everywhere it matters, to exactly the people who should see it.
               </p>
+
+              {/* Feature image grid */}
+              <div className="thesis-mini-image-grid">
+                <div className="thesis-mini-img-card">
+                  <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
+                    alt="Secure document handling"
+                  />
+                  <span>Document Vault</span>
+                </div>
+                <div className="thesis-mini-img-card">
+                  <img
+                    src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=300&q=80"
+                    alt="Billing and invoicing"
+                  />
+                  <span>Smart Billing</span>
+                </div>
+                <div className="thesis-mini-img-card">
+                  <img
+                    src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=300&q=80"
+                    alt="Team access control"
+                  />
+                  <span>Role Access</span>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
       </section>
 
-   {/* ⚡ SECTION 4: 3D LUXURY FLIPPING BLUEPRINTS GRID */}
-<section className="premium-pillars-section">
-  <div className="premium-about-container">
-    <div className="section-center-head-block text-center-alignment">
-      <span className="section-mini-tag center-tag">ENGINEERING BLUEPRINTS</span>
-      <h2 className="thesis-main-heading text-center">Designed for elite operational performance.</h2>
-      <p className="section-sub-heading-center">Hover over any protocol node to flip the container and inspect bare-metal system architecture variables natively.</p>
-    </div>
-
-    <div className="pillars-flipping-matrix-grid">
-      {values.map((val, idx) => (
-        <div key={idx} className="flip-card-3d-wrapper">
-          <div className="flip-card-inner-engine">
-            
-            {/* 🟦 FRONT VIEW: CLEAN GEOMETRIC SLATE */}
-            <div className="flip-card-front-slate">
-              <div className="front-top-flex">
-                <div className="front-luxury-icon-box">{val.icon}</div>
-                <span className="front-matrix-counter">{val.num}</span>
-              </div>
-              <h4 className="pillar-card-headline-text-center">{val.title}</h4>
-              <div className="front-interactive-hint">
-                <span>Inspect Protocol</span>
-                <ArrowUpRight className="w-3.5 h-3.5 ml-1 inline" />
-              </div>
-              <div className="front-bottom-accent-bar" />
-            </div>
-
-            {/* ⬜ BACK VIEW: GLOSSY LIGHT TELEMETRY INSIGHT */}
-            <div className="flip-card-back-slate">
-              <div className="back-ambient-glow" />
-              <span className="back-matrix-counter-watermark">{val.num}</span>
-              <h4 className="back-card-title">{val.title}</h4>
-              <p className="pillar-card-body-description-center">{val.desc}</p>
-              <div className="back-status-node">
-                <span className="back-pulse-indicator" /> Secure Node Active
-              </div>
-            </div>
-
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-    
-
-{/* 📈 SECTION 6: THE ARCHITECTURAL INFOGRAPHIC LIFECYCLE TIMELINE */}
-<section className="premium-roadmap-section">
-  <div className="premium-roadmap-mesh-overlay" />
-  <div className="premium-roadmap-radial-glow" />
-  
-  <div className="premium-about-container">
-    <div className="section-center-head-block text-center-alignment">
-      <div className="roadmap-micro-tag-badge center-tag">
-        <Layers className="w-3.5 h-3.5 mr-1.5 text-blue-600 animate-pulse" />
-        <span>SYSTEM GENESIS TIMELINE</span>
-      </div>
-      <h2 className="thesis-main-heading text-center">Our Ongoing Engineering Milestones.</h2>
-      <p className="section-sub-heading-center">Tracing the foundational upgrades from single bare-metal deployment to international server graph distribution layers safely.</p>
-    </div>
-
-    <div className="roadmap-axis-wrapper">
-      {/* Central High-Intensity Spinal Laser Fluid */}
-      <div className="roadmap-center-spinal-line">
-        <div className="spinal-liquid-laser-pulse" />
-      </div>
-      
-      {[
-        { 
-          year: "2024", 
-          title: "Bare-Metal Kernel Configuration", 
-          d: "Designed the foundation of our multi-tenant software, optimizing data retrieval routes for complex legal corporate assets.",
-          badge: "v1.0 Core Active",
-          stats: "Latency: 0.12ms",
-          gradientClass: "vibrant-gradient-sky",
-          vector: <Database className="roadmap-luxury-infographic-vector" />
-        },
-        { 
-          year: "2025", 
-          title: "Agentic AI Orchestration Integration", 
-          d: "Deployed our specialized Agentic Case Expert (ACE) sub-routines, allowing zero-lag automated parsing of large file discovery batches.",
-          badge: "v2.4 Neural Sync",
-          stats: "Tokens/sec: 140k",
-          gradientClass: "vibrant-gradient-royal",
-          vector: <Cpu className="roadmap-luxury-infographic-vector" />
-        },
-        { 
-          year: "2026", 
-          title: "Global Cross-Jurisdiction Scale", 
-          d: "Expanding into international markets, deploying distributed server clusters to securely manage multi-region legal compliance operations.",
-          badge: "v3.0 Multi-Region",
-          stats: "Nodes: Active Graph",
-          gradientClass: "vibrant-gradient-cyan",
-          vector: <Globe className="roadmap-luxury-infographic-vector" />
-        }
-      ].map((node, i) => (
-        <div key={i} className={`roadmap-node-row-card ${i % 2 === 0 ? 'align-node-left' : 'align-node-right'}`}>
-          
-          {/* Axis Node Pulsing Core */}
-          <div className="roadmap-pulse-anchor-node">
-            <div className="anchor-inner-core" />
+      {/* 4. CORE VALUES — FLIP CARDS */}
+      <section className="premium-pillars-section">
+        <div className="premium-about-container">
+          <div className="section-center-head-block text-center-alignment">
+            <span className="section-mini-tag center-tag">HOW WE BUILD</span>
+            <h2 className="thesis-main-heading text-center">The principles behind every module.</h2>
+            <p className="section-sub-heading-center">
+              Hover over a card to see how each principle shows up in the actual product.
+            </p>
           </div>
 
-          {/* 🟦 THE SYSTEM METRICS CONTENT CARD */}
-          <motion.div 
-            initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50, y: 30 }}
-            whileInView={{ opacity: 1, x: 0, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            whileHover={{ y: -6, scale: 1.015 }}
-            className="roadmap-inner-payload-card group"
-          >
-            <div className="roadmap-card-glass-shimmer" />
-            
-            <div className="roadmap-card-header-flex">
-              <span className="roadmap-year-badge">{node.year}</span>
-              <span className="roadmap-version-tag">{node.badge}</span>
-            </div>
-            
-            <h4 className="roadmap-node-headline-text">{node.title}</h4>
-            <p className="roadmap-node-body-paragraph">{node.d}</p>
-            
-            <div className="roadmap-card-footer-telemetry">
-              <span className="telemetry-stat-label-node">{node.stats}</span>
-              <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </div>
-          </motion.div>
+          <div className="pillars-flipping-matrix-grid">
+            {VALUES.map((val, idx) => (
+              <div key={idx} className="flip-card-3d-wrapper">
+                <div className="flip-card-inner-engine">
+                  <div className="flip-card-front-slate">
+                    <div className="front-top-flex">
+                      <div className="front-luxury-icon-box">{val.icon}</div>
+                      <span className="front-matrix-counter">{val.num}</span>
+                    </div>
+                    <h4 className="pillar-card-headline-text-center">{val.title}</h4>
+                    <div className="front-interactive-hint">
+                      <span>See it in practice</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 ml-1 inline" />
+                    </div>
+                    <div className="front-bottom-accent-bar" />
+                  </div>
 
-          {/* 🖼️ THE BLANK SIDE FILLER: VIBRANT DUAL-TONE ABSTRACT GRAPHIC HOLDER */}
-          <motion.div
-            initial={{ opacity: 0, x: i % 2 === 0 ? 50 : -50, scale: 0.96 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.85, ease: "easeOut", delay: 0.08 }}
-            whileHover={{ scale: 1.03, rotate: i % 2 === 0 ? 1 : -1 }}
-            className="roadmap-blank-side-image-luxury-panel"
-          >
-            <div className="blank-side-outer-ring">
-              <div className={`blank-side-internal-tech-canvas ${node.gradientClass}`}>
-                <div className="canvas-luxury-fluid-mesh" />
-                <div className="canvas-glassy-blur-card">
-                  {node.vector}
-                  <span className="canvas-glass-badge-label">{node.year} ENGINE LAYER</span>
+                  <div className="flip-card-back-slate">
+                    <div className="back-ambient-glow" />
+                    <span className="back-matrix-counter-watermark">{val.num}</span>
+                    <h4 className="back-card-title">{val.title}</h4>
+                    <p className="pillar-card-body-description-center">{val.desc}</p>
+                    <div className="back-status-node">
+                      <span className="back-pulse-indicator" /> In every module
+                    </div>
+                  </div>
                 </div>
-                {/* Micro Aesthetic Geometric Markers */}
-                <div className="canvas-tech-corner-marker marker-tl" />
-                <div className="canvas-tech-corner-marker marker-br" />
               </div>
-            </div>
-          </motion.div>
-
+            ))}
+          </div>
         </div>
-      ))}
-    </div>
-  </div>
-</section>
+      </section>
 
-    {/* 👥 SECTION 6: ELITE EXECUTIVE ARCHITECTS PORTFOLIO CAROUSEL */}
-<section className="premium-team-section">
-  <div className="premium-about-container">
-    
-    {/* 🎯 Headings & Subheadings centered cleanly */}
-    <div className="section-center-head-block text-center-alignment">
-      <span className="section-mini-tag center-tag">THE ARCHITECTS</span>
-      <h2 className="thesis-main-heading text-center">Executive Leadership & Core Engineers.</h2>
-      <p className="section-sub-heading-center">Meet the system engineers and infrastructure specialists delivering cryptographic integrity across active legal enterprise nodes.</p>
-    </div>
-
-    {/* 🔄 CAROUSEL CONTROLLER CONTAINER */}
-    <div className="team-carousel-viewport-wrapper">
-      
-      {/* ⬅️ PREVIOUS SLIDER TRIGGER ARROW */}
-      <button 
-        className="carousel-control-arrow-btn arrow-pos-left" 
-        onClick={() => {
-          const container = document.getElementById('team-luxury-slider-grid');
-          if (container) container.scrollBy({ left: -360, behavior: 'smooth' });
-        }}
-        aria-label="Previous Slide"
-      >
-        <ArrowLeft className="w-5 h-5" />
-      </button>
-
-      {/* ➡️ NEXT SLIDER TRIGGER ARROW */}
-      <button 
-        className="carousel-control-arrow-btn arrow-pos-right" 
-        onClick={() => {
-          const container = document.getElementById('team-luxury-slider-grid');
-          if (container) container.scrollBy({ left: 360, behavior: 'smooth' });
-        }}
-        aria-label="Next Slide"
-      >
-        <ArrowRight className="w-5 h-5" />
-      </button>
-
-      {/* THE SCROLLABLE TRACK */}
-      <motion.div 
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={{
-          hidden: { opacity: 0 },
-          visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-        }}
-        id="team-luxury-slider-grid"
-        className="team-luxury-slider-scroll-track"
-      >
-        {[
-          { n: "Julian Vance", r: "Chief Executive Architect", o: "Ex-Stripe Infrastructure Core", b: "Re-engineering base data layers to scale enterprise software capacity effortlessly.", icon: <Command className="team-abstract-mesh-icon" />, bgClass: "team-mesh-sky" },
-          { n: "Elena Rostova", r: "Director of Artificial Intelligence", o: "Stanford Neural Systems Lab", b: "Developing intelligent routing systems tailored for secure discovery data processing.", icon: <Globe className="team-abstract-mesh-icon" />, bgClass: "team-mesh-royal" },
-          { n: "Marcus Thorne", r: "Principal Security Engineer", o: "Ex-Palantir Systems Architect", b: "Securing all data pathways against external intrusions and potential vector vulnerabilities.", icon: <Users2 className="team-abstract-mesh-icon" />, bgClass: "team-mesh-cyan" }
-        ].map((leader, i) => (
-          <motion.div 
-            variants={{
-              hidden: { opacity: 0, y: 30 },
-              visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 16 } }
-            }}
-            key={i} 
-            className="team-premium-profile-card group"
+      {/* FULL-WIDTH OFFICE IMAGE BREAK */}
+      <section className="about-full-image-break">
+        <img
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80"
+          alt="Modern law firm office"
+          className="about-full-break-img"
+        />
+        <div className="about-full-break-overlay">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="about-full-break-text"
           >
-            {/* Soft Dual-Tone Layer Image Container Frame */}
-            <div className="profile-top-abstract-image-frame">
-              <div className={`profile-placeholder-minimalist-canvas ${leader.bgClass}`}>
-                <div className="canvas-crosshair-lines" />
-                <div className="canvas-glass-shimmer-halo" />
-                {leader.icon}
-              </div>
-              <div className="profile-hover-blue-tint-overlay" />
-            </div>
-            
-            <div className="profile-meta-content-block">
-              <span className="profile-origin-badge-text">{leader.o}</span>
-              <h4 className="profile-name-string">{leader.n}</h4>
-              <span className="profile-role-string-caption">{leader.r}</span>
-              <p className="profile-bio-description-p">{leader.b}</p>
-            </div>
-            <div className="profile-card-bottom-bar-accent" />
+            <p>"One platform. Every case. Every person who touches it."</p>
+            <span>— Core product philosophy, Day 1</span>
           </motion.div>
-        ))}
-      </motion.div>
-    </div>
+        </div>
+      </section>
 
-  </div>
-</section>
+      {/* 5. ROADMAP TIMELINE — with real images */}
+      <section className="premium-roadmap-section">
+        <div className="premium-roadmap-mesh-overlay" />
+        <div className="premium-roadmap-radial-glow" />
 
+        <div className="premium-about-container">
+          <div className="section-center-head-block text-center-alignment">
+            <div className="roadmap-micro-tag-badge center-tag">
+              <Layers className="w-3.5 h-3.5 mr-1.5 text-blue-600" />
+              <span>HOW WE GOT HERE</span>
+            </div>
+            <h2 className="thesis-main-heading text-center">Built one module at a time.</h2>
+            <p className="section-sub-heading-center">
+              Every release answered a problem a real firm brought to us first.
+            </p>
+          </div>
 
-      {/* 🚀 SECTION 7: GLOBAL CLOSING CTA PLATFORM DISPATCH BAND */}
+          <div className="roadmap-axis-wrapper">
+            <div className="roadmap-center-spinal-line">
+              <div className="spinal-liquid-laser-pulse" />
+            </div>
+
+            {ROADMAP.map((node, i) => (
+              <div key={i} className={`roadmap-node-row-card ${i % 2 === 0 ? 'align-node-left' : 'align-node-right'}`}>
+                <div className="roadmap-pulse-anchor-node">
+                  <div className="anchor-inner-core" />
+                </div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50, y: 30 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  viewport={{ once: true, margin: '-100px' }}
+                  transition={{ duration: 0.8, ease: 'easeOut' }}
+                  whileHover={{ y: -6, scale: 1.015 }}
+                  className="roadmap-inner-payload-card group"
+                >
+                  <div className="roadmap-card-header-flex">
+                    <span className="roadmap-year-badge">{node.year}</span>
+                    <span className="roadmap-version-tag">{node.badge}</span>
+                  </div>
+
+                  <h4 className="roadmap-node-headline-text">{node.title}</h4>
+                  <p className="roadmap-node-body-paragraph">{node.d}</p>
+
+                  <div className="roadmap-card-footer-telemetry">
+                    <span className="telemetry-stat-label-node">{node.stats}</span>
+                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </div>
+                </motion.div>
+
+                {/* Real image panel replacing the gradient canvas */}
+                <motion.div
+                  initial={{ opacity: 0, x: i % 2 === 0 ? 50 : -50, scale: 0.96 }}
+                  whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                  viewport={{ once: true, margin: '-100px' }}
+                  transition={{ duration: 0.85, ease: 'easeOut', delay: 0.08 }}
+                  whileHover={{ scale: 1.03 }}
+                  className="roadmap-blank-side-image-luxury-panel"
+                >
+                  <div className="blank-side-outer-ring">
+                    <div className="roadmap-real-image-frame">
+                      <img src={node.image} alt={node.imageAlt} className="roadmap-real-img" />
+                      <div className="roadmap-img-overlay">
+                        <div className="roadmap-img-badge">
+                          {node.vector}
+                          <span>{node.year} RELEASE</span>
+                        </div>
+                      </div>
+                      <div className="canvas-tech-corner-marker marker-tl" />
+                      <div className="canvas-tech-corner-marker marker-br" />
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. TEAM CAROUSEL — with real photos */}
+      <section className="premium-team-section">
+        <div className="premium-about-container">
+          <div className="section-center-head-block text-center-alignment">
+            <span className="section-mini-tag center-tag">THE TEAM</span>
+            <h2 className="thesis-main-heading text-center">People who've sat where you sit.</h2>
+            <p className="section-sub-heading-center">
+              Practice managers, security engineers, and onboarding specialists who've
+              worked inside firms like yours.
+            </p>
+          </div>
+
+          <div className="team-carousel-viewport-wrapper">
+            <button
+              className="carousel-control-arrow-btn arrow-pos-left"
+              onClick={() => {
+                const container = document.getElementById('team-luxury-slider-grid');
+                if (container) container.scrollBy({ left: -360, behavior: 'smooth' });
+              }}
+              aria-label="Previous Slide"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+
+            <button
+              className="carousel-control-arrow-btn arrow-pos-right"
+              onClick={() => {
+                const container = document.getElementById('team-luxury-slider-grid');
+                if (container) container.scrollBy({ left: 360, behavior: 'smooth' });
+              }}
+              aria-label="Next Slide"
+            >
+              <ArrowRight className="w-5 h-5" />
+            </button>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={{
+                hidden: { opacity: 0 },
+                visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
+              }}
+              id="team-luxury-slider-grid"
+              className="team-luxury-slider-scroll-track"
+            >
+              {TEAM.map((leader, i) => (
+                <motion.div
+                  variants={{
+                    hidden: { opacity: 0, y: 30 },
+                    visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100, damping: 16 } },
+                  }}
+                  key={i}
+                  className="team-premium-profile-card group"
+                >
+                  <div className="profile-top-abstract-image-frame">
+                    {/* Real team photo */}
+                    <img
+                      src={leader.photo}
+                      alt={leader.n}
+                      className="team-real-photo"
+                    />
+                    <div className="profile-hover-blue-tint-overlay" />
+                  </div>
+
+                  <div className="profile-meta-content-block">
+                    <span className="profile-origin-badge-text">{leader.o}</span>
+                    <h4 className="profile-name-string">{leader.n}</h4>
+                    <span className="profile-role-string-caption">{leader.r}</span>
+                    <p className="profile-bio-description-p">{leader.b}</p>
+                  </div>
+                  <div className="profile-card-bottom-bar-accent" />
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. CLOSING CTA */}
       <section className="premium-closing-cta-band-section">
+        <div className="cta-bg-image-layer">
+          <img
+            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1920&q=80"
+            alt="Modern office"
+            className="cta-bg-img"
+          />
+        </div>
         <div className="cta-deep-blue-radial-wash" />
         <div className="premium-about-container relative-content-layer">
-          <h2 className="cta-giant-heading">Ready to configure your system nodes?</h2>
-          <p className="cta-body-paragraph-desc">Experience firsthand the performance advantages of an engine engineered strictly for elite corporate and enterprise litigation environments.</p>
-          <motion.button 
+          <h2 className="cta-giant-heading">See how it fits your firm's caseload.</h2>
+          <p className="cta-body-paragraph-desc">
+            A 30-minute walkthrough, no setup, no pressure — just your workflow
+            mapped against the platform.
+          </p>
+          <motion.button
             whileHover={{ scale: 1.03, y: -2 }}
             whileTap={{ scale: 0.98 }}
             className="cta-luxury-primary-action-trigger-btn"
           >
-            Request Architecture Review <ArrowUpRight className="w-4 h-4 ml-2 inline-block" />
+            Request a Demo <ArrowUpRight className="w-4 h-4 ml-2 inline-block" />
           </motion.button>
         </div>
       </section>
-
     </div>
   );
 }
