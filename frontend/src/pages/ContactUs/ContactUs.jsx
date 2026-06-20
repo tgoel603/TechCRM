@@ -1,12 +1,43 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Shield, Mail, Phone, MapPin, Clock, Send, Globe, MessageSquare, HelpCircle, ChevronDown, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { 
+  motion, 
+  AnimatePresence, 
+  useAnimation 
+} from 'framer-motion';
+import { 
+  Shield, Mail, Phone, MapPin, Clock, Send, Globe, MessageSquare, 
+  HelpCircle, ChevronDown, CheckCircle2, ArrowUpRight, Zap, 
+  Users, FileText, Lock, ChevronLeft, ChevronRight 
+} from 'lucide-react';
 import './ContactUs.css';
 
 export default function ContactUs() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
   const [localTime, setLocalTime] = useState('');
+  const carouselControls = useAnimation();
+  const carouselRef = useRef(null);
+
+const scrollCarousel = (offset) => {
+  if (carouselRef.current) {
+    carouselRef.current.scrollLeft += offset;
+  }
+};
+  useEffect(() => {
+  const autoScroll = setInterval(() => {
+    if (carouselRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
+      // If at the end, scroll back to start, else scroll right
+      if (scrollLeft + clientWidth >= scrollWidth - 10) {
+        carouselRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        carouselRef.current.scrollBy({ left: 360, behavior: 'smooth' });
+      }
+    }
+  }, 1000); // 1seconds auto-move interval
+  return () => clearInterval(autoScroll);
+}, []);
+
 
   // 🕒 System Master Time Tick Engine
   useEffect(() => {
@@ -35,49 +66,46 @@ export default function ContactUs() {
     <div className="premium-contact-canvas">
       
       {/* 🌌 HERO SCREEN: EYE-CATCHY RADIAL MATRIX */}
-      <section className="contact-hero-banner">
-        <div className="contact-hero-bg-grid" />
-        <div className="contact-luxury-aurora-blend" />
-        
-        <div className="premium-about-container">
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="text-center-alignment"
-          >
-            <div className="roadmap-micro-tag-badge center-tag">
-              <MessageSquare className="w-3.5 h-3.5 mr-1.5 animate-pulse" />
-              <span>COMMUNICATION MATRIX</span>
-            </div>
-            <h1 className="hero-main-title text-center">
-              Let's craft the absolute frontier of <br />
-              <span className="brand-blue-accent-text-glow">Digital Infrastructure.</span>
-            </h1>
-            <p className="section-sub-heading-center">
-              Initialize a secure synchronous link with Litify CRM systems engineering nodes or route your data asset inquiries directly into our mainframe.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+     <section className="contact-hero-banner">
+  {/* The Background Image Container */}
+  <div className="contact-hero-bg-overlay" />
+  
+  <div className="premium-about-container">
+    <motion.div 
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      className="text-center-alignment"
+    >
+      <div className="roadmap-micro-tag-badge center-tag mb-4">
+        <span>COMMUNICATION MATRIX</span>
+      </div>
+      <h1 className="hero-main-title text-center">
+        Let's craft the absolute frontier of <br />
+        <span className="brand-blue-accent-text-glow">Digital Infrastructure.</span>
+      </h1>
+      <p className="section-sub-heading-center">
+        Initialize a secure synchronous link with Litify CRM systems engineering nodes.
+      </p>
+    </motion.div>
+  </div>
+</section>
 
       {/* 🏛️ MAIN WORKSPACE: LARGE PREMIUM DISPATCH MATRIX */}
-      <section className="contact-workspace-split-section">
-        <div className="premium-about-container">
-          <div className="contact-premium-asymmetric-layout-grid">
-            
-            {/* ⬜ LARGE PREMIUM WORKSPACE FORM (768px+ Symmetrical Amplification) */}
-            <motion.div 
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.9, cubicBezier: [0.16, 1, 0.3, 1] }}
-              className="contact-large-vibrant-form-card"
-            >
-              <div className="large-form-header-premium-wash">
-                <h3 className="large-form-title-text">Secure Transmission Gate</h3>
-                <p className="large-form-subtitle-text">Input system coordinates to dispatch real-time request packets natively.</p>
-              </div>
+<section className="contact-workspace-split-section py-20 bg-slate-50/50">
+  <div className="premium-about-container">
+    <div className="contact-premium-asymmetric-layout-grid flex flex-col lg:flex-row gap-12">
+      
+      {/* ⬜ FORM SECTION */}
+      <motion.div 
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        className="flex-1 bg-white p-8 md:p-12 rounded-3xl shadow-xl shadow-blue-950/5 border border-slate-100"
+      >
+        <div className="mb-10">
+          <h3 className="text-3xl font-bold text-slate-900 tracking-tight">Secure Transmission Gate</h3>
+          <p className="text-slate-500 mt-2">Route your architectural requirements directly into the main node.</p>
+        </div>
 
               <AnimatePresence mode="wait">
                 {!formSubmitted ? (
@@ -137,121 +165,169 @@ export default function ContactUs() {
               </AnimatePresence>
             </motion.div>
 
-            {/* 🟦 RIGHT SIDE TELEMETRY ASYMMETRIC OVERVIEW INDEX */}
-            <div className="contact-asymmetric-sidebar-stack-index">
-              
-              <motion.div 
-                whileHover={{ y: -5 }}
-                className="sidebar-luxury-telemetry-item-card"
-              >
-                <div className="sidebar-item-header-row">
-                  <div className="sidebar-icon-box-vibrant"><Mail className="w-4 h-4 text-white" /></div>
-                  <h4 className="sidebar-item-title-string">Core Ingestion Lane</h4>
-                </div>
-                <a href="mailto:secure-routing@techcrm.io" className="sidebar-action-clickable-link">secure-routing@techcrm.io</a>
-              </motion.div>
+            {/* 🟦 UPGRADED TELEMETRY SIDEBAR */}
+      <div className="w-full lg:w-[380px] flex flex-col gap-6">
+        {[
+          { icon: Mail, label: "Core Ingestion", val: "secure-routing@techcrm.io" },
+          { icon: Phone, label: "Telephony Grid", val: "+1 (800) 555-3020" },
+          { icon: Clock, label: "System Time", val: localTime }
+        ].map((item, idx) => (
+          <motion.div 
+            key={idx}
+            whileHover={{ scale: 1.02, x: 5 }}
+            className="group relative overflow-hidden bg-white p-6 rounded-2xl border border-slate-200 hover:border-blue-400 transition-all duration-300"
+          >
+            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+              <item.icon className="w-16 h-16" />
+            </div>
+            <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-1">{item.label}</p>
+            <h4 className="font-semibold text-slate-800 text-lg">{item.val}</h4>
+          </motion.div>
+        ))}
 
-              <motion.div 
-                whileHover={{ y: -5 }}
-                className="sidebar-luxury-telemetry-item-card"
-              >
-                <div className="sidebar-item-header-row">
-                  <div className="sidebar-icon-box-vibrant"><Phone className="w-4 h-4 text-white" /></div>
-                  <h4 className="sidebar-item-title-string">Corporate Telephony Grid</h4>
-                </div>
-                <a href="tel:+18005553020" className="sidebar-action-clickable-link">+1 (800) 555-3020 // Ext 4</a>
-              </motion.div>
+           {/* Live Status Card */}
+        <div className="relative p-6 rounded-2xl bg-slate-900 text-white overflow-hidden">
+          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
+          <div className="flex justify-between items-center relative z-10">
+            <span className="text-xs font-mono opacity-70">NODE STATUS</span>
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span className="text-emerald-400 text-xs font-bold">100% ONLINE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-              <motion.div 
-                whileHover={{ y: -5 }}
-                className="sidebar-luxury-telemetry-item-card"
-              >
-                <div className="sidebar-item-header-row">
-                  <div className="sidebar-icon-box-vibrant"><Clock className="w-4 h-4 text-white" /></div>
-                  <h4 className="sidebar-item-title-string">Headquarter Network Time</h4>
-                </div>
-                <span className="sidebar-action-clickable-link font-mono-digits">{localTime || '00:00:00 PM'}</span>
-              </motion.div>
+  {/* 🌐 SECTION 3: DISTRIBUTED OFFICE NODES */}
+<section className="py-24 bg-gradient-to-br from-[#1e40af] via-[#2563eb] to-[#3b82f6] relative overflow-hidden">
+  <div className="premium-about-container relative">
+    <div className="text-center mb-16">
+      <span className="px-4 py-1.5 rounded-full bg-white/10 text-white font-bold text-[10px] tracking-[0.2em] uppercase border border-white/20">Global Network</span>
+      <h2 className="text-4xl md:text-5xl font-black text-white mt-6">Global Infrastructure Access Centers</h2>
+    </div>
 
-              {/* Immutable Blockchain Verification Tracker Box */}
-              <div className="sidebar-immutable-security-node-box">
-                <div className="security-node-header-flex">
-                  <Shield className="w-4 h-4 text-blue-400" />
-                  <span className="security-node-text-string">TLS 1.3 KERNEL STATE</span>
-                </div>
-                <div className="security-node-footer-flex">
-                  <span>METRIC_STATUS</span>
-                  <span className="text-emerald-400">100% ONLINE</span>
-                </div>
-              </div>
+    <div className="relative group max-w-6xl mx-auto">
+      {/* Manual Navigation Arrows */}
+      <button 
+        onClick={() => carouselRef.current.scrollBy({ left: -360, behavior: 'smooth' })}
+        className="absolute -left-6 top-1/2 z-20 p-4 bg-white/10 backdrop-blur-lg rounded-full text-white hover:bg-white hover:text-blue-600 transition-all shadow-xl"
+      >
+        <ChevronLeft size={24} />
+      </button>
+      <button 
+        onClick={() => carouselRef.current.scrollBy({ left: 360, behavior: 'smooth' })}
+        className="absolute -right-6 top-1/2 z-20 p-4 bg-white/10 backdrop-blur-lg rounded-full text-white hover:bg-white hover:text-blue-600 transition-all shadow-xl"
+      >
+        <ChevronRight size={24} />
+      </button>
 
+      {/* Scrollable Track */}
+      <div ref={carouselRef} className="flex gap-8 overflow-x-auto scrollbar-hide px-4 py-4">
+        {[...officeNodes, ...officeNodes, ...officeNodes].map((node, i) => (
+          <motion.div 
+            key={i}
+            whileHover={{ y: -10 }}
+            className="w-[340px] flex-shrink-0 rounded-[32px] bg-white text-slate-900 shadow-2xl overflow-hidden flex flex-col"
+          >
+            {/* Image Header */}
+            <div className="h-48 w-full relative overflow-hidden">
+              <img 
+                src={i % 2 === 0 
+                  ? "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
+                  : "https://images.unsplash.com/photo-1577720692425-d738f5b49b7c?auto=format&fit=crop&w=800&q=80"
+                } 
+                alt="Infrastructure" 
+                className="w-full h-full object-cover" 
+              />
+              <div className="absolute inset-0 bg-blue-900/20 mix-blend-multiply" />
             </div>
 
-          </div>
+            {/* Card Content */}
+            <div className="p-8 flex flex-col flex-grow">
+              <h4 className="text-2xl font-black mb-2 tracking-tight">{node.city}</h4>
+              <span className="text-blue-600 text-xs font-bold uppercase tracking-wider">{node.role}</span>
+              <p className="text-slate-600 text-sm mt-4 leading-relaxed flex-grow">{node.details}</p>
+              <button className="flex items-center gap-2 text-sm font-bold text-slate-900 mt-8 hover:text-blue-600 transition-colors">
+                View Access Point <ArrowUpRight size={16} />
+              </button>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+     {/* ❓ SECTION 4: PREMIUM SPLIT-LAYOUT FAQ */}
+<section className="py-24 bg-white border-t border-slate-100">
+  <div className="premium-about-container">
+    <div className="grid lg:grid-cols-12 gap-16">
+      
+      {/* Left Header - Sticky on Desktop */}
+      <div className="lg:col-span-4">
+        <div className="sticky top-24">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 font-bold text-[10px] tracking-[0.2em] uppercase border border-blue-100">
+            System FAQs
+          </span>
+          <h2 className="text-4xl font-black text-slate-900 mt-6 leading-tight">
+            Gateway Queries &<br />
+            <span className="text-blue-600">Framework Diagnostics.</span>
+          </h2>
+          <p className="text-slate-500 mt-6 leading-relaxed">
+            Technical answers for architecture engineers and legal operations leads. Need more support? 
+            <a href="#" className="text-blue-600 font-bold ml-1 hover:underline">Connect with a node engineer.</a>
+          </p>
         </div>
-      </section>
+      </div>
 
-      {/* 🌐 SECTION 3: DISTRIBUTED OFFICE NODES */}
-      <section className="contact-global-nodes-ticker-area">
-        <div className="premium-about-container">
-          <div className="section-center-head-block text-center-alignment">
-            <span className="section-mini-tag center-tag">PHYSICAL NODES</span>
-            <h2 className="thesis-main-heading text-center">Global Infrastructure Access Centers.</h2>
-          </div>
-
-          <div className="global-office-triple-asymmetric-grid">
-            {officeNodes.map((office, idx) => (
-              <motion.div 
-                viewport={{ once: true }}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: idx * 0.12 }}
-                whileHover={{ y: -6, borderColor: '#2563eb', boxShadow: '0 30px 60px -15px rgba(37,99,235,0.08)' }}
-                key={idx} 
-                className="office-node-premium-glass-card"
-              >
-                <h4 className="office-city-title-string">{office.city}</h4>
-                <span className="office-role-caption-node">{office.role}</span>
-                <div className="office-card-divider-dashed" />
-                <span className="office-address-detail-string">{office.details}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ❓ SECTION 4: ASYMMETRIC FAQs ACCORDION ACCENT */}
-      <section className="contact-faq-accordion-section-band">
-        <div className="premium-about-container">
-          <div className="section-center-head-block text-center-alignment">
-            <span className="section-mini-tag center-tag">SYSTEM FAQS</span>
-            <h2 className="thesis-main-heading text-center">Gateway Queries & Framework Diagnostics.</h2>
-          </div>
-
-          <div className="contact-faq-central-stack-max">
-            {faqs.map((faq, idx) => (
-              <div key={idx} className={`faq-accordion-item-slate ${activeFaq === idx ? 'faq-item-expanded' : ''}`}>
-                <button onClick={() => setActiveFaq(activeFaq === idx ? null : idx)} className="faq-accordion-header-trigger-row">
-                  <h4 className="faq-question-title-text">{faq.q}</h4>
-                  <ChevronDown className={`faq-accordion-chevron-icon-arrow ${activeFaq === idx ? 'chevron-rotate-matrix' : ''}`} />
-                </button>
-                <AnimatePresence initial={false}>
-                  {activeFaq === idx && (
-                    <motion.div 
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      className="faq-accordion-body-overflow-wrapper"
-                    >
-                      <p className="faq-answer-body-description-text">{faq.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+      {/* Right Accordion Panel */}
+      <div className="lg:col-span-8 space-y-4">
+        {faqs.map((faq, idx) => (
+          <motion.div 
+            key={idx}
+            className={`group rounded-3xl border transition-all duration-300 ${
+              activeFaq === idx 
+                ? 'bg-white shadow-[0_20px_50px_-10px_rgba(37,99,235,0.15)] border-blue-200' 
+                : 'bg-slate-50 border-transparent hover:bg-slate-100'
+            }`}
+          >
+            <button 
+              onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
+              className="w-full flex items-center justify-between p-8 text-left"
+            >
+              <h4 className={`text-lg font-bold transition-colors ${activeFaq === idx ? 'text-blue-700' : 'text-slate-900'}`}>
+                {faq.q}
+              </h4>
+              <div className={`flex-shrink-0 ml-4 p-2 rounded-full transition-all ${activeFaq === idx ? 'bg-blue-600 text-white rotate-180' : 'bg-slate-200 text-slate-600'}`}>
+                <ChevronDown size={18} />
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            </button>
+            
+            <AnimatePresence>
+              {activeFaq === idx && (
+                <motion.div 
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  className="px-8 pb-8"
+                >
+                  <p className="text-slate-600 leading-relaxed border-t border-slate-100 pt-6">
+                    {faq.a}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
 
     </div>
   );
