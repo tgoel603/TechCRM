@@ -1,6 +1,5 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, BarChart3, Users2, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Users2, ShieldCheck, Zap } from 'lucide-react';
 import './Hero.css';
 
 export default function Hero() {

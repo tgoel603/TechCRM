@@ -1,12 +1,34 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { Layers, FileText, CheckCircle, ArrowRight, Zap, Scale, Clock, Wallet, Terminal, Network, UserCheck, ShieldCheck, Database, Cpu, Activity, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Layers, FileText, CheckCircle, ArrowRight, ShieldCheck, Zap, Scale, BarChart3, Clock, Wallet, Terminal, Network, UserCheck, ShieldAlert } from 'lucide-react';
 import './Features.css';
 
 export default function Features() {
   const [activeTab, setActiveTab] = useState(0);
-  const [isPlatformAction, setIsPlatformAction] = useState(true);
   const autoPlayRef = useRef(null);
+
+  const pillars = [
+    {
+      icon: <ShieldCheck className="pillar-icon text-blue-600" />,
+      title: "Cryptographic Integrity",
+      desc: "End-to-end data validation protocols secure ledger compliance frameworks natively."
+    },
+    {
+      icon: <Cpu className="pillar-icon text-indigo-600" />,
+      title: "Asynchronous Validation",
+      desc: "Distributed sub-millisecond conflict scans process records without operational lag."
+    },
+    {
+      icon: <Database className="pillar-icon text-cyan-600" />,
+      title: "Autonomic Scale",
+      desc: "Multi-tenant system databases allocate bandwidth structures dynamically on demand."
+    },
+    {
+      icon: <Activity className="pillar-icon text-emerald-600" />,
+      title: "Audit-Ready Nodes",
+      desc: "Real-time state logs ensure instant metadata verification chains remain immutable."
+    }
+  ];
 
   const segments = [
     { 
@@ -62,70 +84,107 @@ export default function Features() {
   ];
 
   useEffect(() => {
-    startAutoPlay();
-    return () => stopAutoPlay();
-  }, [activeTab]);
-
-  const startAutoPlay = () => {
-    stopAutoPlay();
-    autoPlayRef.current = setInterval(() => {
+    const intervalId = setInterval(() => {
       setActiveTab((prevTab) => (prevTab + 1) % segments.length);
-    }, 5500); 
-  };
+    }, 5500);
 
-  const stopAutoPlay = () => {
-    if (autoPlayRef.current) clearInterval(autoPlayRef.current);
-  };
+    autoPlayRef.current = intervalId;
+
+    return () => clearInterval(intervalId);
+  }, [activeTab, segments.length]);
 
   const handleTabClick = (idx) => {
-    stopAutoPlay();
+    if (autoPlayRef.current) clearInterval(autoPlayRef.current);
     setActiveTab(idx);
   };
 
   return (
     <div className="features-wrapper">
       
-      {/* Premium Multi-Layered Dark Grid Section */}
-      <section className="dark-grid-strip">
-        <div className="grid-overlay" />
-        <div className="neon-glow-center" />
-        <div className="neon-glow-indigo" />
+      {/* 🔥 ULTRA-PREMIUM ANIMATED EXECUTIVE "MISSION BLUEPRINT" SECTION */}
+<section className="mission-blueprint-section">
+  <div className="blueprint-mesh-pattern" />
+  <div className="blueprint-ambient-glow-node" />
+  
+  <div className="blueprint-container">
+    <div className="blueprint-split-grid">
+      
+      {/* Left Column: Core Thesis Statement with Motion Viewport Entries */}
+      <motion.div 
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="blueprint-thesis-block"
+      >
+        <div className="blueprint-mini-tag-animated">
+          <Sparkles className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
+          <span>Architectural Philosophy</span>
+        </div>
         
-        <div className="strip-floating-node node-pos-left">
-          <Terminal className="w-4 h-4 text-cyan-400/50" />
-          <span className="text-[10px] font-mono text-cyan-400/40">ENGINE_STATE_OK</span>
-        </div>
-        <div className="strip-floating-node node-pos-right">
-          <Network className="w-4 h-4 text-indigo-400/50" />
-          <span className="text-[10px] font-mono text-indigo-400/40">MATRIX_SYNC_TRUE</span>
-        </div>
+        <h2 className="blueprint-statement-text">
+          We believe high-volume litigation should scale without{" "}
+          <span className="premium-gradient-text-glow font-serif-premium italic">
+            structural latency
+          </span>.
+        </h2>
+        
+        <p className="blueprint-sub-statement">
+          Legacy systems serve as static filing drawers. Our framework turns operations into an active network graph layer that anticipates compliance, scaling, and file distributions natively.
+        </p>
+      </motion.div>
 
-        <div className="strip-content">
-          <motion.h2 
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="strip-heading"
+      {/* Right Column: 2x2 Clean Minimal Grid Engineering Pillars with Staggered Hover Cards */}
+      <motion.div 
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "-50px" }}
+        variants={{
+          hidden: { opacity: 0 },
+          show: {
+            opacity: 1,
+            transition: { staggerChildren: 0.12 }
+          }
+        }}
+        className="blueprint-pillars-grid"
+      >
+        {pillars.map((pillar, pIdx) => (
+          <motion.div 
+            key={pIdx}
+            variants={{
+              hidden: { opacity: 0, y: 20, scale: 0.98 },
+              show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 260, damping: 22 } }
+            }}
+            whileHover={{ 
+              y: -6, 
+              scale: 1.02,
+              borderColor: "rgba(37, 99, 235, 0.4)",
+              boxShadow: "0 25px 50px -12px rgba(37, 99, 235, 0.08)"
+            }}
+            className="pillar-minimal-card-premium group"
           >
-            Trade in your <span className="strikethrough text-slate-600">system of record</span> <br />
-            for a <span className="underline-accent">platform of action</span>.
-          </motion.h2>
-          
-          <div className="toggle-badge-dock" onClick={() => setIsPlatformAction(!isPlatformAction)}>
-            <div className="toggle-track-container">
+            {/* Dynamic Card Internal Border Glow Trail effect */}
+            <div className="card-hover-border-trail" />
+            
+            <div className="pillar-header-row">
               <motion.div 
-                className="toggle-active-bg-pill"
-                animate={{ x: isPlatformAction ? '100%' : '0%' }}
-                transition={{ type: "spring", stiffness: 320, damping: 26 }}
-              />
-              <span className={`toggle-label-span ${!isPlatformAction ? 'text-dark-active' : ''}`}>System of Record</span>
-              <span className={`toggle-label-span ${isPlatformAction ? 'text-dark-active' : ''}`}>Platform of Action <ArrowRight className="w-3.5 h-3.5 ml-1 inline" /></span>
+                whileHover={{ rotate: 15, scale: 1.1 }}
+                className="pillar-icon-box-premium"
+              >
+                {pillar.icon}
+              </motion.div>
+              <h4 className="pillar-title-text-premium">{pillar.title}</h4>
             </div>
-          </div>
-        </div>
-      </section>
+            <p className="pillar-desc-text-premium">{pillar.desc}</p>
+          </motion.div>
+        ))}
+      </motion.div>
 
-      {/* Main Core Features Tab Section */}
+    </div>
+  </div>
+</section>
+
+      {/* Main Core Features Tab Section (Exactly matching previous untouched setup) */}
       <section className="core-features-deck">
         <div className="deck-container">
           <div className="deck-header-text">
@@ -223,7 +282,7 @@ export default function Features() {
 
                       <div className="mock-window-body">
                         
-                        {/* 🟢 Intake Management: Active Form Interface */}
+                        {/* Intake Management: Active form interface */}
                         {segments[activeTab].mockType === 'form' && (
                           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 text-left w-full">
                             <div className="flex items-center gap-2.5 bg-emerald-50 border border-emerald-100 p-3 rounded-xl">
@@ -241,7 +300,7 @@ export default function Features() {
                           </motion.div>
                         )}
 
-                        {/* 🔵 Matter Management: Live Pipeline Discovery Track */}
+                        {/* Matter Management: Live pipeline discovery track */}
                         {segments[activeTab].mockType === 'timeline' && (
                           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4 relative py-2 w-full text-left">
                             <div className="absolute left-[23px] top-4 bottom-4 w-0.5 bg-blue-100" />
@@ -261,7 +320,7 @@ export default function Features() {
                           </motion.div>
                         )}
 
-                        {/* 🟣 Document AI: Micro-Clause Framework */}
+                        {/* Document AI: Micro-clause framework */}
                         {segments[activeTab].mockType === 'docs' && (
                           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-3.5 text-left w-full">
                             <div className="border border-purple-100 bg-purple-50/40 p-3.5 rounded-xl space-y-2">
@@ -279,7 +338,7 @@ export default function Features() {
                           </motion.div>
                         )}
 
-                        {/* 🟡 Time & Invoicing: Real-Time Ledger Graph Charts */}
+                        {/* Time & Invoicing: Real-time ledger graph charts */}
                         {segments[activeTab].mockType === 'chart' && (
                           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="w-full">
                             <div className="flex items-end gap-3.5 h-28 justify-around px-4 border-b border-slate-100 pb-2">
@@ -296,14 +355,14 @@ export default function Features() {
                           </motion.div>
                         )}
 
-                        {/* 🔵 Spend Analytics: Corporate Financial Blocks */}
+                        {/* Spend Analytics: Corporate financial blocks */}
                         {segments[activeTab].mockType === 'metrics' && (
                           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid grid-cols-2 gap-4 w-full text-left">
                             <div className="border border-slate-100 p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-white shadow-2xs relative overflow-hidden group">
                               <div className="absolute top-0 right-0 w-16 h-16 bg-cyan-500/5 rounded-bl-full pointer-events-none" />
                               <span className="text-[10px] font-extrabold text-slate-400 block uppercase tracking-wider">Retainer Leakage Cap</span>
                               <span className="text-2xl font-black text-slate-800 tracking-tight mt-1.5 block">$14,200</span>
-                              <span className="text-[10px] text-emerald-600 font-bold mt-1 block">✓ Within safe boundary boundaries</span>
+                              <span className="text-[10px] text-emerald-600 font-bold mt-1 block">Within safe boundaries</span>
                             </div>
                             <div className="border border-slate-100 p-4 rounded-2xl bg-gradient-to-br from-slate-50 to-white shadow-2xs relative overflow-hidden group">
                               <div className="absolute top-0 right-0 w-16 h-16 bg-blue-500/5 rounded-bl-full pointer-events-none" />

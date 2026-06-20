@@ -27,7 +27,7 @@
 }
 
 .stats-container {
-  max-w: 80rem;
+  max-width: 80rem;
   margin: 0 auto;
   padding: 0 1.5rem;
   position: relative;
@@ -85,6 +85,7 @@
 .filter-pill-dock-centered {
   display: flex;
   background-color: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(226, 232, 240, 0.8);
   padding: 5px;
@@ -134,6 +135,7 @@
 /* Hyper-Premium Card Layout Framework */
 .stream-card {
   background-color: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(241, 245, 249, 0.9);
   border-radius: 32px;
@@ -183,6 +185,7 @@
   top: 20px;
   right: 20px;
   background-color: rgba(15, 23, 42, 0.6);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ffffff;

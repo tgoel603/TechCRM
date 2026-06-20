@@ -1,0 +1,1084 @@
+/* ==========================================================================
+   🏛️ TECHCRM FRONTIER EXECUTIVE DESIGN ENGINE - 2026 EDITION
+   ========================================================================== */
+:root {
+  --brand-blue: #2563eb;
+  --brand-blue-hover: #1d4ed8;
+  --slate-dark: #0f172a;
+  --text-body: #475569;
+  --border-light: rgba(226, 232, 240, 0.8);
+  --luxury-glass: rgba(255, 255, 255, 0.75);
+}
+
+.premium-about-canvas {
+  width: 100%;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.premium-about-container {
+  max-w: 82rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+}
+
+/* 🌌 SECTION 1: HERO BANNER TECH-GRIDS & EXTRA LUXURY GLOWS */
+.premium-about-hero {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #e2e8f0;
+  background: radial-gradient(circle at 10% 20%, #cce0ff 0%, #e2eeff 40%, #ffffff 100%);
+  padding: 13.5rem 0 10.5rem 0;
+}
+
+.premium-about-bg-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  background-image: 
+    linear-gradient(to right, rgba(37, 99, 235, 0.12) 1px, transparent 1px), 
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+  pointer-events: none;
+}
+
+.premium-about-aura-glow {
+  position: absolute;
+  top: -10%;
+  right: 5%;
+  width: 55rem;
+  height: 55rem;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+  filter: blur(140px);
+  pointer-events: none;
+}
+
+.premium-secondary-neon-glow {
+  position: absolute;
+  bottom: -20%;
+  left: -10%;
+  width: 45rem;
+  height: 45rem;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.06) 0%, transparent 75%);
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.premium-ambient-wave-line {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(37, 99, 235, 0.4), transparent);
+}
+
+.hero-split-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-split-layout { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6rem; }
+  .hero-left-text { grid-column: span 7 / span 7; }
+  .hero-right-visual-frame { grid-column: span 5 / span 5; }
+}
+
+.hero-left-text { text-align: left; }
+
+.hero-micro-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.08);
+  padding: 7px 16px;
+  border-radius: 9999px;
+  color: var(--brand-blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 2.25rem;
+}
+
+.animate-spin-slow { animation: spin 10s linear infinite; }
+
+.hero-main-title {
+  font-size: 40px;
+  font-weight: 950;
+  color: var(--slate-dark);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+@media (min-width: 640px) { .hero-main-title { font-size: 54px; } }
+
+.brand-blue-accent-text-glow {
+  background: linear-gradient(to right, #2563eb, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 20px rgba(37, 99, 235, 0.1));
+}
+
+.hero-subtitle-paragraphs {
+  margin-top: 2rem;
+  font-size: 17px;
+  color: var(--text-body);
+  line-height: 1.7;
+  font-weight: 500;
+  max-w: 38rem;
+}
+
+.hero-btn-group-flex {
+  display: flex;
+  gap: 18px;
+  margin-top: 3rem;
+}
+
+.hero-filled-blue-btn {
+  background-color: var(--brand-blue);
+  color: #ffffff;
+  border: none;
+  padding: 15px 32px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 30px -5px rgba(37, 99, 235, 0.35);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.hero-filled-blue-btn:hover { background-color: var(--brand-blue-hover); transform: translateY(-1px); }
+
+.hero-ghost-tech-btn {
+  background-color: rgba(255, 255, 255, 0.75);
+  color: var(--slate-dark);
+  border: 1px solid #cbd5e1;
+  padding: 15px 32px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hero-ghost-tech-btn:hover { background-color: #ffffff; border-color: var(--brand-blue); box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+
+/* Luxury 3D Spatial Frame */
+.hero-right-visual-frame { width: 100%; position: relative; }
+
+.luxury-outer-border-trail {
+  background-color: #ffffff;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  padding: 18px;
+  border-radius: 40px;
+  box-shadow: 0 45px 90px -20px rgba(37, 99, 235, 0.15);
+}
+
+.luxury-image-mockup-placeholder {
+  width: 100%;
+  height: 360px;
+  border-radius: 26px;
+  background-color: var(--slate-dark);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.abstract-tech-crosshairs {
+  position: absolute;
+  inset: 24px;
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.laser-scanner-line-simulation {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #38bdf8, transparent);
+  box-shadow: 0 0 14px #2563eb;
+  animation: scanLaserLine 4.5s linear infinite;
+}
+
+@keyframes scanLaserLine {
+  0%, 100% { top: 0%; }
+  50% { top: 100%; }
+}
+
+.ambient-inner-radial-shimmer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at cubic-bezier(0.16, 1, 0.3, 1), rgba(37, 99, 235, 0.2) 0%, transparent 60%);
+  opacity: 0.5;
+}
+
+.center-floating-vector-icon {
+  width: 64px;
+  height: 64px;
+  color: #2563eb;
+  filter: drop-shadow(0 0 25px rgba(37, 99, 235, 0.6));
+}
+
+.card-overlay-telemetry-badge {
+  position: absolute;
+  bottom: 24px; left: 24px;
+  background-color: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 7px 16px;
+  border-radius: 9999px;
+  color: #34d399;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.telemetry-pulse-dot {
+  width: 6px; height: 6px;
+  background-color: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10b981;
+}
+
+/* 📊 SECTION 2: METRIC TICKER DECK (Completely Redeployed from Flat view) */
+.premium-ticker-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 6rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ticker-grid-framework {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 640px) { .ticker-grid-framework { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .ticker-grid-framework { grid-template-columns: repeat(4, 1fr); } }
+
+.ticker-card-cell { position: relative; }
+
+.ticker-interior-box {
+  background-color:radial-gradient(circle at 50% 60%, #9cc0f1 0%, #c4d7f2 40%, #477ae7 100%);;
+  border: 2px solid #79aff7;
+  padding: 2.5rem 1.5rem;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.ticker-interior-box:hover {
+  background-color: #ffffff;
+  border-color: rgba(37, 99, 235, 0.25);
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.04);
+}
+
+.ticker-giant-number {
+  font-size: 38px;
+  font-weight: 950;
+  color: var(--slate-dark);
+  letter-spacing: -0.03em;
+}
+
+.ticker-horizontal-divider-line {
+  width: 2.5rem;
+  height: 2px;
+  background-color: var(--brand-blue);
+  margin: 12px auto;
+  border-radius: 99px;
+}
+
+.ticker-meta-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+/* 🏛️ SECTION 3: THESIS FLOW WRAPPERS */
+.premium-thesis-section {
+  width: 100%;
+  padding: 9.5rem 0;
+  background-color: #d7e5f4;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.thesis-split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .thesis-split-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6rem; }
+  .thesis-left-header { grid-column: span 5 / span 5; }
+  .thesis-right-description { grid-column: span 7 / span 7; position: relative; padding-left: 2rem; }
+}
+
+.thesis-caps-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  letter-spacing: 0.08em;
+  background-color: rgba(37, 99, 235, 0.06);
+  padding: 4px 12px;
+  border-radius: 6px;
+  margin-bottom: 1.25rem;
+}
+
+.thesis-main-heading {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--slate-dark);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.thesis-quote-border-bracket {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--brand-blue), #06b6d4);
+  border-radius: 99px;
+}
+
+.thesis-heavy-p {
+  font-size: 19px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.65;
+}
+
+.thesis-light-p {
+  font-size: 16px;
+  color: var(--text-body);
+  line-height: 1.7;
+  font-weight: 500;
+  margin-top: 1.5rem;
+}
+
+/* ⚡ SECTION 4: DETEDMINISTIC 2x2 SPATIAL CARDS GRID */
+/* ==========================================================================
+   ⚡ ULTRA-PREMIUM 3D FLIPPING GLASS CARDS ARCHITECTURE (LIGHT THEME)
+   ========================================================================== */
+.premium-pillars-section {
+  width: 100%;
+  padding: 10rem 0;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Perfect Center Alignment for Headings & Subheadings */
+.text-center-alignment {
+  text-align: center !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5.5rem !important;
+}
+
+.center-tag {
+  margin-left: auto;
+  margin-right: auto;
+  width: max-content;
+}
+
+.section-sub-heading-center {
+  font-size: 15.5px;
+  color: #64748b;
+  font-weight: 500;
+  max-w: 36rem;
+  margin: 12px auto 0 auto;
+  line-height: 1.6;
+}
+
+/* 3D Grid Canvas Matrix */
+.pillars-flipping-matrix-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  perspective: 2000px; /* Activates pure hardware-accelerated 3D depth */
+}
+
+@media (min-width: 640px) { .pillars-flipping-matrix-grid { grid-template-columns: repeat(2, 1fr); } }
+
+/* The Perspective Box container */
+.flip-card-3d-wrapper {
+  height: 280px;
+  perspective: 2000px;
+  background-color: transparent;
+}
+
+/* Inner card that holds rotation logic */
+.flip-card-inner-engine {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.02);
+  border-radius: 28px;
+}
+
+/* Flip trigger on mouse hover */
+.flip-card-3d-wrapper:hover .flip-card-inner-engine {
+  transform: rotateY(180deg);
+}
+
+/* Front & Back Global Sheets Shared blueprints */
+.flip-card-front-slate, .flip-card-back-slate {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 28px;
+  border: 1px solid #e2e8f0;
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* 🟦 FRONT VIEW: LIGHT SOPHISTICATED GLASS PANEL */
+.flip-card-front-slate {
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+.front-top-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.front-luxury-icon-box {
+  width: 48px;
+  height: 48px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-blue);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+.front-matrix-counter {
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 800;
+  color: #94a3b8;
+  background-color: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.pillar-card-headline-text-center {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--slate-dark);
+  letter-spacing: -0.02em;
+  margin: auto 0;
+  text-align: center;
+}
+
+.front-interactive-hint {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--brand-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.flip-card-3d-wrapper:hover .front-interactive-hint { opacity: 1; }
+
+.front-bottom-accent-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(to right, #3b82f6, #06b6d4);
+}
+
+/* ⬜ BACK VIEW: LIGHTWEIGHT METRIC TELEMETRY SCREEN */
+.flip-card-back-slate {
+  background: radial-gradient(circle at 50% -20%, rgba(37, 99, 235, 0.06) 0%, #ffffff 70%);
+  transform: rotateY(180deg);
+}
+
+.back-ambient-glow {
+  position: absolute;
+  top: -10%; left: 50%;
+  transform: translateX(-50%);
+  width: 12rem; height: 12rem;
+  background-color: rgba(6, 182, 212, 0.08);
+  filter: blur(30px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.back-matrix-counter-watermark {
+  position: absolute;
+  top: 10px; right: 24px;
+  font-size: 54px;
+  font-weight: 950;
+  color: rgba(226, 232, 240, 0.35);
+  font-family: monospace;
+  user-select: none;
+}
+
+.back-card-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--brand-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.pillar-card-body-description-center {
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.65;
+  font-weight: 550;
+  text-align: center;
+  margin: auto 0;
+}
+
+.back-status-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 auto;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 4px 14px;
+  border-radius: 9999px;
+}
+
+.back-pulse-indicator {
+  width: 6px; height: 6px;
+  background-color: #3b82f6;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #2563eb;
+}
+
+
+/* ==========================================================================
+   📈 ULTRA-PREMIUM ROADMAP INFOGRAPHIC MESH SYSTEM (BLUE FAMILY ONLY)
+   ========================================================================== */
+.premium-roadmap-section {
+  width: 100%;
+  padding: 11rem 0;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.premium-roadmap-mesh-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.6;
+  background-image: 
+    linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px), 
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+  pointer-events: none;
+}
+
+.premium-roadmap-radial-glow {
+  position: absolute;
+  bottom: -10%; left: 50%;
+  transform: translateX(-50%);
+  width: 60rem; height: 40rem;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, transparent 75%);
+  filter: blur(130px);
+  pointer-events: none;
+}
+
+.roadmap-axis-wrapper {
+  position: relative;
+  max-w: 82rem;
+  margin: 6.5rem auto 0 auto;
+}
+
+.roadmap-center-spinal-line {
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 2px;
+  background: linear-gradient(to bottom, #e2e8f0, rgba(37, 99, 235, 0.3), #e2e8f0);
+  transform: translateX(-50%);
+}
+
+.spinal-liquid-laser-pulse {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(to bottom, transparent, #2563eb, transparent);
+  animation: laserFlowDown 4s linear infinite;
+}
+
+@keyframes laserFlowDown {
+  0% { top: -20%; }
+  100% { top: 120%; }
+}
+
+.roadmap-node-row-card {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5.5rem;
+  width: 100%;
+  margin-bottom: 85px;
+  position: relative;
+  align-items: center;
+}
+
+.align-node-left { direction: ltr; }
+.align-node-right { direction: rtl; }
+.align-node-right .roadmap-inner-payload-card,
+.align-node-right .roadmap-blank-side-image-luxury-panel { direction: ltr; }
+
+/* Central Axis Pulse Track Anchors */
+.roadmap-pulse-anchor-node {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid var(--brand-blue);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 6px #ffffff;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anchor-inner-core {
+  width: 8px; height: 8px;
+  background-color: var(--brand-blue);
+  border-radius: 50%;
+}
+
+.roadmap-node-row-card:hover .roadmap-pulse-anchor-node {
+  background-color: var(--brand-blue);
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+}
+
+.roadmap-node-row-card:hover .anchor-inner-core { background-color: #ffffff; }
+
+/* 🟦 THE SYSTEM METRICS CARD CONTAINER */
+.roadmap-inner-payload-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 12px 45px -15px rgba(37, 99, 235, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.roadmap-inner-payload-card:hover {
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  box-shadow: 0 35px 70px -15px rgba(37, 99, 235, 0.08) !important;
+}
+
+.roadmap-year-badge {
+  background: #2563eb;
+  color: #ffffff;
+  padding: 6px 18px;
+  font-size: 12px;
+  font-weight: 900;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15);
+}
+
+.roadmap-version-tag {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2563eb;
+  background-color: rgba(37, 99, 235, 0.05);
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+.roadmap-node-headline-text {
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--slate-dark);
+  margin-top: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.roadmap-node-body-paragraph {
+  font-size: 14.5px;
+  color: #64748b;
+  margin-top: 12px;
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+.roadmap-card-footer-telemetry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+/* 🖼️ THE BLANK SIDE FILLER: VIBRANT SOFT GADIENT REFLECTION ACCENTS */
+.roadmap-blank-side-image-luxury-panel {
+  width: 100%;
+}
+
+.blank-side-outer-ring {
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  padding: 14px;
+  border-radius: 36px;
+  box-shadow: 0 25px 50px -20px rgba(37, 99, 235, 0.05);
+}
+
+.blank-side-internal-tech-canvas {
+  width: 100%;
+  height: 240px;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 💠 Exquisite Soft Blue Gradients Family Setup */
+.vibrant-gradient-sky {
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
+}
+
+.vibrant-gradient-royal {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%);
+}
+
+.vibrant-gradient-cyan {
+  background: linear-gradient(135deg, #ecfeff 0%, #cffafe 50%, #99f6e4 100%);
+}
+
+.canvas-luxury-fluid-mesh {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.6) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 70%, rgba(37, 99, 235, 0.15) 0%, transparent 60%);
+}
+
+/* Glassmorphic Floating Core Block Element */
+.canvas-glassy-blur-card {
+  padding: 24px 36px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 15px 35px -10px rgba(37, 99, 235, 0.1);
+  position: relative;
+  z-index: 5;
+}
+
+.roadmap-luxury-infographic-vector {
+  width: 44px;
+  height: 44px;
+  color: #1d4ed8 !important;
+  filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.2));
+  transition: transform 0.4s ease;
+}
+
+.roadmap-node-row-card:hover .roadmap-luxury-infographic-vector {
+  transform: scale(1.12) rotate(6deg);
+}
+
+.canvas-glass-badge-label {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: #1e3a8a;
+  letter-spacing: 0.05em;
+}
+
+/* Micro Technical Border Framing Accents */
+.canvas-tech-corner-marker {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-color: #2563eb;
+  border-style: solid;
+  opacity: 0.6;
+}
+.marker-tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+.marker-br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+/* Responsive break ruleset */
+@media (max-width: 1023px) {
+  .roadmap-center-spinal-line { left: 24px; transform: none; }
+  .roadmap-pulse-anchor-node { left: 24px; transform: translate(-50%, -50%); }
+  .roadmap-node-row-card { grid-template-columns: 1fr; gap: 2rem; margin-bottom: 55px; }
+  .roadmap-inner-payload-card, .roadmap-blank-side-image-luxury-panel { width: calc(100% - 48px); margin-left: 48px !important; }
+  .align-node-right { direction: ltr; }
+}
+
+/* ==========================================================================
+   👥 SECTION 6: ELITE EXECUTIVE CAROUSEL (BLUE FAMILY CORES ONLY)
+   ========================================================================== */
+.premium-team-section {
+  width: 100%;
+  padding: 10rem 0;
+  background-color: #d7e6fa;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* 🔄 SLIDER CONTROL WRAPPERS AND SLATE MECHANICS */
+.team-carousel-viewport-wrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 2rem;
+}
+
+/* The Horizontal Snap Scroll Track */
+.team-luxury-slider-scroll-track {
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 24px 8px 40px 8px;
+  width: 100%;
+  scroll-behavior: smooth;
+  scrollbar-width: none; /* Hides horizontal system scrollbar for clean look */
+}
+
+.team-luxury-slider-scroll-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Base Profile Card Architecture Structure */
+.team-premium-profile-card {
+  flex: 0 0 100%; /* Carousel columns fluid scale mapping */
+  scroll-snap-align: start;
+  background-color: #ffffff;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  position: relative;
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) { .team-premium-profile-card { flex: 0 0 calc(50% - 16px); } }
+@media (min-width: 1024px) { .team-premium-profile-card { flex: 0 0 calc(33.333% - 22px); } }
+
+.team-premium-profile-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 0 35px 70px -15px rgba(37, 99, 235, 0.08);
+}
+
+/* 🎨 PREMIUM DUAL-TONE CANVAS GRADIENTS FOR THE IMAGE BOXES */
+.profile-top-abstract-image-frame {
+  width: 100%;
+  height: 240px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.profile-placeholder-minimalist-canvas {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.team-mesh-sky { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); }
+.team-mesh-royal { background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); }
+.team-mesh-cyan { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); }
+
+.canvas-crosshair-lines {
+  position: absolute;
+  inset: 28px;
+  border: 1px dashed rgba(37, 99, 235, 0.15);
+}
+
+.canvas-glass-shimmer-halo {
+  position: absolute;
+  width: 8rem; height: 8rem;
+  background-color: rgba(255, 255, 255, 0.5);
+  filter: blur(25px);
+  border-radius: 50%;
+}
+
+.team-abstract-mesh-icon {
+  width: 48px;
+  height: 48px;
+  color: #2563eb !important;
+  position: relative;
+  z-index: 5;
+  filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.2));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.team-premium-profile-card:hover .team-abstract-mesh-icon {
+  transform: scale(1.15) rotate(8deg);
+}
+
+.profile-hover-blue-tint-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(37, 99, 235, 0.08), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.team-premium-profile-card:hover .profile-hover-blue-tint-overlay { opacity: 1; }
+
+.profile-meta-content-block {
+  padding: 32px;
+  text-align: left;
+}
+
+.profile-origin-badge-text {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.04em;
+}
+
+.profile-name-string {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--slate-dark);
+  margin-top: 6px;
+}
+
+.profile-role-string-caption {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--brand-blue);
+  margin-top: 2px;
+}
+
+.profile-bio-description-p {
+  font-size: 13.5px;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.profile-card-bottom-bar-accent {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(to right, #2563eb, #06b6d4);
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.team-premium-profile-card:hover .profile-card-bottom-bar-accent {
+  transform: scaleX(1);
+}
+
+/* 🕹️ PREMIUM CAROUSEL CONTROL ARROWS (STYLISH FLOATING BUTTONS) */
+.carousel-control-arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: var(--slate-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  transition: all 0.2s ease;
+}
+
+.carousel-control-arrow-btn:hover {
+  background-color: var(--brand-blue);
+  color: #ffffff;
+  border-color: var(--brand-blue);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+}
+
+.arrow-pos-left { left: -24px; }
+.arrow-pos-right { right: -24px; }
+
+/* Handle mobile viewport safely so triggers do not overflow off-screen */
+@media (max-width: 1100px) {
+  .arrow-pos-left { left: 4px; }
+  .arrow-pos-right { right: 4px; }
+}
+
+
+/* 🚀 SECTION 7: CTA ACCENT WASH */
+.premium-closing-cta-band-section {
+  width: 100%; padding: 2.5rem 0;
+  position: relative; background-color: var(--slate-dark);
+  overflow: hidden; text-align: center;
+}
+
+.cta-deep-blue-radial-wash {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 120%, #1e3a8a 0%, var(--slate-dark) 65%);
+  opacity: 0.95;
+}
+
+.relative-content-layer { position: relative; z-index: 5; }
+.cta-giant-heading { font-size: 38px; font-weight: 950; color: #ffffff; letter-spacing: -0.03em; }
+.cta-body-paragraph-desc { font-size: 16px; color: #93c5fd; max-w: 40rem; margin: 1.25rem auto 3rem auto; font-weight: 500; line-height: 1.65; }
+
+.cta-luxury-primary-action-trigger-btn {
+  background-color: #ffffff; color: var(--slate-dark);
+  border: none; padding: 16px 36px; border-radius: 14px;
+  font-size: 14px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 25px 55px -12px rgba(0,0,0,0.45);
+  transition: all 0.2s ease;
+}
+
+.cta-luxury-primary-action-trigger-btn:hover { background-color: #f8fafc; transform: translateY(-2px); }

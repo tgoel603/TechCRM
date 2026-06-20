@@ -1,0 +1,14 @@
+.home-viewport-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+.landing-main-flow {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

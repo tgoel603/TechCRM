@@ -1,25 +1,28 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar/Navbar';
+import Footer from './components/Footer/Footer';
 import Home from './pages/Home/Home';
-import UserDashboard from './pages/Home/UserDashboard/User';
+import AboutUs from './pages/AboutUs/AboutUs';
+import Services from './pages/Services/Services';
+import Resources from './pages/Resources/Resources';
+import ContactUs from './pages/ContactUs/ContactUs';
 
 export default function App() {
-  const [path, setPath] = useState(window.location.pathname);
-
-  useEffect(() => {
-    const syncPath = () => setPath(window.location.pathname);
-
-    window.addEventListener('popstate', syncPath);
-    window.addEventListener('techcrm-auth-change', syncPath);
-
-    return () => {
-      window.removeEventListener('popstate', syncPath);
-      window.removeEventListener('techcrm-auth-change', syncPath);
-    };
-  }, []);
-
-  if (path === '/user-dashboard') {
-    return <UserDashboard />;
-  }
-
-  return <Home />;
+  return (
+    <Router>
+      <Navbar />
+      {/* Dynamic Master Viewport Gate Container */}
+      <main style={{ minHeight: '85vh', width: '100%', position: 'relative' }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about-us" element={<AboutUs />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/contact-us" element={<ContactUs />} />
+        </Routes>
+      </main>
+      <Footer />
+    </Router>
+  );
 }
