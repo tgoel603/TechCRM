@@ -8,11 +8,59 @@ export default function Navbar() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [loginRole, setModalRole] = useState('user'); // 'user' or 'admin'
   const [showPassword, setShowPassword] = useState(false);
+  const [credentials, setCredentials] = useState({ email: '', password: '' });
+  const [authError, setAuthError] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
+
+  const apiBaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
   const triggerAuthGate = (role) => {
     setModalRole(role);
+    setAuthError('');
+    setCredentials({ email: '', password: '' });
     setAuthModalOpen(true);
     setIsOpen(false); // Closes mobile drawer if active
+  };
+
+  const handleCredentialChange = (event) => {
+    const { name, value } = event.target;
+    setCredentials((current) => ({ ...current, [name]: value }));
+  };
+
+  const handleAuthSubmit = async (event) => {
+    event.preventDefault();
+    setAuthError('');
+    setAuthLoading(true);
+
+    try {
+      const response = await fetch(`${apiBaseUrl}/${loginRole}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials),
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Login failed');
+      }
+
+      localStorage.setItem('techcrmAuth', JSON.stringify({
+        token: data.token,
+        user: data.user,
+      }));
+      setAuthModalOpen(false);
+
+      if (data.user.role === 'user') {
+        window.history.pushState({}, '', '/user-dashboard');
+        window.dispatchEvent(new Event('techcrm-auth-change'));
+      } else {
+        setAuthError('Admin login successful. Admin dashboard route is ready for the admin developer.');
+      }
+    } catch (error) {
+      setAuthError(error.message);
+    } finally {
+      setAuthLoading(false);
+    }
   };
 
   return (
@@ -171,13 +219,16 @@ export default function Navbar() {
                   </div>
 
                   {/* Input Fields */}
-                  <form onSubmit={(e) => e.preventDefault()} className="auth-form-fields-stack">
+                  <form onSubmit={handleAuthSubmit} className="auth-form-fields-stack">
                     <div className="auth-input-wrapper">
                       <User className="auth-field-icon" />
                       <input 
-                        type="text" 
+                        type="email" 
+                        name="email"
+                        value={credentials.email}
+                        onChange={handleCredentialChange}
                         required 
-                        placeholder={loginRole === 'user' ? "Corporate ID or Email" : "Admin Network Username"} 
+                        placeholder={loginRole === 'user' ? "User email address" : "Admin email address"} 
                         className="auth-input-text" 
                       />
                     </div>
@@ -186,6 +237,9 @@ export default function Navbar() {
                       <Lock className="auth-field-icon" />
                       <input 
                         type={showPassword ? "text" : "password"} 
+                        name="password"
+                        value={credentials.password}
+                        onChange={handleCredentialChange}
                         required 
                         placeholder="Security Password Phrase" 
                         className="auth-input-text" 
@@ -207,13 +261,16 @@ export default function Navbar() {
                       <span className="forgot-password-link">Reset Credentials?</span>
                     </div>
 
+                    {authError && <div className="auth-inline-message">{authError}</div>}
+
                     <motion.button 
                       whileHover={{ scale: 1.01 }}
                       whileTap={{ scale: 0.99 }}
                       type="submit" 
+                      disabled={authLoading}
                       className={`auth-submit-btn-premium ${loginRole === 'admin' ? 'admin-gradient' : 'user-gradient'}`}
                     >
-                      Authenticate Credentials <MoveRight className="w-4 h-4 ml-1" />
+                      {authLoading ? 'Checking Credentials' : 'Authenticate Credentials'} <MoveRight className="w-4 h-4 ml-1" />
                     </motion.button>
                   </form>
                 </div>
