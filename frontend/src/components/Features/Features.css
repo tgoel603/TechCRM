@@ -3,187 +3,294 @@
   background-color: #ffffff;
 }
 
-/* Cyberpunk Dark Strip Styles */
-.dark-grid-strip {
+/* ==========================================================================
+   🏛️ ULTRA-PREMIUM HIGH-CONTRAST MISSION BLUEPRINT SECTION STYLES
+   ========================================================================== */
+.mission-blueprint-section {
+  width: 100%;
+  background: radial-gradient(circle at 20% 30%, #bad3ee 0%, #d8e7fe 50%, #ffffff 100%);
+  padding: 8.5rem 0;
   position: relative;
-  background-color: #020617; 
-  color: #ffffff;
-  padding: 2rem 1.5rem;
-  text-align: center;
   overflow: hidden;
-  border-bottom: 1px solid rgba(37, 99, 235, 0.12);
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.grid-overlay {
+/* 🕸️ Enhanced Animated Tech Grid Overlay */
+.blueprint-mesh-pattern {
   position: absolute;
   inset: 0;
-  opacity: 0.18;
+  opacity: 0.35;
   background-image: 
-    linear-gradient(to right, #0f172a 1px, transparent 1px), 
-    linear-gradient(to bottom, #0f172a 1px, transparent 1px);
-  background-size: 3.5rem 3.5rem;
+    linear-gradient(to right, rgba(148, 163, 184, 0.15) 1px, transparent 1px), 
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.15) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  pointer-events: none;
+}
+
+/* Premium Light Aura Behind Section */
+.blueprint-ambient-glow-node {
+  position: absolute;
+  top: 30%;
+  right: 10%;
+  width: 40rem;
+  height: 40rem;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.04) 0%, transparent 75%);
+  filter: blur(100px);
+  pointer-events: none;
   z-index: 1;
 }
 
-.neon-glow-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 45rem;
-  height: 22rem;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
-  filter: blur(90px);
-  pointer-events: none;
-  z-index: 2;
+.blueprint-container {
+  max-w: 80rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 5;
 }
 
-.neon-glow-indigo {
-  position: absolute;
-  bottom: -20%;
-  left: 25%;
-  width: 40rem;
-  height: 25rem;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, transparent 65%);
-  filter: blur(100px);
-  pointer-events: none;
-  z-index: 2;
+.blueprint-split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5rem;
+  align-items: center;
 }
 
-.strip-floating-node {
-  position: absolute;
-  display: none;
+@media (min-width: 1024px) {
+  .blueprint-split-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+.blueprint-thesis-block {
+  text-align: left;
+}
+
+@media (min-width: 1024px) {
+  .blueprint-thesis-block { grid-column: span 5 / span 5; }
+}
+
+/* Eye-Catchy Tag Animation */
+.blueprint-mini-tag-animated {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 8px 14px;
-  border-radius: 12px;
-  backdrop-filter: blur(6px);
-  z-index: 3;
+  background-color: #ffffff;
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.04);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.75rem;
 }
 
-@media (min-width: 1280px) {
-  .strip-floating-node { display: flex; }
-}
-
-.node-pos-left {
-  left: 5%;
-  top: 25%;
-  animation: floatNodesY 6s ease-in-out infinite;
-}
-
-.node-pos-right {
-  right: 5%;
-  bottom: 25%;
-  animation: floatNodesY 6s ease-in-out infinite 1.5s;
-}
-
-@keyframes floatNodesY {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.strip-content {
-  position: relative;
-  z-index: 10;
-  max-w: 48rem;
-  margin: 0 auto;
-}
-
-.strip-heading {
+.blueprint-statement-text {
   font-size: 34px;
-  font-weight: 900;
+  font-weight: 950;
+  color: #0f172a;
   letter-spacing: -0.04em;
   line-height: 1.15;
 }
 
-@media (min-width: 640px) {
-  .strip-heading { font-size: 52px; }
-}
+@media (min-width: 640px) { .blueprint-statement-text { font-size: 44px; } }
 
-.strikethrough {
-  text-decoration: line-through;
-}
-
-.underline-accent {
-  color: #38bdf8;
+/* Dynamic Multi-Color Text Glow */
+.premium-gradient-text-glow {
+  background: linear-gradient(to right, #2563eb, #1d4ed8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   position: relative;
 }
 
-.underline-accent::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(to right, #38bdf8, #2563eb);
-  border-radius: 2px;
-}
-
-.toggle-badge-dock {
-  margin-top: 3.5rem;
-  display: inline-flex;
-  background-color: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 4px;
-  border-radius: 9999px;
-  max-width: 28rem;
-  width: 100%;
-  cursor: pointer;
-}
-
-.toggle-track-container {
-  position: relative;
-  display: flex;
-  width: 100%;
-  height: 44px;
-  align-items: center;
-}
-
-.toggle-active-bg-pill {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 50%;
-  background: #ffffff;
-  border-radius: 9999px;
-  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
-  z-index: 1;
-}
-
-.toggle-label-span {
-  flex: 1;
-  font-size: 13px;
-  font-weight: 700;
+.blueprint-sub-statement {
+  margin-top: 1.5rem;
+  font-size: 15.5px;
   color: #475569;
-  text-align: center;
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+/* 📊 CARDS PILLARS GRID FRAMEWORK */
+.blueprint-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
   position: relative;
   z-index: 5;
+}
+
+@media (min-width: 640px) { .blueprint-pillars-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .blueprint-pillars-grid { grid-column: span 7 / span 7; } }
+
+/* ==========================================================================
+   ⚡ HYPER-PREMIUM EYE-CATCHY CARD FLOATING EFFECT (Targeting image_4a8722.jpg)
+   ========================================================================== */
+.pillar-minimal-card-premium {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 24px;
+  padding: 28px;
+  text-align: left;
+  overflow: hidden;
+  z-index: 5;
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 🚀 INFINITE WAVE FLOATING PHYSICS MATRIX USING STAGGERED CHILD TIMINGS */
+.blueprint-pillars-grid > div:nth-child(1) .pillar-minimal-card-premium {
+  animation: premiumFloatNodeOne 5.5s ease-in-out infinite;
+}
+.blueprint-pillars-grid > div:nth-child(2) .pillar-minimal-card-premium {
+  animation: premiumFloatNodeTwo 6.2s ease-in-out infinite 0.4s;
+}
+.blueprint-pillars-grid > div:nth-child(3) .pillar-minimal-card-premium {
+  animation: premiumFloatNodeTwo 5.8s ease-in-out infinite 0.2s;
+}
+.blueprint-pillars-grid > div:nth-child(4) .pillar-minimal-card-premium {
+  animation: premiumFloatNodeOne 6.5s ease-in-out infinite 0.6s;
+}
+
+@keyframes premiumFloatNodeOne {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-0.5deg); }
+}
+
+@keyframes premiumFloatNodeTwo {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(0.5deg); }
+}
+
+/* Pause animations completely on mouse hover so users can interact cleanly */
+.blueprint-pillars-grid > div:hover .pillar-minimal-card-premium {
+  animation-play-state: paused !important;
+  transform: translateY(-12px) scale(1.02) !important;
+}
+
+/* 🔵 Interactive Radial Neon Spot Light Glow behind card content */
+.pillar-minimal-card-premium::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle at center, rgba(37, 99, 235, 0.08) 0%, transparent 60%);
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hover Action States Trigger */
+.pillar-minimal-card-premium:hover {
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  box-shadow: 0 35px 65px -15px rgba(37, 99, 235, 0.14), 
+              0 0 0 1px rgba(37, 99, 235, 0.05) !important;
+}
+
+/* Activating the neon glow ring on hover */
+.pillar-minimal-card-premium:hover::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Interactive Hover Bottom Accent Trail Line */
+.card-hover-border-trail {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(to right, #2563eb, #38bdf8, #2563eb);
+  background-size: 200% auto;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pillar-minimal-card-premium:hover .card-hover-border-trail {
+  transform: scaleX(1);
+  animation: dynamicGlowShift 2s linear infinite;
+}
+
+@keyframes dynamicGlowShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.pillar-header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 🛡️ Icon Box Dynamic Fluidity Elevation */
+.pillar-icon-box-premium {
+  width: 44px;
+  height: 44px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Transforming icon background into soft blue splash container on card touch */
+.pillar-minimal-card-premium:hover .pillar-icon-box-premium {
+  background-color: rgba(37, 99, 235, 0.06);
+  border-color: rgba(37, 99, 235, 0.25);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+}
+
+.pillar-title-text-premium {
+  font-size: 16px;
+  font-weight: 850;
+  color: #0f172a;
+  letter-spacing: -0.02em;
   transition: color 0.3s ease;
 }
 
-.text-dark-active {
-  color: #0f172a !important;
+/* Subtle accent shift on headline text */
+.pillar-minimal-card-premium:hover .pillar-title-text-premium {
+  color: #1e40af;
 }
 
-/* 🔥 CORE FEATURES SECTION - Injected Soft Bluish Radial Blend Background */
+.pillar-desc-text-premium {
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: #64748b;
+  line-height: 1.6;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.pillar-minimal-card-premium:hover .pillar-desc-text-premium {
+  color: #334155;
+}
+
+/* ==========================================================================
+   🧩 EXISTING UNTOUCHED CORE TRACK LOGIC BELOW
+   ========================================================================== */
 .core-features-deck {
-  padding: 6.5rem 0;
+  padding: 4.5rem 0;
   position: relative;
-  /* Soft bluish layered wash vignette */
   background: radial-gradient(circle at 50% 50%, #c7dbf0 10%, #e4eaf0 40%, #ffffff 100%);
 }
 
 .deck-container {
   position: relative;
   z-index: 5;
-  max-w: 80rem;
+  max-width: 80rem;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1rem;
 }
 
 .deck-header-text {
@@ -207,7 +314,7 @@
   font-size: 36px;
   font-weight: 950;
   color: #0f172a;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   margin-top: 20px;
   line-height: 1.15;
 }
@@ -227,7 +334,6 @@
   overflow-x: auto;
   padding-bottom: 12px;
   margin-bottom: 3.5rem;
-  scrollbar-width: none;
 }
 
 .features-tab-bar-scroller::-webkit-scrollbar {
@@ -236,20 +342,21 @@
 
 .features-tab-bar {
   display: flex;
-  background-color: rgba(241, 245, 249, 0.7);
+  background-color: rgba(193, 209, 255, 0.7);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(226, 232, 240, 0.8);
   padding: 6px;
   border-radius: 24px;
-  min-width: 62rem;
+  min-width: 48rem;
   margin: 0 auto;
 }
 
 .tab-btn-pill {
   position: relative;
   flex: 1;
-  padding: 16px 20px;
-  font-size: 14px;
+  padding: 14px 16px;
+  font-size: 13px;
   font-weight: 700;
   border-radius: 18px;
   border: none;
@@ -298,11 +405,12 @@
 
 /* Main Active View Card */
 .active-card-frame {
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(242, 244, 248, 0.9);
+  -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(241, 245, 249, 0.8);
-  border-radius: 40px;
-  padding: 32px;
+  border-radius: 24px;
+  padding: 20px;
   box-shadow: 0 30px 60px -15px var(--dynamic-glow, rgba(15, 23, 42, 0.03));
   transition: box-shadow 0.4s ease;
 }
@@ -344,7 +452,7 @@
 }
 
 .media-frame-container {
-  border-radius: 24px;
+  border-radius: 20px;
   overflow: hidden;
   border: 1px solid #e2e8f0;
   background-color: #ffffff;
@@ -359,11 +467,11 @@
 
 .mock-window-header {
   background-color: #f8fafc;
-  padding: 16px 24px;
+  padding: 14px 16px;
   display: flex;
   align-items: center;
   border-bottom: 1px solid #f1f5f9;
-  gap: 24px;
+  gap: 14px;
 }
 
 .mock-dots {
@@ -393,7 +501,7 @@
 }
 
 .mock-window-body {
-  padding: 36px;
+  padding: 24px;
   min-height: 240px;
   display: flex;
   align-items: center;
@@ -407,6 +515,7 @@
   bottom: 20px;
   right: 20px;
   background-color: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.6);
   padding: 12px 20px;
@@ -427,4 +536,53 @@
 
 .overlay-text {
   letter-spacing: 0.06em;
+}
+
+@media (min-width: 640px) {
+  .dark-grid-strip {
+    padding: 2rem 1.5rem;
+  }
+
+  .toggle-badge-dock {
+    margin-top: 3.5rem;
+  }
+
+  .toggle-label-span {
+    font-size: 13px;
+  }
+
+  .core-features-deck {
+    padding: 6.5rem 0;
+  }
+
+  .deck-container {
+    padding: 0 1.5rem;
+  }
+
+  .features-tab-bar {
+    min-width: 62rem;
+  }
+
+  .tab-btn-pill {
+    padding: 16px 20px;
+    font-size: 14px;
+  }
+
+  .active-card-frame {
+    border-radius: 40px;
+    padding: 32px;
+  }
+
+  .media-frame-container {
+    border-radius: 24px;
+  }
+
+  .mock-window-header {
+    padding: 16px 24px;
+    gap: 24px;
+  }
+
+  .mock-window-body {
+    padding: 36px;
+  }
 }

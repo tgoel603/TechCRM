@@ -1,6 +1,5 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import { Activity, ArrowUp, Terminal, Cpu, Sparkles, Globe2, ChevronRight } from 'lucide-react';
+import { Activity, ArrowUp, Terminal, Cpu, ChevronRight } from 'lucide-react';
 import './Footer.css';
 
 export default function Footer() {
