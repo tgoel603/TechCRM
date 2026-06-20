@@ -4,6 +4,7 @@ const cors = require('cors');
 const express = require('express');
 const adminAuthRoutes = require('./admin/routes/authRoutes');
 const userAuthRoutes = require('./user/routes/authRoutes');
+const userClientRoutes = require('./user/routes/clientRoutes');
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/admin/auth', adminAuthRoutes);
 app.use('/api/user/auth', userAuthRoutes);
+app.use('/api/user/clients', userClientRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
