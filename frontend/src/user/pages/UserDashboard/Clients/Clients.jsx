@@ -1,7 +1,7 @@
 import "./Clients.css";
 import { useEffect, useMemo, useState } from "react";
 import { Mail, Pencil, Phone, Plus, Search, Trash2, X } from "lucide-react";
-import { createClient, deleteClient, getClients, updateClient } from "../../../services/clientService";
+import { createClient, deleteClient, getClients, updateClient } from "../../../../services/clientService";
 import {
   AreaChart, Area, BarChart, Bar, XAxis, YAxis, Tooltip,
   ResponsiveContainer, PieChart, Pie, Cell, CartesianGrid,
