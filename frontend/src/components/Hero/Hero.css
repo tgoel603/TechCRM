@@ -170,11 +170,11 @@
   height: 16px;
 }
 
-/* 📊 Premium Metrics Showcase Section Style Configuration */
+/* 📊 Premium Metrics Showcase Section Style Configuration - COMPACT VERSION */
 .metrics-showcase-wrapper {
-  margin-top: 5rem;
+  margin-top: 3rem; /* Pehle 5rem tha, upper space kam kiya */
   width: 100%;
-  max-width: 72rem;
+  max-width: 68rem; /* Width thodi tight ki taaki sleek lage */
   margin-left: auto;
   margin-right: auto;
 }
@@ -182,7 +182,7 @@
 .metrics-cards-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 20px; /* Card ke beech ka gap kam kiya */
   width: 100%;
 }
 
@@ -203,13 +203,13 @@
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid #e2e8f0;
-  border-radius: 24px;
-  padding: 32px;
+  border-radius: 18px; /* Corners thode compact kiye */
+  padding: 20px 22px; /* Padding 32px se ghatakar 20px ki */
   text-align: left;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 280px;
+  min-height: 200px; /* Box ki height 280px se kam karke 200px ki */
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.03);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -226,35 +226,35 @@
 }
 
 .metric-icon-box {
-  width: 44px;
-  height: 44px;
+  width: 38px; /* Icon container chota kiya */
+  height: 38px;
   background-color: #f1f5f9;
-  border-radius: 12px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .metric-icon-element {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 .live-pulse-tag {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   color: #64748b;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background-color: #f1f5f9;
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 9999px;
 }
 
 .pulse-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   background-color: #10b981;
   border-radius: 50%;
   display: inline-block;
@@ -267,11 +267,11 @@
 }
 
 .metric-value-block {
-  margin: 24px 0;
+  margin: 12px 0; /* Elements ke beech ka space adha kiya */
 }
 
 .metric-large-value {
-  font-size: 44px;
+  font-size: 34px; /* Font size 44px se kam karke 34px kiya */
   font-weight: 900;
   color: #0f172a;
   letter-spacing: -0.03em;
@@ -280,23 +280,23 @@
 
 .metric-sub-percentage {
   display: block;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   color: #10b981;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .metric-card-title {
-  font-size: 15px;
+  font-size: 14px; /* Title text thoda subtle kiya */
   font-weight: 800;
   color: #1e293b;
   letter-spacing: -0.01em;
 }
 
 .metric-card-desc {
-  font-size: 13px;
+  font-size: 12.5px;
   color: #64748b;
-  line-height: 1.5;
-  margin-top: 4px;
+  line-height: 1.45;
+  margin-top: 3px;
   font-weight: 500;
 }

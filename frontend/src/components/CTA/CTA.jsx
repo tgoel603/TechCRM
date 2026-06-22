@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, Send, Terminal, Cpu, Database, Network } from 'lucide-react';
+import { X, Sparkles, Send, Laptop, Phone, Mail, User } from 'lucide-react';
 import './CTA.css';
 
 export default function CTA() {
@@ -8,10 +8,21 @@ export default function CTA() {
   const [modalType, setModalType] = useState('demo'); // 'demo' or 'contact'
   const [formSubmitted, setFormSubmitted] = useState(false);
 
+  // Form input field local states
+  const [userName, setUserName] = useState('');
+  const [userEmail, setUserEmail] = useState('');
+  const [userPhone, setUserPhone] = useState('');
+  const [userMessage, setUserMessage] = useState('');
+
   const triggerModal = (type) => {
     setModalType(type);
     setModalOpen(true);
     setFormSubmitted(false);
+    // Clear old inputs on re-open
+    setUserName('');
+    setUserEmail('');
+    setUserPhone('');
+    setUserMessage('');
   };
 
   const handleFormSubmit = (e) => {
@@ -22,43 +33,45 @@ export default function CTA() {
   return (
     <div className="cta-wrapper">
       <div className="cta-inner-container">
-        {/* Blue Gradient Panel Match to image_ee7781.jpg */}
+        
+        {/* Main Banner Block */}
         <div className="blue-gradient-panel">
           <div className="radial-glow-layer" />
           
           <div className="panel-content-lock">
             <h2 className="panel-headline">
-              Unify operations with an <br /> <span >Agentic</span> infrastructure
+              Manage your business <br /> effortlessly in one place
             </h2>
             <p className="panel-body-text">
-              Consolidate distributed multi-tenant law practices onto an asynchronous action framework. Orchestrate sub-millisecond conflict scans, native LEDES routing matrices, and secure metadata compilation loops effortlessly.
+              Bring your clients, team operations, and data together securely. 
+              Automate your daily repetitive tasks and save manual setup time every single week.
             </p>
             
-            {/* Dual Action Dock Array */}
+            {/* Call to Action Buttons */}
             <div className="panel-action-dock">
               <motion.button 
-                whileHover={{ scale: 1.04, y: -2 }}
+                whileHover={{ scale: 1.03, y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => triggerModal('demo')}
                 className="btn-cta-primary"
               >
-                <Terminal className="w-4 h-4 mr-2 inline" /> Initialize Demo Instance
+                <Laptop className="w-4 h-4" /> Book a Free Demo
               </motion.button>
 
               <motion.button 
-                whileHover={{ scale: 1.04, y: -2 }}
+                whileHover={{ scale: 1.03, y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => triggerModal('contact')}
                 className="btn-cta-secondary"
               >
-                <Cpu className="w-4 h-4 mr-2 inline" /> Connect Systems Expert
+                <Phone className="w-4 h-4" /> Talk to an Expert
               </motion.button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Interactive Eye-Catchy Form Modal Overlay */}
+      {/* Pop-up Interactive Dialog Box */}
       <AnimatePresence>
         {modalOpen && (
           <div className="modal-fixed-viewport">
@@ -71,100 +84,136 @@ export default function CTA() {
             />
             
             <motion.div 
-              initial={{ opacity: 0, scale: 0.93, y: 30 }} 
+              initial={{ opacity: 0, scale: 0.96, y: 15 }} 
               animate={{ opacity: 1, scale: 1, y: 0 }} 
-              exit={{ opacity: 0, scale: 0.93, y: 30 }} 
-              transition={{ type: "spring", stiffness: 300, damping: 28 }}
+              exit={{ opacity: 0, scale: 0.96, y: 15 }} 
+              transition={{ type: "spring", stiffness: 340, damping: 28 }}
               className="modal-card-sheet-premium"
             >
               <button onClick={() => setModalOpen(false)} className="modal-close-btn">
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
 
-              {/* Split Content Grid Block */}
               <div className="modal-split-grid">
                 
-                {/* Left Visual Badge Column */}
+                {/* Left Side Aesthetic Info Sidebar */}
                 <div className="modal-visual-sidebar">
                   <div className="sidebar-glow-node" />
                   <div className="sidebar-content-wrapper">
                     <div className="sidebar-logo-mark">
-                      <Sparkles className="w-5 h-5 text-blue-400 animate-pulse" />
+                      <Sparkles className="w-4 h-4 text-blue-400" />
                     </div>
                     <div>
-                      <h4 className="sidebar-title-heading">TechCRM Core Systems</h4>
-                      <p className="sidebar-desc-text">Asynchronous system validation running high-density concurrent ingestion tasks safely across decoupled cluster layers.</p>
+                      <h4 className="sidebar-title-heading">TechCRM Platform</h4>
+                      <p className="sidebar-desc-text">
+                        A simple, easy-to-use business management system built to grow alongside your team.
+                      </p>
                     </div>
                     <div className="sidebar-metric-badge">
                       <span className="badge-pulse-indicator" />
-                      <span>Node Cluster: Active</span>
+                      <span>Server: Online</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Right Form Fields Column */}
+                {/* Right Side Form Panel */}
                 <div className="modal-form-workspace">
                   {!formSubmitted ? (
                     <form onSubmit={handleFormSubmit} className="modal-form-fields">
                       <div className="modal-badge-group">
                         <span className="modal-badge-text">
-                          {modalType === 'demo' ? 'Deployment Token' : 'System Integration Request'}
+                          {modalType === 'demo' ? 'Free Product Tour' : 'Direct Message'}
                         </span>
                       </div>
                       
                       <h3 className="modal-main-title">
-                        {modalType === 'demo' ? 'Provision Demo Sandbox' : 'Contact Infrastructure Team'}
+                        {modalType === 'demo' ? 'Request a Demo' : 'Get in Touch'}
                       </h3>
                       <p className="modal-subtext">
                         {modalType === 'demo' 
-                          ? 'Map custom database schemas and agentic pipeline settings to your technical practice track.' 
-                          : 'Configure real-time API sync maps and microservice allocation rules with our core engineers.'}
+                          ? 'Fill out this form to get a custom walkthrough of our platform.' 
+                          : 'Have questions? Leave us a message and we will respond within 24 hours.'}
                       </p>
 
                       <div className="form-input-grid-fields">
+                        {/* Name Input field */}
                         <div className="input-with-icon-wrapper">
-                          <Terminal className="input-field-icon" />
-                          <input type="text" required placeholder="Lead Systems Engineer Name" className="form-input-text" />
+                          <User className="input-field-icon" />
+                          <input 
+                            type="text" 
+                            required 
+                            value={userName}
+                            onChange={(e) => setUserName(e.target.value)}
+                            placeholder="Your Full Name" 
+                            className="form-input-text" 
+                          />
                         </div>
 
+                        {/* Email Input field */}
                         <div className="input-with-icon-wrapper">
-                          <Database className="input-field-icon" />
-                          <input type="email" required placeholder="Corporate Network Email" className="form-input-text" />
+                          <Mail className="input-field-icon" />
+                          <input 
+                            type="email" 
+                            required 
+                            value={userEmail}
+                            onChange={(e) => setUserEmail(e.target.value)}
+                            placeholder="Email Address" 
+                            className="form-input-text" 
+                          />
                         </div>
 
+                        {/* Phone Input field */}
                         <div className="input-with-icon-wrapper">
-                          <Network className="input-field-icon" />
-                          <input type="tel" required placeholder="Direct Extension Number" className="form-input-text" />
+                          <Phone className="input-field-icon" />
+                          <input 
+                            type="tel" 
+                            required 
+                            value={userPhone}
+                            onChange={(e) => setUserPhone(e.target.value)}
+                            placeholder="Phone Number" 
+                            className="form-input-text" 
+                          />
                         </div>
 
+                        {/* Message / Description area */}
                         <div className="input-with-icon-wrapper">
-                          <textarea rows="3" placeholder="Describe your data layer parameters, legacy CRM stack, or monthly volume load metrics..." className="form-textarea-text" />
+                          <textarea 
+                            rows="2" 
+                            value={userMessage}
+                            onChange={(e) => setUserMessage(e.target.value)}
+                            placeholder="Message or requirements (Optional)..." 
+                            className="form-textarea-text" 
+                          />
                         </div>
                         
+                        {/* Form Submit Button */}
                         <motion.button 
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
+                          whileHover={{ scale: 1.01 }}
+                          whileTap={{ scale: 0.99 }}
                           type="submit" 
                           className="form-submit-btn-premium"
                         >
-                          Submit Core Credentials <Send className="w-4 h-4 ml-1" />
+                          Submit Info <Send className="w-3.5 h-3.5 ml-1" />
                         </motion.button>
                       </div>
                     </form>
                   ) : (
+                    /* Clean Success Screen State */
                     <motion.div 
                       initial={{ opacity: 0, scale: 0.95 }} 
                       animate={{ opacity: 1, scale: 1 }} 
                       className="success-state-container"
                     >
                       <div className="success-icon-shield">
-                        <Sparkles className="w-8 h-8 text-emerald-500" />
+                        <Sparkles className="w-6 h-6 text-emerald-500" />
                       </div>
-                      <h3 className="success-main-title">Handshake Instantiated</h3>
+                      <h3 className="success-main-title">Thank You!</h3>
                       <p className="success-desc-text">
-                        Your architectural configuration request has locked securely. Access token keys and API framework templates will be routed to your network address shortly.
+                        Your submission has been safely received. Our team will get back to you shortly.
                       </p>
-                      <button onClick={() => setModalOpen(false)} className="btn-success-close">Dismiss Terminal</button>
+                      <button onClick={() => setModalOpen(false)} className="btn-success-close">
+                        Close
+                      </button>
                     </motion.div>
                   )}
                 </div>
