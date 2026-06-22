@@ -1,0 +1,301 @@
+/* Shared responsive layer for the full user dashboard. */
+.user-layout,
+.user-layout * {
+  box-sizing: border-box;
+}
+
+.user-layout {
+  overflow-x: clip;
+}
+
+.user-layout-main,
+.user-layout-content,
+.dashboard-page-animate {
+  min-width: 0;
+}
+
+.user-layout-content > .dashboard-page-animate > * {
+  max-width: 100%;
+}
+
+.user-layout img,
+.user-layout svg,
+.user-layout canvas {
+  max-width: 100%;
+}
+
+.user-layout .panel,
+.user-layout .stat-card,
+.user-layout .account-panel,
+.user-layout .client-modal,
+.user-layout .appointment-modal,
+.user-layout .account-event-modal {
+  max-width: 100%;
+}
+
+.user-layout .panel:has(.data-table),
+.user-layout .clients-table-panel,
+.user-layout .cases-table-panel,
+.user-layout .docs-table-panel {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.user-layout .data-table {
+  min-width: 760px;
+}
+
+.user-layout .recharts-responsive-container {
+  min-width: 0;
+}
+
+@media (max-width: 1280px) {
+  .user-layout-content {
+    padding: 22px;
+  }
+
+  .user-layout .stats-grid,
+  .user-layout .clients-stats-grid,
+  .user-layout .docs-stats-grid,
+  .appointment-page .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .user-layout .clients-charts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .user-layout .content-grid,
+  .user-layout .appointment-chart-grid,
+  .user-layout .appointment-grid,
+  .user-layout .account-calendar-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .user-layout-topbar {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .user-layout-title {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .user-layout-actions {
+    flex: 0 0 auto;
+  }
+
+  .user-layout-search {
+    order: 2;
+    width: 100%;
+    flex: 1 0 100%;
+  }
+
+  .user-sidebar {
+    width: min(86vw, 300px);
+  }
+}
+
+@media (max-width: 900px) {
+  .user-layout .clients-toolbar,
+  .user-layout .appointment-toolbar,
+  .user-layout .docs-header-row,
+  .user-layout .docs-toolbar,
+  .user-layout .account-page-header,
+  .user-layout .account-hero {
+    align-items: stretch !important;
+    flex-direction: column !important;
+  }
+
+  .user-layout .docs-toolbar-right,
+  .user-layout .docs-tabs,
+  .user-layout .client-action-buttons,
+  .user-layout .appointment-card-header,
+  .user-layout .appointment-card-footer {
+    flex-wrap: wrap;
+  }
+
+  .user-layout .clients-search-wrap,
+  .user-layout .docs-search-wrap,
+  .user-layout .appointment-search,
+  .user-layout .clients-filter-select,
+  .user-layout .docs-search-input,
+  .user-layout .btn,
+  .user-layout .account-primary-btn,
+  .user-layout .account-secondary-btn {
+    width: 100%;
+  }
+
+  .user-layout .account-grid,
+  .user-layout .account-form-grid,
+  .user-layout .client-form-grid,
+  .user-layout .appointment-modal-grid,
+  .user-layout .account-modal-grid,
+  .user-layout .appointment-create-panel,
+  .user-layout .docs-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .user-layout .account-span-2,
+  .user-layout .appointment-modal-grid label:first-child,
+  .user-layout .appointment-modal-grid label:nth-child(2),
+  .user-layout .account-modal-grid label:first-child,
+  .user-layout .account-modal-grid label:nth-child(2) {
+    grid-column: auto !important;
+  }
+
+  .user-layout .ai-layout {
+    height: auto !important;
+    min-height: calc(100dvh - 180px);
+    flex-direction: column;
+  }
+
+  .user-layout .ai-sidebar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .user-layout .ai-chat-panel {
+    min-height: 62dvh;
+  }
+}
+
+@media (max-width: 720px) {
+  .user-layout-topbar {
+    gap: 12px;
+  }
+
+  .user-layout-actions {
+    margin-left: auto;
+  }
+
+  .user-layout-search {
+    display: flex;
+  }
+
+  .user-profile-button {
+    width: 42px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .user-profile-button span,
+  .user-profile-button svg:last-child {
+    display: none;
+  }
+
+  .user-profile-dropdown {
+    right: -2px;
+    width: min(230px, calc(100vw - 28px));
+  }
+
+  .user-layout .stats-grid,
+  .user-layout .clients-stats-grid,
+  .user-layout .docs-stats-grid,
+  .appointment-page .stats-grid,
+  .user-layout .clients-charts-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .user-layout .panel,
+  .user-layout .stat-card,
+  .user-layout .account-panel {
+    padding: 16px;
+  }
+
+  .user-layout .docs-toolbar,
+  .user-layout .docs-pagination,
+  .user-layout .docs-grid {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .user-layout-content {
+    padding: 14px;
+  }
+
+  .user-layout-topbar {
+    padding: 12px 14px;
+  }
+
+  .user-layout-title h1 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+
+  .user-layout-title p {
+    font-size: 11px;
+  }
+
+  .user-icon-button,
+  .user-menu-button,
+  .user-profile-button {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    border-radius: 10px;
+  }
+
+  .user-layout-search {
+    min-height: 40px;
+  }
+
+  .user-layout .data-table {
+    min-width: 680px;
+    font-size: 12px;
+  }
+
+  .user-layout .data-table th,
+  .user-layout .data-table td {
+    padding: 9px 10px;
+  }
+
+  .user-layout .client-modal,
+  .user-layout .appointment-modal,
+  .user-layout .account-event-modal {
+    max-height: calc(100dvh - 28px);
+    overflow-y: auto;
+    padding: 18px;
+  }
+
+  .user-layout .client-modal-actions,
+  .user-layout .appointment-modal-actions,
+  .user-layout .account-modal-actions {
+    flex-direction: column-reverse !important;
+  }
+
+  .user-layout .ai-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .user-layout .ai-message-bubble {
+    max-width: 86%;
+  }
+
+  .user-layout .ai-input-bar,
+  .user-layout .input-area,
+  .user-layout .chat-footer {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .user-layout .chip-bar {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .user-layout .account-month-grid {
+    gap: 5px;
+  }
+
+  .user-layout .account-month-grid button {
+    border-radius: 8px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,47 @@
+/* =====================
+   NOT FOUND PAGE
+   ===================== */
+.not-found-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9fafb;
+}
+.not-found-card {
+  background: white;
+  border-radius: 12px;
+  padding: 32px 40px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  max-width: 420px;
+  width: 100%;
+}
+.not-found-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.not-found-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+.not-found-msg {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 20px;
+}
+.not-found-btn {
+  display: inline-block;
+  padding: 9px 20px;
+  background: hsl(221,83%,53%);
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.not-found-btn:hover { background: hsl(221,83%,46%); }

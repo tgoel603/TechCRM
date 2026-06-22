@@ -1,4 +1,4 @@
- import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { motion } from 'framer-motion';
@@ -9,6 +9,7 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
   const [authMode, setAuthMode] = useState('signin');
   const [loginRole, setLoginRole] = useState(initialRole);
   const [showPassword, setShowPassword] = useState(false);
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -22,6 +23,7 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
 
     try {
       if (loginRole === 'admin') {
+        // ── Admin Login ──────────────────────────────────────────
         const res = await axios.post('http://localhost:5000/api/admin/auth/login', {
           email,
           password,
@@ -32,8 +34,39 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
           onClose();
           navigate('/admin/dashboard');
         }
+
       } else {
-        alert('User login coming soon!');
+        // ── User Login / Signup ──────────────────────────────────
+        if (authMode === 'signin') {
+          const res = await axios.post('http://localhost:5000/api/user/auth/login', {
+            email,
+            password,
+          });
+          if (res.data.success) {
+            localStorage.setItem('userToken', res.data.data.accessToken);
+            localStorage.setItem('userData', JSON.stringify(res.data.data.user));
+            onClose();
+            navigate('/user');
+          }
+        } else {
+          // Signup
+          if (!name.trim()) {
+            setError('Naam likhna zaroori hai.');
+            setLoading(false);
+            return;
+          }
+          const res = await axios.post('http://localhost:5000/api/user/auth/signup', {
+            name,
+            email,
+            password,
+          });
+          if (res.data.success) {
+            localStorage.setItem('userToken', res.data.data.accessToken);
+            localStorage.setItem('userData', JSON.stringify(res.data.data.user));
+            onClose();
+            navigate('/user');
+          }
+        }
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed, dobara try karo');
@@ -147,7 +180,14 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
               {authMode === 'signup' && (
                 <div className="auth-input-wrapper">
                   <User className="auth-field-icon" />
-                  <input type="text" required placeholder="Full Operational Name" className="auth-input-text" />
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Full Operational Name"
+                    className="auth-input-text"
+                  />
                 </div>
               )}
 
@@ -202,9 +242,9 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
 
             <div className="auth-view-toggle-footer">
               {authMode === 'signin' ? (
-                <p>Don't have a secure workspace? <span onClick={() => setAuthMode('signup')} className="footer-action-trigger">Create an account</span></p>
+                <p>Don't have a secure workspace? <span onClick={() => { setAuthMode('signup'); setError(''); }} className="footer-action-trigger">Create an account</span></p>
               ) : (
-                <p>Already registered on network? <span onClick={() => setAuthMode('signin')} className="footer-action-trigger">Sign In instead</span></p>
+                <p>Already registered on network? <span onClick={() => { setAuthMode('signin'); setError(''); }} className="footer-action-trigger">Sign In instead</span></p>
               )}
             </div>
           </div>

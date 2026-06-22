@@ -42,6 +42,7 @@ import {
   MyCalendarPage,
   MyProfilePage,
 } from "./user/pages/UserDashboard/AccountPages/AccountPages";
+import "./user/responsive.css";
 
 function App() {
   return (
