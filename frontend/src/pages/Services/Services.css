@@ -1,15 +1,159 @@
-/* 🏛️ Services / Platform Module Base Core Layout Styles */
-.page-blueprint-wrapper {
-  width: 100%;
-  min-height: 85vh;
-  background-color: #f8fafc;
+.service-hero {
+  height: 60vh;
+  background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), 
+              url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
 }
 
-.page-hero-mesh {
-  max-w: 42rem;
-  margin: 0 auto;
-  text-align: center;
+.hero-content { max-width: 900px; padding: 0 20px; }
+.premium-about-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .hero-content h1 { font-size: 2.5rem; }
+  .service-hero { height: 50vh; }
+}
+.services-page-canvas { background: #F8FAFC; overflow-x: hidden; }
+.services-hero-banner { 
+  height: 60vh; 
+  display: flex; 
+  align-items: center; 
+  background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80'); 
+  background-size: cover; 
+  background-position: center;
+  position: relative;
+}
+.container { max-width: 1200px; }
+
+/* Container adjustments */
+
+
+/* Image rounding and shadow */
+.shadow-\[0_20px_50px_rgba\(0,0,0,0.1\)\] {
+  border-radius: 2rem;
+}
+
+/* Typography polish */
+.text-slate-900 {
+  letter-spacing: -0.02em;
+}
+
+/* Responsive adjustment for image order */
+@media (max-width: 768px) {
+  .md\:order-2 {
+    order: 1;
+  }
+}
+/* Ensure smooth interaction */
+.container { max-width: 1280px; }
+
+/* Subtle pulse for the icons */
+.bg-blue-600\/10 {
+  transition: all 0.3s ease;
+}
+.group:hover .bg-blue-600\/10 {
+  background-color: #2563eb;
+  color: white;
+}
+/* Add this to create the "Eye Catchy" feel */
+.services-page-canvas {
+  background: #f8fafc;
+}
+
+/* Rounded containers */
+/* Custom smooth transition for the card */
+.rounded-\[2\.5rem\] {
+  border-radius: 2.5rem;
+}
+
+/* Force image container to be responsive */
+.h-\[450px\] {
+  height: 450px;
+}
+/* Text enhancement */
+h2 {
+  background: linear-gradient(to bottom, #0f172a, #334155);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+
+/* Card Base Styling */
+
+.signature-services-section {
+  padding: 80px 0;
+  /* Requested Gradient */
+  background: linear-gradient(135deg, #0036ed, #6c8ed9, #6491da);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Add a subtle shine effect to the cards on hover */
+.signature-services-section .rounded-\[2rem\] {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.signature-services-section h4 {
+  letter-spacing: -0.5px;
+}
+.signature-card {
+  min-width: 280px;
+  padding: 32px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.4s ease;
+  border: 1px solid transparent;
+}
+
+/* Hover Effect: Border Glow */
+.signature-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+}
+
+/* Icon Box Styling */
+.icon-box {
+  width: 56px;
+  height: 56px;
+  background: #eff6ff;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  transition: background 0.3s ease;
+}
+
+.signature-card:hover .icon-box {
+  background: #2563eb;
+}
+
+.signature-card:hover .icon-box svg {
+  color: white !important;
+}
+
+/* Bottom decorative line */
+.card-hover-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: #2563eb;
+  transition: width 0.4s ease;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.signature-card:hover .card-hover-line {
+  width: 100%;
 }

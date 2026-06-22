@@ -20,9 +20,29 @@
 
 .contact-hero-banner {
   width: 100%;
+  min-height: 450px; /* Reduced height from your previous setting */
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
   overflow: hidden;
-  padding: 13rem 0 5rem 0;
+  background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  padding: 40px 0;
+}
+.contact-hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  /* Dark overlay for readability */
+  background: linear-gradient(180deg, rgba(130, 158, 252, 0.92) 0%, rgba(255, 255, 255, 0.98) 100%);
+  z-index: 0;
+}
+
+/* Ensure content sits on top of the overlay */
+.contact-hero-banner > .premium-about-container {
+  position: relative;
+  z-index: 1;
 }
 
 .contact-hero-bg-grid {
@@ -34,6 +54,11 @@
     linear-gradient(to bottom, rgba(37, 99, 235, 0.14) 1px, transparent 1px);
   background-size: 3.5rem 3.5rem;
   pointer-events: none;
+}
+.hero-main-title {
+  font-size: 3.5rem; /* Slightly reduced for a tighter look */
+  line-height: 1.1;
+  color: #0f172a;
 }
 
 /* Perfect Center Headings Architecture Layout */
@@ -240,6 +265,18 @@ a.sidebar-action-clickable-link:hover { color: var(--brand-blue); }
 .security-node-footer-flex { display: flex; justify-content: space-between; font-family: monospace; font-size: 11px; font-weight: 800; color: #64748b; margin-top: 12px; border-top: 1px dashed rgba(255,255,255,0.08); padding-top: 10px; }
 
 /* 🌐 SECTION 3: DISTRIBUTED Access SLATES */
+
+/* Ensure the section background matches exactly */
+.bg-\[\#2563eb\] { background-color: #2563eb; }
+
+/* Styling for the Gradient Cards */
+.office-card-gradient {
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+}
+
+
 .contact-global-nodes-ticker-area {
   width: 100%;
   padding: 9rem 0;
@@ -269,6 +306,38 @@ a.sidebar-action-clickable-link:hover { color: var(--brand-blue); }
 .office-card-divider-dashed { width: 100%; height: 1px; border-top: 1px dashed #e2e8f0; margin: 18px 0; }
 .office-address-detail-string { font-size: 14px; color: #64748b; font-weight: 500; line-height: 1.5; }
 
+/* Carousel Container Background Gradient */
+.py-24.bg-gradient-to-br {
+  background: linear-gradient(135deg, #0036ed, #6c8ed9, #6491da);
+  position: relative;
+}
+
+/* Subtle pattern overlay to make the gradient look premium */
+.py-24.bg-gradient-to-br::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+}
+
+/* Card Transitions */
+.group:hover .group-hover\:bg-blue-600 {
+  background-color: #2563eb;
+}
+
+.group:hover .group-hover\:text-white {
+  color: white;
+}
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* ❓ SECTION 4: FAQ SLATES ACCORDIONS */
 .contact-faq-accordion-section-band { width: 100%; padding: 10rem 0; background-color: #ffffff; }
 .contact-faq-central-stack-max { max-w: 50rem; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
@@ -285,3 +354,4 @@ a.sidebar-action-clickable-link:hover { color: var(--brand-blue); }
 .chevron-rotate-matrix { transform: rotate(180deg); color: var(--brand-blue); }
 .faq-accordion-body-overflow-wrapper { overflow: hidden; }
 .faq-answer-body-description-text { padding: 0 32px 24px 32px; font-size: 14px; color: #475569; line-height: 1.65; font-weight: 500; text-align: left; }
+
