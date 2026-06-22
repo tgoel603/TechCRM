@@ -1,82 +1,183 @@
- const db = require('../../config/db');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+ const Admin = require("../../models/Admin");
+const jwt = require("jsonwebtoken");
+const bcrypt = require("bcryptjs");
 
-// Admin login
-exports.login = async (req, res) => {
+// Token generate karo
+const generateToken = (id, role) => {
+  return jwt.sign({ id, role }, process.env.JWT_SECRET, {
+    expiresIn: process.env.JWT_EXPIRE,
+  });
+};
+
+// @desc    Admin Login
+// @route   POST /api/admin/auth/login
+// @access  Public
+const adminLogin = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Email check
-    const [rows] = await db.query(
-      'SELECT * FROM users WHERE email = ? AND role = "admin"', 
-      [email]
-    );
+    // Validation
+    if (!email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Email aur password dono required hain",
+      });
+    }
 
-    if (rows.length === 0)
-      return res.status(401).json({ error: 'Admin nahi mila' });
+    // Admin dhundo
+    const admin = await Admin.findOne({ where: { email } });
 
-    const admin = rows[0];
+    if (!admin) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid email ya password",
+      });
+    }
 
-    // Password check
-    const isMatch = await bcrypt.compare(password, admin.password);
-    if (!isMatch)
-      return res.status(401).json({ error: 'Password galat hai' });
+    // Active hai ya nahi
+    if (!admin.isActive) {
+      return res.status(401).json({
+        success: false,
+        message: "Account deactivated hai, admin se contact karo",
+      });
+    }
+
+    // Password match karo
+    const isMatch = await admin.matchPassword(password);
+
+    if (!isMatch) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid email ya password",
+      });
+    }
+
+    // Last login update karo
+    admin.lastLogin = new Date();
+    await admin.save();
 
     // Token banao
-    const token = jwt.sign(
-      { id: admin.id, role: admin.role, name: admin.name },
-      process.env.JWT_SECRET,
-      { expiresIn: '8h' }
-    );
+    const token = generateToken(admin.id, admin.role);
 
-    res.json({
-      message: 'Login successful',
+    res.status(200).json({
+      success: true,
+      message: "Login successful!",
       token,
-      user: {
+      admin: {
         id: admin.id,
         name: admin.name,
         email: admin.email,
-        role: admin.role
-      }
+        role: admin.role,
+        avatar: admin.avatar,
+      },
     });
-
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch (error) {
+    console.error("Admin Login Error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
-// Admin register (setup ke liye)
-exports.register = async (req, res) => {
+// @desc    Admin Register (sirf superadmin kar sakta hai)
+// @route   POST /api/admin/auth/register
+// @access  Private (superadmin only)
+const adminRegister = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, role } = req.body;
+
+    // Validation
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Name, email aur password required hain",
+      });
+    }
 
     // Email already exists?
-    const [existing] = await db.query(
-      'SELECT id FROM users WHERE email = ?', 
-      [email]
-    );
-    if (existing.length > 0)
-      return res.status(400).json({ error: 'Email already registered hai' });
+    const existingAdmin = await Admin.findOne({ where: { email } });
+    if (existingAdmin) {
+      return res.status(400).json({
+        success: false,
+        message: "Ye email already registered hai",
+      });
+    }
 
-    const hashedPassword = await bcrypt.hash(password, 10);
+    // Admin banao
+    const admin = await Admin.create({
+      name,
+      email,
+      password,
+      role: role || "admin",
+    });
 
-    await db.query(
-      'INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, "admin")',
-      [name, email, hashedPassword]
-    );
+    const token = generateToken(admin.id, admin.role);
 
-    res.status(201).json({ message: 'Admin account ban gaya!' });
-
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(201).json({
+      success: true,
+      message: "Admin successfully created!",
+      token,
+      admin: {
+        id: admin.id,
+        name: admin.name,
+        email: admin.email,
+        role: admin.role,
+      },
+    });
+  } catch (error) {
+    console.error("Admin Register Error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
   }
 };
 
-// Token verify (frontend check karne ke liye)
-exports.verifyToken = async (req, res) => {
-  res.json({ 
-    valid: true, 
-    user: req.user 
+// @desc    Admin Profile
+// @route   GET /api/admin/auth/profile
+// @access  Private
+const adminProfile = async (req, res) => {
+  try {
+    const admin = await Admin.findByPk(req.admin.id, {
+      attributes: { exclude: ["password"] },
+    });
+
+    if (!admin) {
+      return res.status(404).json({
+        success: false,
+        message: "Admin nahi mila",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      admin,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+      error: error.message,
+    });
+  }
+};
+
+// @desc    Admin Logout
+// @route   POST /api/admin/auth/logout
+// @access  Private
+const adminLogout = async (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Logout successful!",
   });
+};
+
+module.exports = {
+  adminLogin,
+  adminRegister,
+  adminProfile,
+  adminLogout,
 };

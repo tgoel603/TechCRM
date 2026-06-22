@@ -1,12 +1,46 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+ import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import { motion } from 'framer-motion';
 import { X, Sparkles, Shield, User, Lock, Eye, EyeOff, MoveRight, Mail } from 'lucide-react';
 import './Login.css';
 
 export default function Login({ isOpen, onClose, initialRole = 'user' }) {
-  const [authMode, setAuthMode] = useState('signin'); // 'signin' or 'signup'
-  const [loginRole, setLoginRole] = useState(initialRole); // 'user' or 'admin'
+  const [authMode, setAuthMode] = useState('signin');
+  const [loginRole, setLoginRole] = useState(initialRole);
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+
+    try {
+      if (loginRole === 'admin') {
+        const res = await axios.post('http://localhost:5000/api/admin/auth/login', {
+          email,
+          password,
+        });
+        if (res.data.success) {
+          localStorage.setItem('adminToken', res.data.token);
+          localStorage.setItem('adminData', JSON.stringify(res.data.admin));
+          onClose();
+          navigate('/admin/dashboard');
+        }
+      } else {
+        alert('User login coming soon!');
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || 'Login failed, dobara try karo');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -33,7 +67,7 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
 
         <div className="auth-card-split-grid">
           
-          {/* Left Side Aesthetic Identity Panel */}
+          {/* Left Side */}
           <div className="auth-visual-sidebar">
             <div className="auth-sidebar-glow" />
             <div className="auth-sidebar-content">
@@ -57,7 +91,7 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
             </div>
           </div>
 
-          {/* Right Side Form Action Workspace */}
+          {/* Right Side */}
           <div className="auth-form-workspace">
             <div className="auth-badge-group">
               <span className="auth-badge-text">
@@ -74,7 +108,6 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
                 : 'Register your digital credentials to instantiate a new network tenant.'}
             </p>
 
-            {/* Render Dual Persona Switch Only during Sign In */}
             {authMode === 'signin' && (
               <div className="role-toggle-badge-dock">
                 <div className="role-track-container" onClick={() => setLoginRole(loginRole === 'user' ? 'admin' : 'user')}>
@@ -93,8 +126,23 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
               </div>
             )}
 
-            {/* Dynamic Form Controller */}
-            <form onSubmit={(e) => e.preventDefault()} className="auth-form-fields-stack">
+            {/* Error Message */}
+            {error && (
+              <div style={{
+                background: 'rgba(239,68,68,0.15)',
+                border: '1px solid rgba(239,68,68,0.4)',
+                borderRadius: '8px',
+                padding: '10px 14px',
+                color: '#fca5a5',
+                fontSize: '13px',
+                textAlign: 'center',
+                marginBottom: '8px'
+              }}>
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="auth-form-fields-stack">
               
               {authMode === 'signup' && (
                 <div className="auth-input-wrapper">
@@ -107,7 +155,9 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
                 {authMode === 'signup' ? <Mail className="auth-field-icon" /> : <User className="auth-field-icon" />}
                 <input 
                   type="text" 
-                  required 
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder={authMode === 'signup' ? "Corporate Email Address" : (loginRole === 'user' ? "Corporate ID or Email" : "Admin Username")} 
                   className="auth-input-text" 
                 />
@@ -117,7 +167,9 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
                 <Lock className="auth-field-icon" />
                 <input 
                   type={showPassword ? "text" : "password"} 
-                  required 
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   placeholder={authMode === 'signup' ? "Choose Security Passphrase" : "Security Password Phrase"} 
                   className="auth-input-text" 
                 />
@@ -139,14 +191,15 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
               <motion.button 
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
-                type="submit" 
+                type="submit"
+                disabled={loading}
                 className={`auth-submit-btn-premium ${loginRole === 'admin' && authMode === 'signin' ? 'admin-gradient' : 'user-gradient'}`}
               >
-                {authMode === 'signin' ? 'Authenticate Credentials' : 'Initialize Account'} <MoveRight className="w-4 h-4 ml-1" />
+                {loading ? 'Please wait...' : (authMode === 'signin' ? 'Authenticate Credentials' : 'Initialize Account')} 
+                <MoveRight className="w-4 h-4 ml-1" />
               </motion.button>
             </form>
 
-            {/* Switch Between Login and Create Account Viewports */}
             <div className="auth-view-toggle-footer">
               {authMode === 'signin' ? (
                 <p>Don't have a secure workspace? <span onClick={() => setAuthMode('signup')} className="footer-action-trigger">Create an account</span></p>

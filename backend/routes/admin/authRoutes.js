@@ -1,10 +1,22 @@
- const express = require('express');
+ const express = require("express");
 const router = express.Router();
-const { login, register, verifyToken } = require('../../controllers/admin/authController');
-const authMiddleware = require('../../middleware/authMiddleware');
+const {
+  adminLogin,
+  adminRegister,
+  adminProfile,
+  adminLogout,
+} = require("../../controllers/admin/authController");
+const { protectAdmin } = require("../../middleware/authMiddleware");
+const { isSuperAdmin } = require("../../middleware/adminMiddleware");
 
-router.post('/login', login);
-router.post('/register', register);
-router.get('/verify', authMiddleware, verifyToken);
+// Public routes
+router.post("/login", adminLogin);
+
+// Superadmin only
+router.post("/register", protectAdmin, isSuperAdmin, adminRegister);
+
+// Private routes
+router.get("/profile", protectAdmin, adminProfile);
+router.post("/logout", protectAdmin, adminLogout);
 
 module.exports = router;

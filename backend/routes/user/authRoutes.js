@@ -1,4 +1,8 @@
-// User authentication routes
-module.exports = {
-  // Add user auth routes here
-};
+ const express = require("express");
+const router = express.Router();
+
+router.get("/", (req, res) => {
+  res.json({ success: true, message: "User auth routes working!" });
+});
+
+module.exports = router;
