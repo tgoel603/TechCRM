@@ -306,14 +306,14 @@ a.sidebar-action-clickable-link:hover { color: var(--brand-blue); }
 .office-card-divider-dashed { width: 100%; height: 1px; border-top: 1px dashed #e2e8f0; margin: 18px 0; }
 .office-address-detail-string { font-size: 14px; color: #64748b; font-weight: 500; line-height: 1.5; }
 
-/* Carousel Container Background Gradient */
-.py-24.bg-gradient-to-br {
+/* Carousel Container Background Gradient - COMPACT SCREEN HEIGHT */
+.py-14.bg-gradient-to-br {
   background: linear-gradient(135deg, #0036ed, #6c8ed9, #6491da);
   position: relative;
 }
 
 /* Subtle pattern overlay to make the gradient look premium */
-.py-24.bg-gradient-to-br::before {
+.py-14.bg-gradient-to-br::before {
   content: "";
   position: absolute;
   inset: 0;

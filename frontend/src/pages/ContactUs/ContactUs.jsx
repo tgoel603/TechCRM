@@ -204,39 +204,39 @@ const scrollCarousel = (offset) => {
   </div>
 </section>
 
-  {/* 🌐 SECTION 3: DISTRIBUTED OFFICE NODES */}
-<section className="py-24 bg-gradient-to-br from-[#1e40af] via-[#2563eb] to-[#3b82f6] relative overflow-hidden">
+  {/* 🌐 SECTION 3: DISTRIBUTED OFFICE NODES - COMPACT VERSION */}
+<section className="py-14 bg-gradient-to-br from-[#1e40af] via-[#2563eb] to-[#3b82f6] relative overflow-hidden">
   <div className="premium-about-container relative">
-    <div className="text-center mb-16">
+    <div className="text-center mb-8"> {/* Margin 16 se ghatakar 8 kiya */}
       <span className="px-4 py-1.5 rounded-full bg-white/10 text-white font-bold text-[10px] tracking-[0.2em] uppercase border border-white/20">Global Network</span>
-      <h2 className="text-4xl md:text-5xl font-black text-white mt-6">Global Infrastructure Access Centers</h2>
+      <h2 className="text-3xl md:text-4xl font-black text-white mt-4">Global Infrastructure Access Centers</h2> {/* Heading size thoda chota kiya */}
     </div>
 
-    <div className="relative group max-w-6xl mx-auto">
+    <div className="relative group max-w-5xl mx-auto">
       {/* Manual Navigation Arrows */}
       <button 
-        onClick={() => carouselRef.current.scrollBy({ left: -360, behavior: 'smooth' })}
-        className="absolute -left-6 top-1/2 z-20 p-4 bg-white/10 backdrop-blur-lg rounded-full text-white hover:bg-white hover:text-blue-600 transition-all shadow-xl"
+        onClick={() => carouselRef.current.scrollBy({ left: -310, behavior: 'smooth' })}
+        className="absolute -left-6 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/10 backdrop-blur-lg rounded-full text-white hover:bg-white hover:text-blue-600 transition-all shadow-xl"
       >
-        <ChevronLeft size={24} />
+        <ChevronLeft size={20} />
       </button>
       <button 
-        onClick={() => carouselRef.current.scrollBy({ left: 360, behavior: 'smooth' })}
-        className="absolute -right-6 top-1/2 z-20 p-4 bg-white/10 backdrop-blur-lg rounded-full text-white hover:bg-white hover:text-blue-600 transition-all shadow-xl"
+        onClick={() => carouselRef.current.scrollBy({ left: 310, behavior: 'smooth' })}
+        className="absolute -right-6 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/10 backdrop-blur-lg rounded-full text-white hover:bg-white hover:text-blue-600 transition-all shadow-xl"
       >
-        <ChevronRight size={24} />
+        <ChevronRight size={20} />
       </button>
 
       {/* Scrollable Track */}
-      <div ref={carouselRef} className="flex gap-8 overflow-x-auto scrollbar-hide px-4 py-4">
+      <div ref={carouselRef} className="flex gap-5 overflow-x-auto scrollbar-hide px-2 py-3"> {/* Gap aur Padding tight kiya */}
         {[...officeNodes, ...officeNodes, ...officeNodes].map((node, i) => (
           <motion.div 
             key={i}
-            whileHover={{ y: -10 }}
-            className="w-[340px] flex-shrink-0 rounded-[32px] bg-white text-slate-900 shadow-2xl overflow-hidden flex flex-col"
+            whileHover={{ y: -6 }}
+            className="w-[290px] flex-shrink-0 rounded-2xl bg-white text-slate-900 shadow-xl overflow-hidden flex flex-col"
           >
             {/* Image Header */}
-            <div className="h-48 w-full relative overflow-hidden">
+            <div className="h-36 w-full relative overflow-hidden"> {/* Image ki height 48 se 36 ki */}
               <img 
                 src={i % 2 === 0 
                   ? "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
@@ -249,12 +249,12 @@ const scrollCarousel = (offset) => {
             </div>
 
             {/* Card Content */}
-            <div className="p-8 flex flex-col flex-grow">
-              <h4 className="text-2xl font-black mb-2 tracking-tight">{node.city}</h4>
-              <span className="text-blue-600 text-xs font-bold uppercase tracking-wider">{node.role}</span>
-              <p className="text-slate-600 text-sm mt-4 leading-relaxed flex-grow">{node.details}</p>
-              <button className="flex items-center gap-2 text-sm font-bold text-slate-900 mt-8 hover:text-blue-600 transition-colors">
-                View Access Point <ArrowUpRight size={16} />
+            <div className="p-5 flex flex-col flex-grow text-left"> {/* Inner padding 8 se 5 ki */}
+              <h4 className="text-xl font-black mb-1 tracking-tight">{node.city}</h4>
+              <span className="text-blue-600 text-[11px] font-bold uppercase tracking-wider">{node.role}</span>
+              <p className="text-slate-600 text-xs mt-2.5 leading-relaxed flex-grow">{node.details}</p>
+              <button className="flex items-center gap-1.5 text-xs font-bold text-slate-900 mt-5 hover:text-blue-600 transition-colors">
+                View Access Point <ArrowUpRight size={14} />
               </button>
             </div>
           </motion.div>

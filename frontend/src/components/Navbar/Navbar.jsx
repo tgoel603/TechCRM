@@ -18,16 +18,13 @@ export default function Navbar() {
   };
 
   const menuItems = [
+    { name: 'Home', path: '/' },
     { name: 'About Us', path: '/about-us' },
     { name: 'Services', path: '/services' },
     { name: 'Resources', path: '/resources' },
-<<<<<<< HEAD
-    { name: 'Contact Us', path: '/contact-us' },
-    { name: 'Dashboard', path: '/user-dashboard' }
-=======
+    { name: 'Dashboard', path: '/user-dashboard' },
     { name: 'Pricing', path: '/pricing' },
-    { name: 'Contact Us', path: '/contact-us' },
->>>>>>> 5ff331aa8d3748ab9aad2021919677bb9775df23
+    { name: 'Contact Us', path: '/contact-us' }
   ];
 
   return (
@@ -72,7 +69,7 @@ export default function Navbar() {
                 className={`nav-item ${location.pathname === item.path ? 'nav-item-active' : ''}`}
               >
                 <span>{item.name}</span>
-                <ChevronDown className="chevron" />
+                
               </Link>
             ))}
           </div>
