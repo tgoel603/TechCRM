@@ -1,5 +1,18 @@
+<<<<<<< HEAD
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+=======
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar/Navbar';
+import Footer from './components/Footer/Footer';
+import Home from './pages/Home/Home';
+import AboutUs from './pages/AboutUs/AboutUs';
+import Services from './pages/Services/Services';
+import Resources from './pages/Resources/Resources';
+import ContactUs from './pages/ContactUs/ContactUs';
+import Pricing from './pages/Pricing/Pricing';
+>>>>>>> 5ff331aa8d3748ab9aad2021919677bb9775df23
 
 // Public Components
 import Navbar from "./components/Navbar/Navbar";
@@ -47,6 +60,7 @@ import "./user/responsive.css";
 function App() {
   return (
     <Router>
+<<<<<<< HEAD
       <Routes>
 
         {/* ================= PUBLIC WEBSITE ================= */}
@@ -110,6 +124,21 @@ function App() {
         </Route>
 
       </Routes>
+=======
+      <Navbar />
+      {/* Dynamic Master Viewport Gate Container */}
+      <main style={{ minHeight: '85vh', width: '100%', position: 'relative' }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about-us" element={<AboutUs />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/contact-us" element={<ContactUs />} />
+        </Routes>
+      </main>
+      <Footer />
+>>>>>>> 5ff331aa8d3748ab9aad2021919677bb9775df23
     </Router>
   );
 }
