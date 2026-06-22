@@ -7,6 +7,7 @@ import AboutUs from './pages/AboutUs/AboutUs';
 import Services from './pages/Services/Services';
 import Resources from './pages/Resources/Resources';
 import ContactUs from './pages/ContactUs/ContactUs';
+import Pricing from './pages/Pricing/Pricing';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/services" element={<Services />} />
           <Route path="/resources" element={<Resources />} />
+          <Route path="/pricing" element={<Pricing />} />
           <Route path="/contact-us" element={<ContactUs />} />
         </Routes>
       </main>

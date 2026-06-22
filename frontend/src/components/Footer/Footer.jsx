@@ -15,7 +15,7 @@ export default function Footer() {
   const footerMatrix = [
     { 
       header: 'Product Core', 
-      routes: ['Litify Platform', 'Plaintiff Practice', 'Insurance Defense Management', 'AI Document Extraction'],
+      routes: ['Tech Platform', 'Plaintiff Practice', 'Insurance Defense Management', 'AI Document Extraction'],
       colors: 'text-emerald-400'
     },
     { 
@@ -62,7 +62,7 @@ export default function Footer() {
               >
                 <Activity className="w-4 h-4 text-white" />
               </motion.div>
-              <span className="footer-logo-title">LITIFY<span className="footer-logo-accent">|crm</span></span>
+              <span className="footer-logo-title">Tech<span className="footer-logo-accent">|crm</span></span>
             </div>
             
             <p className="brand-pitch-text">
@@ -101,7 +101,7 @@ export default function Footer() {
         {/* Footer Bottom Bar Row */}
         <div className="footer-bottom-bar">
           <div className="legal-links-group">
-            <span className="copyright-string">&copy; {new Date().getFullYear()} Litify, LLC. All Rights Reserved.</span>
+            <span className="copyright-string">&copy; {new Date().getFullYear()} Tech, LLC. All Rights Reserved.</span>
             <span className="interactive-legal-span" onClick={() => handleLinkClick('Privacy Framework')}>Privacy Framework</span>
             <span className="interactive-legal-span" onClick={() => handleLinkClick('CA Notice')}>CA Notice at Collection</span>
             <span className="interactive-legal-span" onClick={() => handleLinkClick('Terms of Deployment')}>Terms of Deployment</span>

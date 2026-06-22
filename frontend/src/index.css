@@ -1,32 +1,173 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
-/* Define the Modern Organic "Sage Mint" Design Tokens */
+/* ─── TechCRM Design Tokens — Navy + Electric Blue ─────────── */
 :root {
-  --bg-sage: #F4F6F4;
-  --surface-white: #FFFFFF;
-  --primary-mint: #059669;
-  --primary-mint-hover: #047857;
-  --text-charcoal: #1F2937;
-  --text-muted: #6B7280;
-  --border-light: #E5E7EB;
+  /* Backgrounds */
+  --bg-primary:       #06091A;
+  --bg-surface:       #0C1228;
+  --bg-surface-2:     #111B3A;
+  --bg-glass:         rgba(255, 255, 255, 0.04);
+
+  /* Brand accent */
+  --accent-blue:      #2F5BFF;
+  --accent-blue-hover:#1E3FCC;
+  --accent-blue-light:#EAF0FF;
+  --accent-glow:      rgba(47, 91, 255, 0.25);
+
+  /* Text */
+  --text-primary:     #FFFFFF;
+  --text-secondary:   rgba(255, 255, 255, 0.65);
+  --text-muted:       rgba(255, 255, 255, 0.38);
+
+  /* Borders */
+  --border-subtle:    rgba(255, 255, 255, 0.08);
+  --border-blue:      rgba(47, 91, 255, 0.35);
+
+  /* Legacy aliases */
+  --bg-sage:          var(--bg-primary);
+  --surface-white:    var(--bg-surface);
+  --primary-mint:     var(--accent-blue);
+  --primary-mint-hover: var(--accent-blue-hover);
+  --text-charcoal:    var(--text-primary);
+  --border-light:     var(--border-subtle);
 }
 
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: var(--bg-sage);
-    color: var(--text-charcoal);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border-blue); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+  ::selection { background: var(--accent-blue); color: #fff; }
 }
 
-/* Global premium utilities */
+/* ─── Global premium utilities ──────────────────────────────── */
 .font-serif-premium {
   font-family: 'Instrument Serif', serif;
 }
 
 .mask-fade-edges {
-  mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+  mask-image: linear-gradient(to right, transparent, white 12%, white 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, white 12%, white 88%, transparent);
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.btn-primary:hover {
+  background: var(--accent-blue-hover);
+  box-shadow: 0 0 22px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--border-blue);
+  background: rgba(47, 91, 255, 0.08);
+}
+
+.card-glass {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.card-glass:hover {
+  border-color: var(--border-blue);
+  box-shadow: 0 8px 32px rgba(47, 91, 255, 0.12);
+}
+
+.pill-tag-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(47, 91, 255, 0.15);
+  border: 1px solid var(--border-blue);
+  color: #93b4ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.section-pad { padding: 5rem 0; }
+
+.ticker-bar {
+  background: linear-gradient(90deg, #0f1d5c, #1a2f8a, #0f1d5c);
+  border-bottom: 1px solid var(--border-blue);
+  color: rgba(255,255,255,0.75);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #93b4ff 0%, #ffffff 60%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  box-shadow: 0 0 8px #7dd3fc;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee-left 30s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
