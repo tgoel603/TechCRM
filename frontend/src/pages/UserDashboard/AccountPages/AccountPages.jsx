@@ -83,7 +83,46 @@ export function MyProfilePage() {
 }
 
 export function MyCalendarPage() {
-  const upcoming = useMemo(() => hearings.filter((item) => item.status !== "Completed"), []);
+  const [events, setEvents] = useState(hearings);
+  const [showEventModal, setShowEventModal] = useState(false);
+  const [newEvent, setNewEvent] = useState({
+    date: "2026-06-22",
+    time: "10:00 AM",
+    title: "",
+    court: "",
+    status: "Scheduled",
+  });
+
+  const upcoming = useMemo(() => events.filter((item) => item.status !== "Completed"), [events]);
+  const eventDays = useMemo(
+    () => events.map((event) => new Date(event.date).getDate()).filter((day) => !Number.isNaN(day)),
+    [events]
+  );
+
+  const addEvent = (event) => {
+    event.preventDefault();
+    if (!newEvent.title.trim()) return;
+
+    setEvents((current) => [
+      {
+        id: Date.now(),
+        date: newEvent.date,
+        time: newEvent.time || "TBD",
+        title: newEvent.title.trim(),
+        court: newEvent.court.trim() || "Client Meeting",
+        status: newEvent.status,
+      },
+      ...current,
+    ]);
+    setNewEvent({
+      date: "2026-06-22",
+      time: "10:00 AM",
+      title: "",
+      court: "",
+      status: "Scheduled",
+    });
+    setShowEventModal(false);
+  };
 
   return (
     <div className="account-page">
@@ -92,7 +131,7 @@ export function MyCalendarPage() {
           <h2>My Calendar</h2>
           <p>Upcoming hearings, court reminders, and case events.</p>
         </div>
-        <button className="account-primary-btn"><CalendarDays size={15} /> Add Event</button>
+        <button className="account-primary-btn" onClick={() => setShowEventModal(true)}><CalendarDays size={15} /> Add Event</button>
       </div>
 
       <div className="account-calendar-layout">
@@ -102,7 +141,7 @@ export function MyCalendarPage() {
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => <span key={day}>{day}</span>)}
             {Array.from({ length: 35 }, (_, index) => {
               const day = index + 1;
-              const hasEvent = [22, 24, 28].includes(day);
+              const hasEvent = eventDays.includes(day);
               return <button className={hasEvent ? "has-event" : ""} key={day}>{day <= 30 ? day : ""}</button>;
             })}
           </div>
@@ -127,6 +166,72 @@ export function MyCalendarPage() {
           </div>
         </div>
       </div>
+
+      {showEventModal && (
+        <div className="account-modal-backdrop" onClick={() => setShowEventModal(false)}>
+          <form className="account-event-modal" onSubmit={addEvent} onClick={(event) => event.stopPropagation()}>
+            <div className="account-modal-header">
+              <div>
+                <h3>Add Calendar Event</h3>
+                <p>Schedule a hearing, meeting, reminder, or client follow-up.</p>
+              </div>
+              <button type="button" onClick={() => setShowEventModal(false)}>x</button>
+            </div>
+
+            <div className="account-modal-grid">
+              <label>
+                <span>Event Title *</span>
+                <input
+                  autoFocus
+                  value={newEvent.title}
+                  onChange={(event) => setNewEvent((prev) => ({ ...prev, title: event.target.value }))}
+                  placeholder="e.g. Client consultation"
+                />
+              </label>
+              <label>
+                <span>Location / Court</span>
+                <input
+                  value={newEvent.court}
+                  onChange={(event) => setNewEvent((prev) => ({ ...prev, court: event.target.value }))}
+                  placeholder="e.g. Delhi High Court"
+                />
+              </label>
+              <label>
+                <span>Date</span>
+                <input
+                  type="date"
+                  value={newEvent.date}
+                  onChange={(event) => setNewEvent((prev) => ({ ...prev, date: event.target.value }))}
+                />
+              </label>
+              <label>
+                <span>Time</span>
+                <input
+                  value={newEvent.time}
+                  onChange={(event) => setNewEvent((prev) => ({ ...prev, time: event.target.value }))}
+                  placeholder="10:00 AM"
+                />
+              </label>
+              <label>
+                <span>Status</span>
+                <select
+                  value={newEvent.status}
+                  onChange={(event) => setNewEvent((prev) => ({ ...prev, status: event.target.value }))}
+                >
+                  <option>Scheduled</option>
+                  <option>Confirmed</option>
+                  <option>Pending</option>
+                </select>
+              </label>
+            </div>
+
+            <div className="account-modal-actions">
+              <button type="button" className="account-secondary-btn" onClick={() => setShowEventModal(false)}>Cancel</button>
+              <button type="submit" className="account-primary-btn">Add Event</button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

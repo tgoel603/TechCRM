@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import './User.css';
 import { 
   Scale, Users, Briefcase, Gavel, FileText, Bot, CheckSquare, 
   MessageSquare, FolderLock, CreditCard, BarChart3, Users2, Settings, 
@@ -12,6 +13,7 @@ import Dashboard      from './Dashboard/Dashboard';
 import ClientsPage    from './Clients/Clients';
 import CasesPage      from './Cases/Cases';
 import HearingsPage   from './Hearings/Hearings';
+import AppointmentPage from './Appointment/Appointment';
 import DocumentsPage  from './Documents/Documents';
 import AIAssistant    from './AIAssistant/AIAssistant';
 import TasksPage      from './Tasks/Tasks';
@@ -21,6 +23,7 @@ import BillingPage    from './Billing/Billing';
 import ReportsPage    from './Reports/Reports';
 import TeamPage       from './Team/Team';
 import SettingsPage   from './Settings/Settings';
+import { MyProfilePage, MyCalendarPage, AccountSettingsPage } from './AccountPages/AccountPages';
 
 // ─── Static data ────────────────────────────────────────────────────────────
 
@@ -29,6 +32,7 @@ const NAV_ITEMS = [
   { name: 'Clients',         icon: Users,      badge: '845' },
   { name: 'Cases',           icon: Briefcase,  hasSub: true },
   { name: 'Hearings',        icon: Gavel,      badge: '12' },
+  { name: 'Appointment',     icon: Calendar },
   { name: 'Documents',       icon: FileText },
   { name: 'AI Assistant',    icon: Bot,        highlight: true },
   { name: 'Tasks',           icon: CheckSquare },
@@ -151,7 +155,7 @@ function AddTaskModal({ dark, onAdd, onClose }) {
   const inp = dark ? 'bg-slate-700 border-slate-600 text-white placeholder-slate-400' : 'bg-[#F8FAFC] border-[#E5E7EB] text-[#0F172A]';
 
   return (
-    <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-transparent z-50 flex items-center justify-center p-4">
       <div className={`rounded-[18px] border p-6 max-w-sm w-full shadow-2xl ${bd}`}>
         <div className="flex justify-between items-center mb-4">
           <h3 className="font-bold text-base">New Task</h3>
@@ -208,7 +212,7 @@ function AddClientModal({ dark, onClose, onAdd }) {
   const bd = dark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-[#E5E7EB] text-[#0F172A]';
   const inp = dark ? 'bg-slate-700 border-slate-600 text-white placeholder-slate-400' : 'bg-[#F8FAFC] border-[#E5E7EB] text-[#0F172A]';
   return (
-    <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-transparent z-50 flex items-center justify-center p-4">
       <div className={`rounded-[18px] border p-6 max-w-sm w-full shadow-2xl ${bd}`}>
         <div className="flex justify-between items-center mb-4">
           <h3 className="font-bold text-base">Add New Client</h3>
@@ -242,7 +246,7 @@ function CreateCaseModal({ dark, onClose, onAdd }) {
   const bd = dark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-[#E5E7EB] text-[#0F172A]';
   const inp = dark ? 'bg-slate-700 border-slate-600 text-white placeholder-slate-400' : 'bg-[#F8FAFC] border-[#E5E7EB] text-[#0F172A]';
   return (
-    <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-transparent z-50 flex items-center justify-center p-4">
       <div className={`rounded-[18px] border p-6 max-w-sm w-full shadow-2xl ${bd}`}>
         <div className="flex justify-between items-center mb-4">
           <h3 className="font-bold text-base">Create New Case</h3>
@@ -402,6 +406,7 @@ export default function LegalTechDashboard() {
       case 'Clients':        return <ClientsPage />;
       case 'Cases':          return <CasesPage />;
       case 'Hearings':       return <HearingsPage />;
+      case 'Appointment':    return <AppointmentPage />;
       case 'Documents':      return <DocumentsPage />;
       case 'AI Assistant':   return <AIAssistant />;
       case 'Tasks':          return <TasksPage />;
@@ -411,6 +416,9 @@ export default function LegalTechDashboard() {
       case 'Reports':        return <ReportsPage />;
       case 'Team':           return <TeamPage />;
       case 'Settings':       return <SettingsPage />;
+      case 'My Profile':     return <MyProfilePage />;
+      case 'My Calendar':    return <MyCalendarPage />;
+      case 'Account Settings': return <AccountSettingsPage />;
       case 'Dashboard':
       default:               return <Dashboard />;
     }
@@ -603,7 +611,7 @@ export default function LegalTechDashboard() {
                     <p className={`text-sm font-bold truncate ${heading}`}>sarah.j@lawfirm.com</p>
                   </div>
                   {[{ icon: User, label: 'My Profile' }, { icon: Calendar, label: 'My Calendar' }, { icon: Settings, label: 'Account Settings' }].map(item => (
-                    <button key={item.label} onClick={() => { addToast(`${item.label} coming soon`, 'info'); setShowProfileDropdown(false); }} className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium ${muted} hover:${heading} hover:bg-[#F8FAFC]/10 rounded-xl transition-all`}>
+                    <button key={item.label} onClick={() => { setActiveMenu(item.label); setShowProfileDropdown(false); }} className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium ${muted} hover:${heading} hover:bg-[#F8FAFC]/10 rounded-xl transition-all`}>
                       <item.icon size={15} /> {item.label}
                     </button>
                   ))}
@@ -622,7 +630,9 @@ export default function LegalTechDashboard() {
 
         {/* MAIN CONTENT */}
         <main className="p-4 md:p-8 flex-1 max-w-[1600px] w-full mx-auto">
-          {renderContent()}
+          <div key={activeMenu} className="dashboard-page-animate">
+            {renderContent()}
+          </div>
         </main>
 
         {/* FOOTER */}
@@ -643,7 +653,7 @@ export default function LegalTechDashboard() {
 
       {/* LOGOUT MODAL */}
       {showLogoutModal && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-transparent z-50 flex items-center justify-center p-4">
           <div className={`border rounded-[18px] p-6 max-w-sm w-full shadow-2xl ${card}`}>
             <div className="w-12 h-12 rounded-xl bg-[#EF4444]/10 text-[#EF4444] flex items-center justify-center mb-4">
               <ShieldAlert size={24} />
