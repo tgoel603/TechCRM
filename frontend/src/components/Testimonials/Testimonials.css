@@ -1,7 +1,7 @@
 /* ─── SECTION ─────────────────────────────────────────────── */
 .twall-section {
   width: 100%;
-  background: linear-gradient(135deg, #1a3fc9 0%, #2355e8 45%, #1730a8 100%);
+  background: linear-gradient(135deg, #711ac9 0%, #6f23e8 45%, #7a17a8 100%);
   color: #fff;
   padding: 2.8rem 0 4rem;
   overflow: hidden;
@@ -21,7 +21,7 @@
 .twall-orb-1 {
   width: 420px;
   height: 420px;
-  background: radial-gradient(circle, rgba(99, 179, 255, 0.18) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(177, 99, 255, 0.18) 0%, transparent 70%);
   top: -160px;
   right: -80px;
   animation: orb-drift 9s ease-in-out infinite alternate;
@@ -82,8 +82,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #7dd3fc;
-  box-shadow: 0 0 8px #7dd3fc;
+  background: #cd7dfc;
+  box-shadow: 0 0 8px #e07dfc;
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
@@ -103,7 +103,7 @@
 .twall-title-accent {
   position: relative;
   display: inline-block;
-  background: linear-gradient(90deg, #93c5fd, #e0f2fe, #93c5fd);
+  background: linear-gradient(90deg, #b593fd, #f0e0fe, #d393fd);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -155,7 +155,7 @@
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 20px;
   padding: 24px 26px 22px;
-  color: #111827;
+  color: #191127;
   box-shadow:
     0 16px 36px rgba(0, 0, 0, 0.2),
     0 2px 8px rgba(0, 0, 0, 0.08),
@@ -171,7 +171,7 @@
   position: absolute;
   inset: 0;
   border-radius: 20px;
-  background: linear-gradient(160deg, rgba(99, 179, 255, 0.07) 0%, transparent 50%);
+  background: linear-gradient(160deg, rgba(161, 99, 255, 0.07) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -189,7 +189,7 @@
   align-items: center;
   gap: 3px;
   margin-bottom: 14px;
-  color: #f59e0b;
+  color: #f5e20b;
 }
 
 .twall-star {
@@ -200,7 +200,7 @@
 .twall-rating {
   font-size: 11px;
   font-weight: 700;
-  color: #92400e;
+  color: #92850e;
   margin-left: 5px;
   background: #fef3c7;
   padding: 1px 6px;
@@ -211,7 +211,7 @@
 .twall-quote {
   font-size: 13.5px;
   line-height: 1.72;
-  color: #374151;
+  color: #483751;
   min-height: 66px;
   margin: 0;
 }
@@ -223,14 +223,14 @@
   gap: 10px;
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 1px solid #f0f4f8;
+  border-top: 1px solid #f3f0f8;
 }
 
 .twall-avatar {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2355e8, #6366f1);
+  background: linear-gradient(135deg, #7523e8, #a363f1);
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -238,7 +238,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(35, 85, 232, 0.35);
+  box-shadow: 0 2px 8px rgba(117, 35, 232, 0.35);
 }
 
 .twall-author-info {
@@ -249,7 +249,7 @@
 .twall-author {
   font-size: 12px;
   font-weight: 700;
-  color: #111827;
+  color: #191127;
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -258,7 +258,7 @@
 
 .twall-role {
   font-size: 11px;
-  color: #9ca3af;
+  color: #a19caf;
   margin: 1px 0 0;
 }
 
@@ -267,7 +267,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #2355e8;
+  color: #6b23e8;
   background: #eff6ff;
   padding: 3px 8px;
   border-radius: 999px;

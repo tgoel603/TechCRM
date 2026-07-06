@@ -10,17 +10,18 @@
 .stats-vignette-light {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 30%, #f4f8ff 0%, #fcfdfe 70%, #ffffff 100%);
+  background: radial-gradient(circle at 50% 30%, #f5f3ff 0%, #fdfcff 70%, #ffffff 100%);
   pointer-events: none;
   z-index: 1;
 }
 
-/* Subtle underlying pattern overlay for tech depth */
 .stats-cyber-mesh {
   position: absolute;
   inset: 0;
   opacity: 0.04;
-  background-image: linear-gradient(to right, #0f172a 1px, transparent 1px), linear-gradient(to bottom, #0f172a 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, #4c1d95 1px, transparent 1px),
+    linear-gradient(to bottom, #4c1d95 1px, transparent 1px);
   background-size: 3rem 3rem;
   pointer-events: none;
   z-index: 2;
@@ -50,9 +51,9 @@
 }
 
 .inline-pill-sparkle {
-  background-color: rgba(37, 99, 235, 0.06);
-  border: 1px solid rgba(37, 99, 235, 0.15);
-  color: #2563eb;
+  background-color: rgba(124, 58, 237, 0.07);
+  border: 1px solid rgba(124, 58, 237, 0.18);
+  color: #7c3aed;
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
@@ -77,18 +78,16 @@
   .filter-section-title { font-size: 44px; }
 }
 
-/* Middle Anchored Filter Controls */
 .filter-pill-dock-centered {
   display: flex;
-  background-color: rgba(248, 250, 25fc, 0.85);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(245, 243, 255, 0.9);
   backdrop-filter: blur(14px);
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgba(124, 58, 237, 0.15);
   padding: 6px;
   border-radius: 9999px;
   width: auto;
   justify-content: center;
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(91, 33, 182, 0.1);
 }
 
 .filter-pill-btn {
@@ -104,9 +103,9 @@
 }
 
 .filter-active {
-  background-color: #2563eb;
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
   color: #ffffff;
-  box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 8px 20px -4px rgba(124, 58, 237, 0.38);
 }
 
 .filter-inactive:hover {
@@ -114,7 +113,7 @@
   background-color: rgba(241, 245, 249, 0.8);
 }
 
-/* Streams Display Grid */
+/* Streams Grid */
 .streams-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -124,12 +123,10 @@
 @media (min-width: 640px) {
   .streams-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
 @media (min-width: 1024px) {
   .streams-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* Hyper-Premium Card Layout Framework */
 .stream-card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
@@ -138,7 +135,7 @@
   display: flex;
   flex-direction: column;
   text-align: left;
-  box-shadow: 0 4px 20px -10px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 4px 20px -10px rgba(91, 33, 182, 0.04);
   transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
 }
@@ -149,13 +146,12 @@
   border-color: transparent;
 }
 
-/* Image bounding logic */
 .card-image-frame {
   position: relative;
   width: 100%;
   height: 210px;
   overflow: hidden;
-  background-color: #0f172a;
+  background-color: #1e0a3c;
 }
 
 .card-background-img {
@@ -172,16 +168,14 @@
 .image-dark-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(15, 23, 42, 0) 40%, rgba(15, 23, 42, 0.4) 100%);
+  background: linear-gradient(to bottom, rgba(30, 10, 60, 0) 40%, rgba(30, 10, 60, 0.4) 100%);
 }
 
-/* Glassmorphic Live Badge Over Image */
 .glass-performance-tag {
   position: absolute;
   top: 16px;
   right: 16px;
-  background-color: rgba(15, 23, 42, 0.75);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(30, 10, 60, 0.75);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ffffff;
@@ -204,18 +198,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 20px rgba(91, 33, 182, 0.15);
   transition: all 0.4s ease;
   z-index: 10;
-  color: #0f172a;
+  color: #7c3aed;
 }
 
-.stream-card-icon {
-  width: 20px;
-  height: 20px;
-}
+.stream-card-icon { width: 20px; height: 20px; }
 
-/* Card Body Content Panel */
 .card-content-panel {
   padding: 24px 24px 20px 24px;
   flex: 1;
@@ -248,7 +238,6 @@
   font-weight: 400;
 }
 
-/* Bottom Module Action Row */
 .card-bottom-action {
   padding: 16px 24px;
   border-top: 1px solid #f1f5f9;
@@ -267,9 +256,7 @@
   transition: transform 0.3s ease;
 }
 
-.stream-card:hover .action-call-text {
-  transform: translateX(2px);
-}
+.stream-card:hover .action-call-text { transform: translateX(2px); }
 
 .arrow-box-circle {
   width: 32px;
@@ -283,41 +270,41 @@
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.action-arrow-icon {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.3s ease;
-}
+.action-arrow-icon { width: 14px; height: 14px; transition: transform 0.3s ease; }
+.stream-card:hover .action-arrow-icon { transform: translate(1px, -1px); }
 
-.stream-card:hover .action-arrow-icon {
-  transform: translate(1px, -1px);
-}
+/* ── CARD COLOR THEMES ── */
 
-/* 🔥 COLOR SPECIFIC THEMES (Glows & Accents kept identical but cleaner) */
+/* Purple Primary Track */
+.theme-purple-primary:hover { border-color: rgba(124, 58, 237, 0.3); }
+.theme-purple-primary .stream-meta-tag { color: #7c3aed; }
+.theme-purple-primary:hover .stream-card-icon-wrapper { background: #7c3aed; color: #ffffff; }
+.theme-purple-primary:hover .card-bottom-action { color: #5b21b6; background-color: rgba(124, 58, 237, 0.01); }
+.theme-purple-primary:hover .arrow-box-circle { background-color: rgba(124, 58, 237, 0.1); color: #7c3aed; }
 
-/* Emerald Track (Plaintiff) */
+/* Violet Track */
+.theme-violet:hover { border-color: rgba(139, 92, 246, 0.3); }
+.theme-violet .stream-meta-tag { color: #8b5cf6; }
+.theme-violet:hover .stream-card-icon-wrapper { background: #8b5cf6; color: #ffffff; }
+.theme-violet:hover .card-bottom-action { color: #7c3aed; background-color: rgba(139, 92, 246, 0.01); }
+.theme-violet:hover .arrow-box-circle { background-color: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+
+/* Fuchsia/Pink Track */
+.theme-fuchsia:hover { border-color: rgba(192, 38, 211, 0.3); }
+.theme-fuchsia .stream-meta-tag { color: #c026d3; }
+.theme-fuchsia:hover .stream-card-icon-wrapper { background: #c026d3; color: #ffffff; }
+.theme-fuchsia:hover .card-bottom-action { color: #a21caf; background-color: rgba(192, 38, 211, 0.01); }
+.theme-fuchsia:hover .arrow-box-circle { background-color: rgba(192, 38, 211, 0.1); color: #c026d3; }
+
+/* Keep emerald & amber for data variety */
 .theme-emerald:hover { border-color: rgba(16, 185, 129, 0.3); }
 .theme-emerald .stream-meta-tag { color: #10b981; }
-.theme-emerald:hover .stream-card-icon-wrapper {
-  background: #10b981; color: #ffffff;
-}
-.theme-emerald:hover .card-bottom-action { color: #059669; background-color: rgba(16, 185, 129, 0.01); }
+.theme-emerald:hover .stream-card-icon-wrapper { background: #10b981; color: #ffffff; }
+.theme-emerald:hover .card-bottom-action { color: #059669; }
 .theme-emerald:hover .arrow-box-circle { background-color: rgba(16, 185, 129, 0.1); color: #10b981; }
 
-/* Purple Track (Corporate) */
-.theme-purple:hover { border-color: rgba(147, 51, 234, 0.3); }
-.theme-purple .stream-meta-tag { color: #9333ea; }
-.theme-purple:hover .stream-card-icon-wrapper {
-  background: #9333ea; color: #ffffff;
-}
-.theme-purple:hover .card-bottom-action { color: #7c3aed; background-color: rgba(147, 51, 234, 0.01); }
-.theme-purple:hover .arrow-box-circle { background-color: rgba(147, 51, 234, 0.1); color: #9333ea; }
-
-/* Amber Track (Insurance) */
 .theme-amber:hover { border-color: rgba(245, 158, 11, 0.3); }
 .theme-amber .stream-meta-tag { color: #d97706; }
-.theme-amber:hover .stream-card-icon-wrapper {
-  background: #f59e0b; color: #ffffff;
-}
-.theme-amber:hover .card-bottom-action { color: #b45309; background-color: rgba(245, 158, 11, 0.01); }
+.theme-amber:hover .stream-card-icon-wrapper { background: #f59e0b; color: #ffffff; }
+.theme-amber:hover .card-bottom-action { color: #b45309; }
 .theme-amber:hover .arrow-box-circle { background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; }

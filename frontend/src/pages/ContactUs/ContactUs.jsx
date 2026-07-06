@@ -1,333 +1,655 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  motion, 
-  AnimatePresence, 
-  useAnimation 
-} from 'framer-motion';
-import { 
-  Shield, Mail, Phone, MapPin, Clock, Send, Globe, MessageSquare, 
-  HelpCircle, ChevronDown, CheckCircle2, ArrowUpRight, Zap, 
-  Users, FileText, Lock, ChevronLeft, ChevronRight 
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Mail, Phone, Clock, Send, CheckCircle2, ArrowUpRight, ChevronDown,
+  MessageCircle, CalendarDays, Bot, Building2, X, User, Sparkles
 } from 'lucide-react';
 import './ContactUs.css';
+
+/* ---------- Friendly, keyword-based assistant replies ---------- */
+function getAssistantReply(userText) {
+  const t = userText.toLowerCase();
+  if (t.includes('price') || t.includes('cost') || t.includes('plan')) {
+    return "Our Starter plan starts at ₹999/month, Professional is ₹2999/month, and Enterprise pricing is customised for larger teams. Want a full walkthrough? Try 'Book a Demo' above!";
+  }
+  if (t.includes('demo')) {
+    return "Great choice! Click 'Book a Demo' above and pick whichever date and time works best for you.";
+  }
+  if (t.includes('case')) {
+    return "Our Case Management module tracks the court, judge, stage, and a complete timeline for every matter — from filing all the way to judgement.";
+  }
+  if (t.includes('ai')) {
+    return "Our AI Legal Assistant can help draft notices, review documents for missing clauses, and summarise case files. It's meant to support your work, not replace professional legal advice.";
+  }
+  if (t.includes('whatsapp')) {
+    return "You can also message us directly on WhatsApp using the card above — usually the fastest way to reach us!";
+  }
+  if (t.includes('esign') || t.includes('sign')) {
+    return "Yes! Our eSign feature supports signatures from clients, lawyers, and witnesses, all linked directly to your document vault.";
+  }
+  if (t.includes('hi') || t.includes('hello') || t.includes('hey')) {
+    return "Hello! 😊 How can I help you with your legal practice today?";
+  }
+  return "Thanks for your message! One of our team members will follow up shortly. In the meantime, feel free to ask about pricing, features, or book a demo above.";
+}
 
 export default function ContactUs() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
   const [localTime, setLocalTime] = useState('');
-  const carouselControls = useAnimation();
-  const carouselRef = useRef(null);
+  const [isOnline, setIsOnline] = useState(true);
 
-const scrollCarousel = (offset) => {
-  if (carouselRef.current) {
-    carouselRef.current.scrollLeft += offset;
-  }
-};
+  /* ---------- Live Chat state ---------- */
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatMessages, setChatMessages] = useState([
+    { sender: 'bot', text: "Hi there! 👋 I'm the ASL LegalTech assistant. Ask me about our features, pricing, or book a free demo — happy to help." }
+  ]);
+  const [chatInput, setChatInput] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const chatBodyRef = useRef(null);
+
+  /* ---------- Demo Booking state ---------- */
+  const [demoOpen, setDemoOpen] = useState(false);
+  const [demoSubmitted, setDemoSubmitted] = useState(false);
+  const [demoForm, setDemoForm] = useState({
+    name: '', email: '', phone: '', role: 'Individual Advocate',
+    date: '', time: '10:00 AM - 11:00 AM',
+  });
+
+  const todayStr = new Date().toISOString().split('T')[0];
+
+  // TODO: replace with your real WhatsApp Business number (country code + number, no + or spaces)
+  const whatsappNumber = '918005553020';
+  const whatsappMessage = encodeURIComponent("Hi ASL LegalTech CRM team, I'd like to know more about your platform.");
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+
+  // TODO: replace with your real support email & phone number
+  const supportEmail = 'support@asllegaltech.com';
+  const supportPhone = '+91 80055 53020';
+
+  // Live IST clock + business-hours online status (9 AM – 8 PM IST)
   useEffect(() => {
-  const autoScroll = setInterval(() => {
-    if (carouselRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
-      // If at the end, scroll back to start, else scroll right
-      if (scrollLeft + clientWidth >= scrollWidth - 10) {
-        carouselRef.current.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        carouselRef.current.scrollBy({ left: 360, behavior: 'smooth' });
-      }
-    }
-  }, 1000); // 1seconds auto-move interval
-  return () => clearInterval(autoScroll);
-}, []);
-
-
-  // 🕒 System Master Time Tick Engine
-  useEffect(() => {
-    const updateTime = () => {
-      const options = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
-      setLocalTime(new Intl.DateTimeFormat('en-US', options).format(new Date()));
+    const tick = () => {
+      const now = new Date();
+      const hourIST = parseInt(
+        new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }).format(now),
+        10
+      );
+      const timeIST = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      }).format(now);
+      setLocalTime(timeIST);
+      setIsOnline(hourIST >= 9 && hourIST < 20);
     };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
   }, []);
 
-  const officeNodes = [
-    { city: "New Delhi Core", role: "Primary Engineering Hub", details: "Aerocity Tech District, Asset 13" },
-    { city: "Singapore Node", role: "Asia-Pacific Routing Cluster", details: "Marina Boulevard, Tower 3" },
-    { city: "London Gate", role: "EMEA Regulatory Compliance", details: "Canary Wharf, Finance Core" }
-  ];
+  // Auto-scroll chat to latest message
+  useEffect(() => {
+    if (chatBodyRef.current) {
+      chatBodyRef.current.scrollTop = chatBodyRef.current.scrollHeight;
+    }
+  }, [chatMessages, isTyping, chatOpen]);
+
+  const closeDemoModal = () => {
+    setDemoOpen(false);
+    setTimeout(() => {
+      setDemoSubmitted(false);
+      setDemoForm({ name: '', email: '', phone: '', role: 'Individual Advocate', date: '', time: '10:00 AM - 11:00 AM' });
+    }, 400);
+  };
+
+  // Escape key closes whichever popup is open
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key !== 'Escape') return;
+      setChatOpen(false);
+      if (demoOpen) closeDemoModal();
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [demoOpen]);
+
+  const handleSendChat = (e) => {
+    e.preventDefault();
+    const text = chatInput.trim();
+    if (!text) return;
+    setChatMessages((prev) => [...prev, { sender: 'user', text }]);
+    setChatInput('');
+    setIsTyping(true);
+    setTimeout(() => {
+      setChatMessages((prev) => [...prev, { sender: 'bot', text: getAssistantReply(text) }]);
+      setIsTyping(false);
+    }, 900 + Math.random() * 500);
+  };
+
+  const handleDemoChange = (e) => {
+    const { name, value } = e.target;
+    setDemoForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleDemoSubmit = (e) => {
+    e.preventDefault();
+    setDemoSubmitted(true);
+  };
+
+  const scrollToForm = (e) => {
+    e.preventDefault();
+    document.getElementById('send-message')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const faqs = [
-    { q: "What is the expected initial response latency?", a: "Enterprise network queries tier-1 are picked up within 4.2 minutes by our active architecture routing engineers. Standard client pipelines settle under 2 operating hours securely." },
-    { q: "How is compliance discovery data handled during submission?", a: "All outbound stream files are automatically encapsulated inside a hardware-isolated sandbox channel using dynamic TLS 1.3 cryptographic primitives safely." },
-    { q: "Can we request an on-premise localized server deployment?", a: "Yes. High-throughput legal defense networks and corporate agencies can opt for private multi-tenant hybrid cloud models during setup mapping reviews." }
+    {
+      q: "How quickly can I expect a reply?",
+      a: "Live chat and WhatsApp messages are usually answered within a few minutes during business hours (9 AM – 8 PM IST). Messages sent through the contact form or email get a response within 24 hours."
+    },
+    {
+      q: "Is my case data and documents kept secure?",
+      a: "Yes. All documents and communication are encrypted, and we never share your data with third parties. You can read more in our Privacy Policy."
+    },
+    {
+      q: "Can I see the platform before signing up?",
+      a: "Absolutely — use 'Book a Demo' above to schedule a free, no-obligation walkthrough at a time that works for you."
+    },
+    {
+      q: "Do you support law firms with multiple offices or teams?",
+      a: "Yes. Our Professional and Enterprise plans include branch management, team roles, and permission-based access for firms of any size."
+    },
   ];
 
   return (
     <div className="premium-contact-canvas">
-      
-      {/* 🌌 HERO SCREEN: EYE-CATCHY RADIAL MATRIX */}
-     <section className="contact-hero-banner">
-  {/* The Background Image Container */}
-  <div className="contact-hero-bg-overlay" />
-  
-  <div className="premium-about-container">
-    <motion.div 
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
-      className="text-center-alignment"
-    >
-      <div className="roadmap-micro-tag-badge center-tag mb-4">
-        <span>COMMUNICATION MATRIX</span>
-      </div>
-      <h1 className="hero-main-title text-center">
-        Let's craft the absolute frontier of <br />
-        <span className="brand-blue-accent-text-glow">Digital Infrastructure.</span>
-      </h1>
-      <p className="section-sub-heading-center">
-        Initialize a secure synchronous link with Litify CRM systems engineering nodes.
-      </p>
-    </motion.div>
-  </div>
-</section>
 
-      {/* 🏛️ MAIN WORKSPACE: LARGE PREMIUM DISPATCH MATRIX */}
-<section className="contact-workspace-split-section py-20 bg-slate-50/50">
-  <div className="premium-about-container">
-    <div className="contact-premium-asymmetric-layout-grid flex flex-col lg:flex-row gap-12">
-      
-      {/* ⬜ FORM SECTION */}
-      <motion.div 
-        initial={{ opacity: 0, x: -20 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        className="flex-1 bg-white p-8 md:p-12 rounded-3xl shadow-xl shadow-blue-950/5 border border-slate-100"
-      >
-        <div className="mb-10">
-          <h3 className="text-3xl font-bold text-slate-900 tracking-tight">Secure Transmission Gate</h3>
-          <p className="text-slate-500 mt-2">Route your architectural requirements directly into the main node.</p>
-        </div>
-
-              <AnimatePresence mode="wait">
-                {!formSubmitted ? (
-                  <form onSubmit={(e) => { e.preventDefault(); setFormSubmitted(true); }} className="contact-large-form-stack">
-                    <div className="form-large-input-dual-row">
-                      <div className="form-individual-input-cell">
-                        <label className="premium-form-field-label">Your Operational Name</label>
-                        <input type="text" required placeholder="Julian Vance" className="premium-form-input-element" />
-                      </div>
-                      <div className="form-individual-input-cell">
-                        <label className="premium-form-field-label">Corporate Ingestion Network Email</label>
-                        <input type="email" required placeholder="vance@corporate.com" className="premium-form-input-element" />
-                      </div>
-                    </div>
-
-                    <div className="form-large-input-dual-row">
-                      <div className="form-individual-input-cell">
-                        <label className="premium-form-field-label">Contact Node Number</label>
-                        <input type="tel" placeholder="+1 (555) 000-0000" className="premium-form-input-element" />
-                      </div>
-                      <div className="form-individual-input-cell">
-                        <label className="premium-form-field-label">Enterprise Organization Scale</label>
-                        <input type="text" placeholder="e.g., Tier-1 Law Firm / Corporate Agency" className="premium-form-input-element" />
-                      </div>
-                    </div>
-
-                    <div className="form-individual-input-cell">
-                      <label className="premium-form-field-label">System Subject Scope Coordinates</label>
-                      <input type="text" required placeholder="Requesting Automated Matter Ledger Deployment Specs" className="premium-form-input-element" />
-                    </div>
-
-                    <div className="form-individual-input-cell">
-                      <label className="premium-form-field-label">Transmission Message Payload</label>
-                      <textarea required rows={6} placeholder="Outline your architecture throughput constraints or request live practice container access code logs..." className="premium-form-textarea-element" />
-                    </div>
-
-                    <motion.button 
-                      whileHover={{ scale: 1.015, y: -2 }}
-                      whileTap={{ scale: 0.985 }}
-                      type="submit" 
-                      className="premium-form-dispatch-btn-trigger-vibrant"
-                    >
-                      Dispatch Secure Encryption Link <Send className="w-4 h-4 ml-2 inline" />
-                    </motion.button>
-                  </form>
-                ) : (
-                  <motion.div 
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="form-transmission-success-slate-view"
-                  >
-                    <CheckCircle2 className="w-14 h-14 text-white animate-bounce" />
-                    <h3 className="success-slate-giant-title text-white">Transmission Buffered</h3>
-                    <p className="success-slate-description-p text-blue-100">Your configuration dataset has been locked onto our server arrays. An architecture supervisor will instantiate validation links momentarily.</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-
-            {/* 🟦 UPGRADED TELEMETRY SIDEBAR */}
-      <div className="w-full lg:w-[380px] flex flex-col gap-6">
-        {[
-          { icon: Mail, label: "Core Ingestion", val: "secure-routing@techcrm.io" },
-          { icon: Phone, label: "Telephony Grid", val: "+1 (800) 555-3020" },
-          { icon: Clock, label: "System Time", val: localTime }
-        ].map((item, idx) => (
-          <motion.div 
-            key={idx}
-            whileHover={{ scale: 1.02, x: 5 }}
-            className="group relative overflow-hidden bg-white p-6 rounded-2xl border border-slate-200 hover:border-blue-400 transition-all duration-300"
-          >
-            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-              <item.icon className="w-16 h-16" />
-            </div>
-            <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-1">{item.label}</p>
-            <h4 className="font-semibold text-slate-800 text-lg">{item.val}</h4>
-          </motion.div>
-        ))}
-
-           {/* Live Status Card */}
-        <div className="relative p-6 rounded-2xl bg-slate-900 text-white overflow-hidden">
-          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10" />
-          <div className="flex justify-between items-center relative z-10">
-            <span className="text-xs font-mono opacity-70">NODE STATUS</span>
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span className="text-emerald-400 text-xs font-bold">100% ONLINE</span>
-            </div>
+      {/* ── HERO — unchanged ── */}
+      <section className="contact-hero-banner">
+        <div className="contact-hero-bg-overlay" />
+        <div className="contact-hero-bg-grid" />
+        <div className="premium-about-container">
+          <div className="text-center-alignment">
+            <span className="pill-tag-blue">
+              <span className="glow-dot" />
+              Communication Matrix
+            </span>
+            <h1 className="hero-main-title" style={{ marginTop: '1rem' }}>
+              Let's craft the frontier of<br />
+              <span className="brand-blue-accent-text-glow">Digital Infrastructure.</span>
+            </h1>
+            <p className="section-sub-heading-center">
+              Initialize a secure link with TechCRM systems engineering nodes.
+            </p>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
 
-  {/* 🌐 SECTION 3: DISTRIBUTED OFFICE NODES - COMPACT VERSION */}
-<section className="py-14 bg-gradient-to-br from-[#1e40af] via-[#2563eb] to-[#3b82f6] relative overflow-hidden">
-  <div className="premium-about-container relative">
-    <div className="text-center mb-8"> {/* Margin 16 se ghatakar 8 kiya */}
-      <span className="px-4 py-1.5 rounded-full bg-white/10 text-white font-bold text-[10px] tracking-[0.2em] uppercase border border-white/20">Global Network</span>
-      <h2 className="text-3xl md:text-4xl font-black text-white mt-4">Global Infrastructure Access Centers</h2> {/* Heading size thoda chota kiya */}
-    </div>
-
-    <div className="relative group max-w-5xl mx-auto">
-      {/* Manual Navigation Arrows */}
-      <button 
-        onClick={() => carouselRef.current.scrollBy({ left: -310, behavior: 'smooth' })}
-        className="absolute -left-6 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/10 backdrop-blur-lg rounded-full text-white hover:bg-white hover:text-blue-600 transition-all shadow-xl"
-      >
-        <ChevronLeft size={20} />
-      </button>
-      <button 
-        onClick={() => carouselRef.current.scrollBy({ left: 310, behavior: 'smooth' })}
-        className="absolute -right-6 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/10 backdrop-blur-lg rounded-full text-white hover:bg-white hover:text-blue-600 transition-all shadow-xl"
-      >
-        <ChevronRight size={20} />
-      </button>
-
-      {/* Scrollable Track */}
-      <div ref={carouselRef} className="flex gap-5 overflow-x-auto scrollbar-hide px-2 py-3"> {/* Gap aur Padding tight kiya */}
-        {[...officeNodes, ...officeNodes, ...officeNodes].map((node, i) => (
-          <motion.div 
-            key={i}
-            whileHover={{ y: -6 }}
-            className="w-[290px] flex-shrink-0 rounded-2xl bg-white text-slate-900 shadow-xl overflow-hidden flex flex-col"
+      {/* ── QUICK CONNECT: Live Chat / Book a Demo (featured) / WhatsApp ── */}
+      <section className="qc-section">
+        <div className="premium-about-container">
+          <motion.div
+            className="qc-header"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
           >
-            {/* Image Header */}
-            <div className="h-36 w-full relative overflow-hidden"> {/* Image ki height 48 se 36 ki */}
-              <img 
-                src={i % 2 === 0 
-                  ? "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80"
-                  : "https://images.unsplash.com/photo-1577720692425-d738f5b49b7c?auto=format&fit=crop&w=800&q=80"
-                } 
-                alt="Infrastructure" 
-                className="w-full h-full object-cover" 
-              />
-              <div className="absolute inset-0 bg-blue-900/20 mix-blend-multiply" />
+            <span className="qc-pill">
+              <span className="qc-pill-dot" />
+              Get In Touch
+            </span>
+            <h2>However You'd Like to Reach Us</h2>
+            <p>Choose whichever option works best for you — we're ready to help.</p>
+          </motion.div>
+
+          <div className="qc-grid">
+            {/* Live Chat Card */}
+            <motion.button
+              type="button"
+              className="qc-card"
+              onClick={() => setChatOpen(true)}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.05 }}
+              whileHover={{ y: -8 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <div className="qc-icon-ring qc-icon-violet">
+                <MessageCircle size={24} />
+              </div>
+              <h3>Live Chat</h3>
+              <p>Chat with our support team in real time — most questions answered in under 2 minutes.</p>
+              <span className={`qc-status ${isOnline ? 'qc-status-on' : 'qc-status-off'}`}>
+                <span className="qc-status-dot" />
+                {isOnline ? 'Online now' : 'Back online at 9 AM IST'}
+              </span>
+              <span className="qc-arrow"><ArrowUpRight size={16} /></span>
+            </motion.button>
+
+            {/* Book a Demo Card — featured, placed in the middle */}
+            <motion.button
+              type="button"
+              className="qc-card qc-card-featured"
+              onClick={() => setDemoOpen(true)}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              whileHover={{ y: -10 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <div className="qc-featured-badge">
+                <Sparkles size={12} /> RECOMMENDED
+              </div>
+              <div className="qc-icon-ring qc-icon-white">
+                <CalendarDays size={24} />
+              </div>
+              <h3>Book a Free Demo</h3>
+              <p>See the platform in action — a free, no-obligation 20-minute walkthrough with our team.</p>
+              <span className="qc-status qc-status-featured">
+                <span className="qc-status-dot" /> Pick your slot
+              </span>
+              <span className="qc-arrow"><ArrowUpRight size={16} /></span>
+            </motion.button>
+
+            {/* WhatsApp Card — real, functional link */}
+            <motion.a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="qc-card"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.25 }}
+              whileHover={{ y: -8 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <div className="qc-icon-ring qc-icon-green">
+                <Phone size={22} />
+              </div>
+              <h3>WhatsApp</h3>
+              <p>Prefer WhatsApp? Send us a message and we'll reply as soon as we can.</p>
+              <span className="qc-status qc-status-green">
+                <span className="qc-status-dot" /> Opens WhatsApp
+              </span>
+              <span className="qc-arrow"><ArrowUpRight size={16} /></span>
+            </motion.a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── WORKSPACE: Form + Sidebar ── */}
+      <section className="contact-workspace-split-section" id="send-message">
+        <div className="premium-about-container">
+          <div className="contact-premium-asymmetric-layout-grid">
+
+            {/* Form Card */}
+            <div className="contact-form-card">
+              <h3>Send Us a Message</h3>
+              <p>Fill in your details below and our team will get back to you shortly.</p>
+
+              {!formSubmitted ? (
+                <form
+                  onSubmit={(e) => { e.preventDefault(); setFormSubmitted(true); }}
+                  className="contact-large-form-stack"
+                >
+                  <div className="form-large-input-dual-row">
+                    <div className="form-individual-input-cell">
+                      <label className="premium-form-field-label">Full Name</label>
+                      <input type="text" required placeholder="e.g. Ravi Sharma" className="premium-form-input-element" />
+                    </div>
+                    <div className="form-individual-input-cell">
+                      <label className="premium-form-field-label">Work Email</label>
+                      <input type="email" required placeholder="you@lawfirm.com" className="premium-form-input-element" />
+                    </div>
+                  </div>
+
+                  <div className="form-large-input-dual-row">
+                    <div className="form-individual-input-cell">
+                      <label className="premium-form-field-label">Phone Number</label>
+                      <input type="tel" placeholder="+91 98765 43210" className="premium-form-input-element" />
+                    </div>
+                    <div className="form-individual-input-cell">
+                      <label className="premium-form-field-label">Organisation / Firm Name (Optional)</label>
+                      <input type="text" placeholder="e.g. Sharma & Associates" className="premium-form-input-element" />
+                    </div>
+                  </div>
+
+                  <div className="form-individual-input-cell">
+                    <label className="premium-form-field-label">Subject</label>
+                    <input type="text" required placeholder="How can we help?" className="premium-form-input-element" />
+                  </div>
+
+                  <div className="form-individual-input-cell">
+                    <label className="premium-form-field-label">Message</label>
+                    <textarea required rows={6} placeholder="Tell us a bit about your practice and what you're looking for..." className="premium-form-textarea-element" />
+                  </div>
+
+                  <button type="submit" className="premium-form-dispatch-btn-trigger-vibrant">
+                    Send Message <Send size={16} />
+                  </button>
+                </form>
+              ) : (
+                <div className="form-transmission-success-slate-view" style={{ marginTop: '2rem' }}>
+                  <CheckCircle2 size={52} color="#ffffff" />
+                  <p className="success-slate-giant-title">Message Sent!</p>
+                  <p className="success-slate-description-p">
+                    Thanks for reaching out — our team will get back to you within 24 hours.
+                  </p>
+                </div>
+              )}
             </div>
 
-            {/* Card Content */}
-            <div className="p-5 flex flex-col flex-grow text-left"> {/* Inner padding 8 se 5 ki */}
-              <h4 className="text-xl font-black mb-1 tracking-tight">{node.city}</h4>
-              <span className="text-blue-600 text-[11px] font-bold uppercase tracking-wider">{node.role}</span>
-              <p className="text-slate-600 text-xs mt-2.5 leading-relaxed flex-grow">{node.details}</p>
-              <button className="flex items-center gap-1.5 text-xs font-bold text-slate-900 mt-5 hover:text-blue-600 transition-colors">
-                View Access Point <ArrowUpRight size={14} />
+            {/* Sidebar */}
+            <div className="contact-sidebar-stack">
+              <motion.div
+                className="contact-sidebar-card"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4 }}
+              >
+                <div className="card-icon-bg"><Mail size={52} /></div>
+                <p className="card-label">Email Us</p>
+                <p className="card-value">{supportEmail}</p>
+              </motion.div>
+
+              <motion.div
+                className="contact-sidebar-card"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.08 }}
+              >
+                <div className="card-icon-bg"><Phone size={52} /></div>
+                <p className="card-label">Call Us</p>
+                <p className="card-value">{supportPhone}</p>
+              </motion.div>
+
+              {/* Support availability — replaces old "Node Status" card */}
+              <motion.div
+                className="availability-card"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.16 }}
+              >
+                <div className="availability-top-row">
+                  <span className="availability-label">Support Availability</span>
+                  <div className={`availability-badge ${isOnline ? 'availability-badge-on' : 'availability-badge-off'}`}>
+                    <span className="availability-dot" />
+                    {isOnline ? "We're online" : "We're offline"}
+                  </div>
+                </div>
+                <p className="availability-text">
+                  {isOnline
+                    ? 'Average reply time is under 10 minutes right now.'
+                    : "We'll get back to you first thing at 9:00 AM IST."}
+                </p>
+                <div className="availability-clock">
+                  <Clock size={13} /> Current time — {localTime} IST
+                </div>
+              </motion.div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ── FAQ ── */}
+      <section className="faq-section-light">
+        <div className="premium-about-container">
+          <div className="faq-grid">
+
+            {/* Left sticky header */}
+            <div className="faq-left-sticky">
+              <span className="section-pill-light">Have Questions?</span>
+              <h2>
+                Frequently Asked<br />
+                <span className="faq-title-accent">Questions.</span>
+              </h2>
+              <p className="faq-desc">
+                Can't find what you're looking for?{' '}
+                <a href="#send-message" className="faq-link" onClick={scrollToForm}>Send us a message</a> and we'll help you out.
+              </p>
+            </div>
+
+            {/* Accordion */}
+            <div className="faq-accordion-list">
+              {faqs.map((faq, i) => (
+                <motion.div
+                  key={i}
+                  className={`faq-accordion-item ${activeFaq === i ? 'open' : ''}`}
+                  onClick={() => setActiveFaq(activeFaq === i ? null : i)}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.06 }}
+                >
+                  <div className="faq-accordion-header">
+                    <span className="faq-question-text">{faq.q}</span>
+                    <div className="faq-chevron-btn">
+                      <ChevronDown size={16} />
+                    </div>
+                  </div>
+                  {activeFaq === i && (
+                    <div className="faq-answer-body">{faq.a}</div>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ── FLOATING QUICK-ACCESS BUTTONS ── */}
+      {!chatOpen && !demoOpen && (
+        <div className="floating-stack">
+          <motion.a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="floating-btn floating-btn-whatsapp"
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.94 }}
+            aria-label="Chat on WhatsApp"
+          >
+            <span className="floating-ping" />
+            <Phone size={22} />
+          </motion.a>
+
+          <motion.button
+            type="button"
+            className="floating-btn floating-btn-chat"
+            onClick={() => setChatOpen(true)}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.94 }}
+            aria-label="Open live chat"
+          >
+            <MessageCircle size={22} />
+          </motion.button>
+        </div>
+      )}
+
+      {/* ── LIVE CHAT PANEL ── */}
+      <AnimatePresence>
+        {chatOpen && (
+          <motion.div
+            className="chat-panel"
+            initial={{ opacity: 0, y: 40, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 40, scale: 0.95 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+          >
+            <div className="chat-panel-header">
+              <div className="chat-panel-avatar">
+                <Bot size={20} />
+              </div>
+              <div className="chat-panel-title">
+                <h4>ASL Legal Assistant</h4>
+                <span className="chat-panel-status"><span className="chat-status-dot" /> Online</span>
+              </div>
+              <button className="chat-panel-close" onClick={() => setChatOpen(false)} aria-label="Close chat">
+                <X size={18} />
               </button>
             </div>
-          </motion.div>
-        ))}
-      </div>
-    </div>
-  </div>
-</section>
-     {/* ❓ SECTION 4: PREMIUM SPLIT-LAYOUT FAQ */}
-<section className="py-24 bg-white border-t border-slate-100">
-  <div className="premium-about-container">
-    <div className="grid lg:grid-cols-12 gap-16">
-      
-      {/* Left Header - Sticky on Desktop */}
-      <div className="lg:col-span-4">
-        <div className="sticky top-24">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 font-bold text-[10px] tracking-[0.2em] uppercase border border-blue-100">
-            System FAQs
-          </span>
-          <h2 className="text-4xl font-black text-slate-900 mt-6 leading-tight">
-            Gateway Queries &<br />
-            <span className="text-blue-600">Framework Diagnostics.</span>
-          </h2>
-          <p className="text-slate-500 mt-6 leading-relaxed">
-            Technical answers for architecture engineers and legal operations leads. Need more support? 
-            <a href="#" className="text-blue-600 font-bold ml-1 hover:underline">Connect with a node engineer.</a>
-          </p>
-        </div>
-      </div>
 
-      {/* Right Accordion Panel */}
-      <div className="lg:col-span-8 space-y-4">
-        {faqs.map((faq, idx) => (
-          <motion.div 
-            key={idx}
-            className={`group rounded-3xl border transition-all duration-300 ${
-              activeFaq === idx 
-                ? 'bg-white shadow-[0_20px_50px_-10px_rgba(37,99,235,0.15)] border-blue-200' 
-                : 'bg-slate-50 border-transparent hover:bg-slate-100'
-            }`}
-          >
-            <button 
-              onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-              className="w-full flex items-center justify-between p-8 text-left"
-            >
-              <h4 className={`text-lg font-bold transition-colors ${activeFaq === idx ? 'text-blue-700' : 'text-slate-900'}`}>
-                {faq.q}
-              </h4>
-              <div className={`flex-shrink-0 ml-4 p-2 rounded-full transition-all ${activeFaq === idx ? 'bg-blue-600 text-white rotate-180' : 'bg-slate-200 text-slate-600'}`}>
-                <ChevronDown size={18} />
-              </div>
-            </button>
-            
-            <AnimatePresence>
-              {activeFaq === idx && (
-                <motion.div 
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  className="px-8 pb-8"
-                >
-                  <p className="text-slate-600 leading-relaxed border-t border-slate-100 pt-6">
-                    {faq.a}
-                  </p>
-                </motion.div>
+            <div className="chat-panel-body" ref={chatBodyRef}>
+              {chatMessages.map((msg, i) => (
+                <div key={i} className={`chat-bubble-row ${msg.sender === 'user' ? 'chat-row-user' : 'chat-row-bot'}`}>
+                  <div className={`chat-bubble ${msg.sender === 'user' ? 'chat-bubble-user' : 'chat-bubble-bot'}`}>
+                    {msg.text}
+                  </div>
+                </div>
+              ))}
+
+              {isTyping && (
+                <div className="chat-bubble-row chat-row-bot">
+                  <div className="chat-bubble chat-bubble-bot chat-typing-indicator">
+                    <span className="chat-typing-dot" />
+                    <span className="chat-typing-dot" />
+                    <span className="chat-typing-dot" />
+                  </div>
+                </div>
               )}
-            </AnimatePresence>
+            </div>
+
+            <form className="chat-panel-input-row" onSubmit={handleSendChat}>
+              <input
+                type="text"
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                placeholder="Type your question..."
+                className="chat-input-field"
+              />
+              <button type="submit" className="chat-send-btn" aria-label="Send message">
+                <Send size={16} />
+              </button>
+            </form>
+            <p className="chat-disclaimer">Informational only — not a substitute for legal advice.</p>
           </motion.div>
-        ))}
-      </div>
-    </div>
-  </div>
-</section>
+        )}
+      </AnimatePresence>
+
+      {/* ── DEMO BOOKING MODAL — always perfectly centered on screen ── */}
+      <AnimatePresence>
+        {demoOpen && (
+          <motion.div
+            className="demo-modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeDemoModal}
+          >
+            <motion.div
+              className="demo-modal-sheet"
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.92, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 16 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 26 }}
+            >
+              <button className="demo-modal-close" onClick={closeDemoModal} aria-label="Close">
+                <X size={18} />
+              </button>
+
+              {!demoSubmitted ? (
+                <React.Fragment>
+                  <div className="demo-modal-header">
+                    <div className="demo-modal-icon"><CalendarDays size={22} /></div>
+                    <h3>Book Your Free Demo</h3>
+                    <p>20 minutes, tailored to how you practice law.</p>
+                  </div>
+
+                  <form className="demo-form-stack" onSubmit={handleDemoSubmit}>
+                    <div className="demo-form-row">
+                      <div className="demo-form-cell">
+                        <label>Full Name</label>
+                        <div className="demo-input-wrap">
+                          <User size={15} className="demo-input-icon" />
+                          <input type="text" name="name" required value={demoForm.name} onChange={handleDemoChange} placeholder="Your full name" />
+                        </div>
+                      </div>
+                      <div className="demo-form-cell">
+                        <label>Work Email</label>
+                        <div className="demo-input-wrap">
+                          <Mail size={15} className="demo-input-icon" />
+                          <input type="email" name="email" required value={demoForm.email} onChange={handleDemoChange} placeholder="you@firm.com" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="demo-form-row">
+                      <div className="demo-form-cell">
+                        <label>Phone Number</label>
+                        <div className="demo-input-wrap">
+                          <Phone size={15} className="demo-input-icon" />
+                          <input type="tel" name="phone" required value={demoForm.phone} onChange={handleDemoChange} placeholder="+91 98765 43210" />
+                        </div>
+                      </div>
+                      <div className="demo-form-cell">
+                        <label>I am a...</label>
+                        <div className="demo-input-wrap">
+                          <Building2 size={15} className="demo-input-icon" />
+                          <select name="role" value={demoForm.role} onChange={handleDemoChange}>
+                            <option>Individual Advocate</option>
+                            <option>Law Firm</option>
+                            <option>Corporate Legal Team</option>
+                            <option>Legal Consultant</option>
+                            <option>Government Panel</option>
+                            <option>Legal Startup</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="demo-form-row">
+                      <div className="demo-form-cell">
+                        <label>Preferred Date</label>
+                        <div className="demo-input-wrap">
+                          <CalendarDays size={15} className="demo-input-icon" />
+                          <input type="date" name="date" required min={todayStr} value={demoForm.date} onChange={handleDemoChange} />
+                        </div>
+                      </div>
+                      <div className="demo-form-cell">
+                        <label>Preferred Time Slot</label>
+                        <div className="demo-input-wrap">
+                          <Clock size={15} className="demo-input-icon" />
+                          <select name="time" value={demoForm.time} onChange={handleDemoChange}>
+                            <option>10:00 AM - 11:00 AM</option>
+                            <option>12:00 PM - 1:00 PM</option>
+                            <option>3:00 PM - 4:00 PM</option>
+                            <option>5:00 PM - 6:00 PM</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button type="submit" className="demo-submit-btn">
+                      Confirm Booking <ArrowUpRight size={16} />
+                    </button>
+                  </form>
+                </React.Fragment>
+              ) : (
+                <div className="demo-success-view">
+                  <CheckCircle2 size={48} />
+                  <h3>Demo Booked!</h3>
+                  <p>
+                    We've scheduled your walkthrough for <strong>{demoForm.date}</strong> at{' '}
+                    <strong>{demoForm.time}</strong>. A confirmation has been noted for {demoForm.email}.
+                  </p>
+                  <button className="demo-success-close-btn" onClick={closeDemoModal}>
+                    Done
+                  </button>
+                </div>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </div>
   );

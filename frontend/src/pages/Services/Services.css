@@ -1,159 +1,640 @@
-.service-hero {
-  height: 60vh;
-  background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), 
-              url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80');
-  background-size: cover;
-  background-position: center;
+/* ================================================================
+   SERVICES HERO — SAME AS RESOURCES HERO
+   ================================================================ */
+
+.svc-hero {
+  width: 100%;
+  min-height: 450px;
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
+
+  background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+
+  padding: 40px 0;
+}
+
+.svc-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(179,130,252,0.92) 0%,
+    rgba(255,255,255,1) 100%
+  );
+  z-index: 0;
+}
+
+.svc-hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  z-index: 0;
+}
+
+.svc-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
   text-align: center;
 }
 
-.hero-content { max-width: 900px; padding: 0 20px; }
-.premium-about-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
-/* Mobile responsiveness */
-@media (max-width: 768px) {
-  .hero-content h1 { font-size: 2.5rem; }
-  .service-hero { height: 50vh; }
-}
-.services-page-canvas { background: #F8FAFC; overflow-x: hidden; }
-.services-hero-banner { 
-  height: 60vh; 
-  display: flex; 
-  align-items: center; 
-  background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80'); 
-  background-size: cover; 
-  background-position: center;
-  position: relative;
-}
-.container { max-width: 1200px; }
-
-/* Container adjustments */
-
-
-/* Image rounding and shadow */
-.shadow-\[0_20px_50px_rgba\(0,0,0,0.1\)\] {
-  border-radius: 2rem;
-}
-
-/* Typography polish */
-.text-slate-900 {
+.svc-hero-title {
+  font-size: clamp(2.4rem,5vw,3.6rem);
+  font-weight: 900;
+  color: #1a0f2a;
+  margin: 18px 0 12px;
   letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-/* Responsive adjustment for image order */
-@media (max-width: 768px) {
-  .md\:order-2 {
-    order: 1;
-  }
+.svc-hero-accent {
+  color: #7b25eb;
 }
-/* Ensure smooth interaction */
-.container { max-width: 1280px; }
 
-/* Subtle pulse for the icons */
-.bg-blue-600\/10 {
-  transition: all 0.3s ease;
+.svc-hero-sub {
+  color: #564769;
+  font-size: 1.05rem;
+  max-width: 560px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
 }
-.group:hover .bg-blue-600\/10 {
-  background-color: #2563eb;
+.svc-hero-btns {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Pill tag */
+.svc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(133,37,235,0.25);
+
+  color: #621dd8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+
+.svc-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7b25eb;
+}
+.svc-pill-light {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.25);
+  color: #ffffff;
+}
+
+.svc-pill-dot-white {
+  background: rgba(255,255,255,0.8);
+  box-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+@keyframes svc-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* Buttons */
+.svc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  background: #7e25eb;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+  box-shadow: 0 8px 24px rgba(113, 37, 235, 0.4);
+}
+
+.svc-btn-primary:hover {
+  background: #6e1dd8;
+  box-shadow: 0 12px 32px rgba(126, 37, 235, 0.5);
+  transform: translateY(-2px);
+}
+
+.svc-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.svc-btn-ghost:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.45);
+}
+
+/* ================================================================
+   2 — TICKER
+   ================================================================ */
+.svc-ticker {
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  overflow: hidden;
+  padding: 0.85rem 0;
+  white-space: nowrap;
+}
+
+.svc-ticker-track {
+  display: inline-flex;
+  animation: svc-ticker 35s linear infinite;
+}
+
+.svc-ticker-item {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #6725eb;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-right: 2rem;
+}
+
+@keyframes svc-ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ================================================================
+   3 — SERVICE SECTIONS
+   ================================================================ */
+
+.svc-section {
+  position: relative;
+  background: #f8fafc;
+  padding: 6rem 0;
+  overflow: hidden;
+}
+
+.svc-section:nth-child(even) {
+  background: #ffffff;
+}
+
+.svc-section-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 400px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(110, 37, 235, 0.05) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Main Container */
+.svc-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 60px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Grid */
+.svc-section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+  width: 100%;
+}
+
+/* Reverse Layout */
+.svc-section-grid-reverse .svc-text-col {
+  order: 2;
+}
+
+.svc-section-grid-reverse .svc-img-col {
+  order: 1;
+}
+
+/* Text */
+.svc-text-col {
+  width: 100%;
+  max-width: 560px;
+}
+
+.svc-node-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.svc-icon-box {
+  width: 48px;
+  height: 48px;
+  background: #7b25eb;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: white;
 }
-/* Add this to create the "Eye Catchy" feel */
-.services-page-canvas {
-  background: #f8fafc;
+
+.svc-node-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #7b25eb;
 }
 
-/* Rounded containers */
-/* Custom smooth transition for the card */
-.rounded-\[2\.5rem\] {
-  border-radius: 2.5rem;
+.svc-section-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #170f2b;
+  margin-bottom: 20px;
 }
 
-/* Force image container to be responsive */
-.h-\[450px\] {
-  height: 450px;
-}
-/* Text enhancement */
-h2 {
-  background: linear-gradient(to bottom, #0f172a, #334155);
-  -webkit-background-clip: text;
-  background-clip: text;
+.svc-section-desc {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #6b6480;
+  margin-bottom: 32px;
 }
 
+.svc-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #170f2b;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 16px 28px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .3s ease;
+}
 
-/* Card Base Styling */
+.svc-explore-btn:hover {
+  background: #7b25eb;
+  transform: translateY(-2px);
+}
 
-.signature-services-section {
-  padding: 80px 0;
-  /* Requested Gradient */
-  background: linear-gradient(135deg, #0036ed, #6c8ed9, #6491da);
+/* Image */
+.svc-img-col {
+  width: 100%;
+}
+
+.svc-img-wrap {
+  width: 100%;
+  max-width: 760px;
+  margin-left: auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  aspect-ratio: 16/10;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+}
+
+.svc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.svc-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(123,37,235,.15),
+    transparent
+  );
+}
+
+.svc-img-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: white;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+.svc-badge-active {
+  color: #7b25eb;
+  font-weight: 900;
+}
+
+/* Tablet */
+@media (max-width:1024px) {
+
+  .svc-container {
+    padding: 0 30px;
+  }
+
+  .svc-section-grid {
+    gap: 40px;
+  }
+
+  .svc-section-title {
+    font-size: 2.2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width:768px) {
+
+  .svc-container {
+    padding: 0 20px;
+  }
+
+  .svc-section-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .svc-section-grid-reverse .svc-text-col,
+  .svc-section-grid-reverse .svc-img-col {
+    order: initial;
+  }
+
+  .svc-text-col {
+    max-width: 100%;
+  }
+
+  .svc-img-wrap {
+    max-width: 100%;
+    border-radius: 24px;
+  }
+
+  .svc-explore-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .svc-section {
+    padding: 4rem 0;
+  }
+}
+
+/* ================================================================
+   4 — SIGNATURE MARQUEE SECTION
+   ================================================================ */
+.svc-signature-section {
+  background: linear-gradient(135deg, #2d0a6e 0%, #491eaf 45%, #6a25eb 100%);
+  padding: 5rem 0 4rem;
   overflow: hidden;
   position: relative;
 }
 
-/* Add a subtle shine effect to the cards on hover */
-.signature-services-section .rounded-\[2rem\] {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.svc-signature-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.07) 0%, transparent 55%);
+  pointer-events: none;
 }
 
-.signature-services-section h4 {
-  letter-spacing: -0.5px;
-}
-.signature-card {
-  min-width: 280px;
-  padding: 32px;
-  border-radius: 24px;
-  background: #ffffff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
+.svc-signature-header {
+  text-align: center;
+  margin-bottom: 3rem;
   position: relative;
-  transition: all 0.4s ease;
+  z-index: 2;
+}
+
+.svc-signature-title {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  margin: 0.9rem 0 0.6rem;
+}
+
+.svc-signature-sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.68);
+  max-width: 32rem;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Marquee */
+.svc-marquee-wrap {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.svc-marquee-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  padding: 0.75rem 0 1.25rem;
+  animation: svc-marquee 50s linear infinite;
+}
+
+.svc-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes svc-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Signature card */
+.svc-sig-card {
+  width: 300px;
+  flex-shrink: 0;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 1.75rem;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.14);
   border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  cursor: default;
 }
 
-/* Hover Effect: Border Glow */
-.signature-card:hover {
-  border-color: #2563eb;
-  box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+.svc-sig-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.2);
+  border-color: #93c5fd;
 }
 
-/* Icon Box Styling */
-.icon-box {
-  width: 56px;
-  height: 56px;
+.svc-sig-icon {
+  width: 50px;
+  height: 50px;
   background: #eff6ff;
-  border-radius: 16px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 24px;
-  transition: background 0.3s ease;
+  color: #7b25eb;
+  margin-bottom: 1.1rem;
+  transition: background 0.3s, color 0.3s;
 }
 
-.signature-card:hover .icon-box {
-  background: #2563eb;
+.svc-sig-card:hover .svc-sig-icon {
+  background: #7e25eb;
+  color: #ffffff;
 }
 
-.signature-card:hover .icon-box svg {
-  color: white !important;
+.svc-sig-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
 }
 
-/* Bottom decorative line */
-.card-hover-line {
+.svc-sig-desc {
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.65;
+  margin-bottom: 1.1rem;
+}
+
+.svc-sig-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #7b25eb;
+  transition: gap 0.2s;
+}
+
+.svc-sig-card:hover .svc-sig-link {
+  gap: 8px;
+}
+
+/* Animated bottom line */
+.svc-sig-line {
   position: absolute;
   bottom: 0;
   left: 0;
-  height: 4px;
-  width: 0%;
-  background: #2563eb;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #8b25eb, #b893fd);
+  border-radius: 0 0 22px 22px;
   transition: width 0.4s ease;
-  border-bottom-left-radius: 24px;
-  border-bottom-right-radius: 24px;
 }
 
-.signature-card:hover .card-hover-line {
+.svc-sig-card:hover .svc-sig-line {
   width: 100%;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 767px) {
+  .svc-hero { min-height: 55vh; }
+  .svc-section { padding: 3.5rem 0; }
+  .svc-img-wrap { aspect-ratio: 16/10; border-radius: 1.25rem; }
+  .svc-explore-btn { width: 100%; justify-content: center; }
+  .svc-signature-section { padding: 3.5rem 0 3rem; }
+  .svc-sig-card { width: 260px; padding: 1.4rem; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .svc-section { padding: 4rem 0; }
+  .svc-section-title { font-size: 2rem; }
+}
+
+/* ================================================================
+   5 — EXPANDABLE "READ MORE" DETAILS (inline, no separate page)
+   ================================================================ */
+
+.svc-details-wrap {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s ease, opacity 0.35s ease, margin-top 0.45s ease;
+}
+
+.svc-details-open {
+  max-height: 500px;
+  opacity: 1;
+  margin-top: -8px;
+  margin-bottom: 24px;
+}
+
+.svc-details-list {
+  list-style: none;
+  margin: 0;
+  padding: 20px 24px;
+  background: #faf8fc;
+  border: 1px solid #f0e8fb;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.svc-details-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #4b4460;
+}
+
+.svc-details-bullet {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #7b25eb;
+}
+
+.svc-explore-chevron {
+  transition: transform 0.3s ease;
+}
+
+.svc-explore-chevron-open {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 768px) {
+  .svc-details-list {
+    padding: 16px 18px;
+  }
 }

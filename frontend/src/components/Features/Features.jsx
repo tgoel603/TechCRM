@@ -1,499 +1,393 @@
-import { useState, useEffect, useRef } from 'react';
+﻿import { useState } from 'react';
 import {
-  Layers,
-  FileText,
-  CheckCircle,
   ArrowRight,
-  Zap,
-  Scale,
-  Clock,
-  Wallet,
-  Terminal,
-  Network,
-  UserCheck,
-  ShieldCheck,
-  Database,
+  Briefcase,
+  CalendarDays,
   Cpu,
-  Activity,
+  FileText,
+  LayoutGrid,
+  ShieldCheck,
   Sparkles,
-  FolderOpen,
-  BarChart2
+  Store,
+  Users,
+  Video,
+  Wallet,
+  X,
+  CheckCircle2,
+  Maximize2
 } from 'lucide-react';
-
 import { motion, AnimatePresence } from 'framer-motion';
 import './Features.css';
 
-export default function Features() {
-  const [activeTab, setActiveTab] = useState(0);
-  const autoPlayRef = useRef(null);
-
-  const pillars = [
-    {
-      icon: <ShieldCheck className="pillar-icon text-blue-600" />,
-      title: "Cryptographic Integrity",
-      desc: "End-to-end data validation protocols secure ledger compliance frameworks natively."
-    },
-    {
-      icon: <Cpu className="pillar-icon text-indigo-600" />,
-      title: "Asynchronous Validation",
-      desc: "Distributed sub-millisecond conflict scans process records without operational lag."
-    },
-    {
-      icon: <Database className="pillar-icon text-cyan-600" />,
-      title: "Autonomic Scale",
-      desc: "Multi-tenant system databases allocate bandwidth structures dynamically on demand."
-    },
-    {
-      icon: <Activity className="pillar-icon text-emerald-600" />,
-      title: "Audit-Ready Nodes",
-      desc: "Real-time state logs ensure instant metadata verification chains remain immutable."
-    }
-  ];
-
-   const segments = [
+const featureData = [
   {
-    title: 'Intake Management',
-    tagline: 'Lead Capture & Validation',
-    icon: <UserCheck className="w-4 h-4" />,
-    mockType: 'form',
-    themeColor: 'from-emerald-400 to-teal-500',
-    glowColor: 'rgba(16,185,129,0.08)',
-    desc: 'Capture, qualify, and convert leads with dynamic intake forms that validate in real time — no spreadsheet hand-offs.',
-    bullets: [
-      'Dynamic questionnaires tailored per practice area',
-      'Conflict-of-interest check on every new lead',
-      'Auto-assign matter from intake submission',
+    title: 'Case Management',
+    shortText: 'Track every matter from intake to closure effortlessly',
+    summary: 'Stay on top of deadlines, tasks, and case updates in one intelligent workspace.',
+    description:
+      'Never lose track of a file again. Move your legal cases forward smoothly with live timelines, automated reminders, and instant status updates that keep your entire legal team aligned.',
+    image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
+    stats: [
+      { label: 'Work Speed', value: '3x Faster' },
+      { label: 'Tracking', value: '100% Live' }
     ],
+    bullets: [
+      'Simple, visual task boards for every single case',
+      'Automatic deadline alerts so you never miss a court date',
+      'Seamless handoffs between lawyers, paralegals, and clerks'
+    ],
+    
+    accentColor: '#5B39A7'
   },
   {
-    title: 'Matter Management',
-    tagline: 'Case Lifecycle Tracking',
-    icon: <FolderOpen className="w-4 h-4" />,
-    mockType: 'timeline',
-    themeColor: 'from-blue-400 to-indigo-500',
-    glowColor: 'rgba(37,99,235,0.08)',
-    desc: 'Track every matter from intake to close on a single timeline — hearings, tasks, deadlines, and team notes unified.',
-    bullets: [
-      'Jurisdiction-aware statutory deadline calculator',
-      'Role-filtered matter views for each team member',
-      'Task dependencies with completion gate logic',
+    title: 'Client Portal',
+    shortText: 'Give clients a premium, modern self-service portal',
+    summary: 'Provide a secure, polished gateway for real-time updates and effortless uploads.',
+    description:
+      'Delight your clients with a transparent, easy-to-use dashboard. Clients can log in to view their case progress, upload documents securely, and communicate with you without endless emails.',
+    image: 'https://images.unsplash.com/photo-1521791136066-848f2a48f8f3?auto=format&fit=crop&w=800&q=80',
+    stats: [
+      { label: 'Availability', value: '24/7 Access' },
+      { label: 'Client Trust', value: 'Excellent' }
     ],
+    bullets: [
+      'Encrypted client dashboard and activity timeline',
+      'Instant document uploads with automatic notifications',
+      'Self-service appointment scheduling built right in'
+    ],
+    
+    accentColor: '#7C4DFF'
   },
   {
-    title: 'Document AI',
-    tagline: 'Vault & Smart Classification',
-    icon: <FileText className="w-4 h-4" />,
-    mockType: 'docs',
-    themeColor: 'from-purple-400 to-pink-500',
-    glowColor: 'rgba(168,85,247,0.08)',
-    desc: 'Store, version, and retrieve every document with AI-powered classification — no more hunting through shared drives.',
-    bullets: [
-      'Auto-tag documents by matter, type, and party',
-      'Immutable audit log for every view, edit, and share',
-      'One-click retainer and NDA vault sync',
+    title: 'AI Legal Assistant',
+    shortText: 'Turn hours of reading into instant smart summaries',
+    summary: 'Use advanced AI to summarize documents, draft files, and find info faster.',
+    description:
+      'Supercharge your firm with an intelligent AI built for legal work. Draft contract clauses, generate quick case summaries, and uncover critical answers grounded safely in your firm’s private records.',
+    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
+    stats: [
+      { label: 'Drafting Time', value: '-80% Less' },
+      { label: 'Search Speed', value: 'Instant' }
     ],
+    bullets: [
+      'Summarize massive PDFs and case notes instantly',
+      'Generate high-quality first-draft responses in seconds',
+      'Find similar past cases and arguments automatically'
+    ],
+    
+    accentColor: '#8E24AA'
   },
   {
-    title: 'Time & Invoicing',
-    tagline: 'Billing & Trust Accounting',
-    icon: <Clock className="w-4 h-4" />,
-    mockType: 'chart',
-    themeColor: 'from-amber-400 to-orange-500',
-    glowColor: 'rgba(245,158,11,0.08)',
-    desc: 'Stopwatch time entry, IOLTA-compliant trust ledgers, and auto-generated invoices — all tied to the matter.',
-    bullets: [
-      'One-click Stripe and Razorpay invoice dispatch',
-      'IOLTA trust account ledger with overdraft guard',
-      'Billable vs. non-billable hour breakdown per attorney',
+    title: 'Court Diary',
+    shortText: 'Never miss a hearing, filing date, or deadline',
+    summary: 'Keep your litigation calendar perfectly sharp and cross-team synchronized.',
+    description:
+      'Take the stress out of litigation scheduling. Organize all your upcoming hearings, filings, and meetings in a master legal calendar that updates your whole firm automatically.',
+    image: 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80',
+    stats: [
+      { label: 'Missed Dates', value: '0%' },
+      { label: 'Syncing', value: 'Real-time' }
     ],
+    bullets: [
+      'Timeline views specifically built for court procedures',
+      'Smart SMS & Email alerts for critical upcoming dates',
+      'Shared calendars that link directly to specific case files'
+    ],
+   
+    accentColor: '#3F51B5'
   },
   {
-    title: 'Spend Analytics',
-    tagline: 'Cost Intelligence Engine',
-    icon: <BarChart2 className="w-4 h-4" />,
-    mockType: 'metrics',
-    themeColor: 'from-cyan-400 to-sky-500',
-    glowColor: 'rgba(6,182,212,0.08)',
-    desc: 'Real-time spend visibility across matters, clients, and attorneys — flag leakage before it hits the ledger.',
-    bullets: [
-      'Retainer burn-rate alert at configurable thresholds',
-      'Per-attorney realization and collection rate tracking',
-      'Custom report builder with export to PDF / CSV',
+    title: 'Billing & Invoicing',
+    shortText: 'Create clear invoices and get paid much faster',
+    summary: 'Bring your billable hours, invoices, and payments into one single system.',
+    description:
+      'Simplify your firm’s finances. Track hours accurately, generate clean professional invoices, and let clients pay easily online with complete transparency and trust accounting compliance.',
+    image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80',
+    stats: [
+      { label: 'Payout Speed', value: '2x Faster' },
+      { label: 'Tracking', value: 'Automatic' }
     ],
+    bullets: [
+      'Turn logged time and completed tasks into invoices in one click',
+      'Automatic payment reminders for outstanding client balances',
+      'Compliant records for trust accounts and operational billing'
+    ],
+    
+    accentColor: '#4A2E80'
   },
+  {
+    title: 'Document Vault',
+    shortText: 'Securely store and search all contracts and evidence',
+    summary: 'Keep files secure, organized, version-tracked, and fully searchable.',
+    description:
+      'Ditch the chaotic folders. Store sensitive court filings, dynamic contracts, and evidentiary documents in an ultra-secure vault featuring powerful search tools and strict team permission controls.',
+    image: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80',
+    stats: [
+      { label: 'Security', value: 'Bank-Grade' },
+      { label: 'File Recovery', value: 'Instant' }
+    ],
+    bullets: [
+      'Centralized, neat repository for all active and archived files',
+      'Full version history—see exactly who changed what, and when',
+      'Smart search filters to locate text inside documents instantly'
+    ],
+    
+    accentColor: '#673AB7'
+  },
+  {
+    title: 'Team Management',
+    shortText: 'Organize workloads and track firm performance cleanly',
+    summary: 'Assign matters, check team availability, and balance workloads easily.',
+    description:
+      'Run a more efficient, coordinated law practice. Visually distribute cases among your lawyers, track task progress, and quickly view your entire firm’s capacity from a single command center.',
+    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80',
+    stats: [
+      { label: 'Team Alignment', value: 'Perfect' },
+      { label: 'Deadlines Met', value: '+45%' }
+    ],
+    bullets: [
+      'Assign case owners and managers with absolute precision',
+      'Visual workload calendars to prevent lawyer burnout',
+      'Firm-wide performance charts to track business growth'
+    ],
+    
+    accentColor: '#4B0082'
+  },
+  {
+    title: 'eSign Approvals',
+    shortText: 'Collect digital signatures safely in minutes',
+    summary: 'Send, track, and close documents legally with an easy workflow.',
+    description:
+      'Stop waiting days for signatures. Upload contracts, retainers, or notices, drop in your signature fields, and email them to clients for a secure, court-admissible electronic signature.',
+    image: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80',
+    stats: [
+      { label: 'Sign Time', value: 'Minutes' },
+      { label: 'Legality', value: '100% Valid' }
+    ],
+    bullets: [
+      'Send agreements out for signature directly from the client file',
+      'Complete, secure audit trails detailing exact IP addresses and times',
+      'Instant automated copy delivery to all signing parties upon completion'
+    ],
+   
+    accentColor: '#9C27B0'
+  },
+  {
+    title: 'Video Consultation',
+    shortText: 'Meet clients over secure video from anywhere',
+    summary: 'Launch virtual legal consultations that feel polished and private.',
+    description:
+      'Provide modern remote services. Start high-definition, secure video calls with clients directly from your browser—no clunky external software downloads required for you or your clients.',
+    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
+    stats: [
+      { label: 'Video Quality', value: '1080p HD' },
+      { label: 'Setup', value: '1-Click' }
+    ],
+    bullets: [
+      'Schedule and launch virtual meetings in one simple click',
+      'Type and save meeting notes directly linked to the client case file',
+      'Secure, fully private data links protecting sensitive client talks'
+    ],
+   
+    accentColor: '#512DA8'
+  },
+  {
+    title: 'Legal Marketplace',
+    shortText: 'Connect with vetted expert services instantly',
+    summary: 'Access a trusted network for referrals, expert witnesses, and vendors.',
+    description:
+      'Expand what your firm can do. Instantly discover, reach out to, and collaborate with verified expert witnesses, specialized co-counsel, and trusted legal service providers right inside your network.',
+    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
+    stats: [
+      { label: 'Vetted Experts', value: '500+' },
+      { label: 'Matching', value: 'Smart AI' }
+    ],
+    bullets: [
+      'Browse detailed profiles of verified legal professionals and experts',
+      'Track external referrals and shared file histories flawlessly',
+      'Scale up your firm’s capabilities without adding fixed payroll costs'
+    ],
+    
+    accentColor: '#303F9F'
+  }
 ];
 
-function handleTabClick(idx) {
-  setActiveTab(idx);
-}
-  const handleSecondaryTabClick = (idx) => {
-    if (autoPlayRef.current) clearInterval(autoPlayRef.current);
-    setActiveTab(idx);
+const icons = [Briefcase, LayoutGrid, Cpu, CalendarDays, Wallet, FileText, Users, ShieldCheck, Video, Store];
+
+export default function Features() {
+  const [selectedFeature, setSelectedFeature] = useState(null);
+
+  const handleContactScroll = () => {
+    setSelectedFeature(null);
+    setTimeout(() => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 300);
   };
 
   return (
-    <div className="features-wrapper">
-      
-      {/* 🔥 ULTRA-PREMIUM ANIMATED EXECUTIVE "MISSION BLUEPRINT" SECTION */}
-<section className="mission-blueprint-section">
-  <div className="blueprint-mesh-pattern" />
-  <div className="blueprint-ambient-glow-node" />
-  
-  <div className="blueprint-container">
-    <div className="blueprint-split-grid">
-      
-      {/* Left Column: Core Thesis Statement with Motion Viewport Entries */}
-      <motion.div 
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="blueprint-thesis-block"
-      >
-        <div className="blueprint-mini-tag-animated">
-          <Sparkles className="w-3.5 h-3.5 text-blue-600 animate-pulse" />
-          <span>Architectural Philosophy</span>
-        </div>
-        
-        <h2 className="blueprint-statement-text">
-          We believe high-volume litigation should scale without{" "}
-          <span className="premium-gradient-text-glow font-serif-premium italic">
-            structural latency
-          </span>.
-        </h2>
-        
-        <p className="blueprint-sub-statement">
-          Legacy systems serve as static filing drawers. Our framework turns operations into an active network graph layer that anticipates compliance, scaling, and file distributions natively.
-        </p>
-      </motion.div>
+    <section className="features-section">
+      {/* Background Decorative Elements */}
+      <div className="bg-glow bg-glow-1" />
+      <div className="bg-glow bg-glow-2" />
 
-      {/* Right Column: 2x2 Clean Minimal Grid Engineering Pillars with Staggered Hover Cards */}
-      <motion.div 
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "-50px" }}
-        variants={{
-          hidden: { opacity: 0 },
-          show: {
-            opacity: 1,
-            transition: { staggerChildren: 0.12 }
-          }
-        }}
-        className="blueprint-pillars-grid"
-      >
-        {pillars.map((pillar, pIdx) => (
-          <motion.div 
-            key={pIdx}
-            variants={{
-              hidden: { opacity: 0, y: 20, scale: 0.98 },
-              show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 260, damping: 22 } }
-            }}
-            whileHover={{ 
-              y: -6, 
-              scale: 1.02,
-              borderColor: "rgba(37, 99, 235, 0.4)",
-              boxShadow: "0 25px 50px -12px rgba(37, 99, 235, 0.08)"
-            }}
-            className="pillar-minimal-card-premium group"
+      <div className="features-shell">
+        {/* Intro Header */}
+        <div className="features-intro">
+          <motion.span 
+            className="section-badge"
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
           >
-            {/* Dynamic Card Internal Border Glow Trail effect */}
-            <div className="card-hover-border-trail" />
+            <Sparkles size={14} />
+            Smart Legal Technology
+          </motion.span>
+          
+          <motion.h2
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+          >
+            Built for modern law firms that want <span className="text-gradient">speed, clarity, and control.</span>
+          </motion.h2>
+          
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+          >
+            LegalTech CRM brings every essential workflow into one intelligent workspace. Manage clients, 
+            organize cases, track legal documents, and automate billing without friction. 
+            <span className="tagline-highlight"> Smart Legal. Stronger Relationships. Better Outcomes.</span>
+          </motion.p>
+        </div>
+
+        {/* Feature Grid */}
+        <div className="features-grid-container">
+          {featureData.map((feature, index) => {
+            const IconComponent = icons[index % icons.length];
             
-            <div className="pillar-header-row">
-              <motion.div 
-                whileHover={{ rotate: 15, scale: 1.1 }}
-                className="pillar-icon-box-premium"
+            return (
+              <motion.div
+                key={feature.title}
+                className="feature-interactive-card"
+                onClick={() => setSelectedFeature({ ...feature, index })}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                whileHover={{ y: -8, scale: 1.02 }}
+                style={{ '--accent-theme': feature.accentColor }}
               >
-                {pillar.icon}
-              </motion.div>
-              <h4 className="pillar-title-text-premium">{pillar.title}</h4>
-            </div>
-            <p className="pillar-desc-text-premium">{pillar.desc}</p>
-          </motion.div>
-        ))}
-      </motion.div>
-
-    </div>
-  </div>
-</section>
-
-   {/* Main Core Features Tab Section */}
-
-    <section className="core-features-deck">
-      <div className="deck-container">
-
-        {/* Header */}
-        <div className="deck-header-text">
-          <span className="pill-tag-blue">Core Insights</span>
-          <h3 className="deck-main-title">
-            Designed for performance, <br />
-            built for what <span className="title-accent-serif italic">matters</span>.
-          </h3>
-        </div>
-
-        {/* Tab Navigation Bar */}
-        <div className="features-tab-bar-scroller">
-          <div className="features-tab-bar">
-            {segments.map((item, idx) => (
-              <button
-                key={idx}
-                onClick={() => handleTabClick(idx)}
-                className={`tab-btn-pill ${activeTab === idx ? 'tab-active' : 'tab-inactive'}`}
-                style={{ '--active-accent': activeTab === idx ? 'rgba(37,99,235,0.05)' : 'transparent' }}
-              >
-                <div className={`tab-icon-frame ${activeTab === idx ? 'tab-icon-blue' : 'tab-icon-slate'}`}>
-                  {item.icon}
+                <div className="card-glass-glow" />
+                <div className="card-top-content">
+                  <div className="icon-badge-wrapper">
+                    <IconComponent size={22} className="card-icon" />
+                  </div>
+                  <span className="card-interactive-action">
+                    <Maximize2 size={14} />
+                  </span>
                 </div>
-                <span className="tab-title-string">{item.title}</span>
-
-                {activeTab === idx && (
-                  <motion.div
-                    className="tab-progress-line"
-                    style={{ background: `linear-gradient(to right, ${item.themeColor.replace('from-', '').replace(' to-', ', ')})` }}
-                    initial={{ width: '0%' }}
-                    animate={{ width: '100%' }}
-                    transition={{ duration: 5.5, ease: 'linear' }}
-                  />
-                )}
-              </button>
-            ))}
-          </div>
+                
+                <div className="card-body-content">
+                  <h3>{feature.title}</h3>
+                  <p>{feature.shortText}</p>
+                </div>
+                
+                <div className="card-footer-action">
+                  <span>Learn more</span>
+                  <ArrowRight size={14} className="arrow-tr" />
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
-        {/* Active Card Frame */}
-        <div
-          className="active-card-frame"
-          style={{ '--dynamic-glow': segments[activeTab].glowColor }}
-        >
-          <div className="card-frame-grid">
+        {/* Center Popup Modal */}
+        <AnimatePresence>
+          {selectedFeature && (
+            <div className="modal-overlay-backdrop" onClick={() => setSelectedFeature(null)}>
+              <motion.div 
+                className="centered-feature-popup"
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {/* Close Button */}
+                <button type="button" className="close-popup-btn" onClick={() => setSelectedFeature(null)}>
+                  <X size={20} />
+                </button>
 
-            {/* Left: Text Panel */}
-            <div className="card-text-panel">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeTab}
-                  initial={{ opacity: 0, x: -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 24 }}
-                  transition={{ duration: 0.35, ease: 'easeInOut' }}
-                  className="text-panel-inner"
-                >
-                  <span className="panel-tagline-text">{segments[activeTab].tagline}</span>
-                  <h4 className="panel-main-title">{segments[activeTab].title}</h4>
-                  <p className="panel-desc-para">{segments[activeTab].desc}</p>
-
-                  <ul className="panel-bullet-list">
-                    {segments[activeTab].bullets.map((b, bIdx) => (
-                      <motion.li
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: bIdx * 0.12 }}
-                        key={bIdx}
-                        className="bullet-item"
-                      >
-                        <CheckCircle className="bullet-check-icon" />
-                        <span>{b}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Right: Media Panel */}
-            <div className="card-media-panel">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeTab}
-                  initial={{ opacity: 0, scale: 0.97, y: 15 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.97, y: -15 }}
-                  transition={{ duration: 0.4 }}
-                  className="media-frame-container"
-                >
-                  <div className="dashboard-mock-window">
-
-                    {/* Window Chrome */}
-                    <div className="mock-window-header">
-                      <div className="mock-dots">
-                        <span className="dot dot-red" />
-                        <span className="dot dot-amber" />
-                        <span className="dot dot-green" />
-                      </div>
-                      <div className="mock-search-bar">
-                        techcrm://network-node/{segments[activeTab].title.toLowerCase().replace(' ', '-')}
-                      </div>
+                {/* Popup Layout Grid */}
+                <div className="popup-grid">
+                  {/* Left Column: Image & Stats */}
+                  <div className="popup-visual-side">
+                    <div className="popup-image-wrapper">
+                      <img src={selectedFeature.image} alt={selectedFeature.title} />
+                      <div className="image-overlay-shade" />
+                      <span className="popup-index-badge">
+                        Capability {String(selectedFeature.index + 1).padStart(2, '0')}
+                      </span>
                     </div>
-
-                    {/* === INTAKE MANAGEMENT: form + real photo === */}
-                    {segments[activeTab].mockType === 'form' && (
-                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mock-window-body mock-body-stacked">
-                        <div className="mock-photo-strip">
-                          <img
-                            src="https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=800&q=80"
-                            alt="Client intake portal"
-                            className="mock-strip-img"
-                          />
-                          <div className="mock-photo-strip-overlay">
-                            <span className="mock-photo-label">Client Intake Portal</span>
-                          </div>
+                    
+                    <div className="popup-stats-row">
+                      {selectedFeature.stats.map((stat) => (
+                        <div className="popup-stat-block" key={stat.label}>
+                          <span className="stat-label">{stat.label}</span>
+                          <strong className="stat-value">{stat.value}</strong>
                         </div>
-                        <div className="mock-content-block">
-                          <div className="mock-alert-row mock-alert-green">
-                            <UserCheck className="mock-alert-icon mock-alert-icon-green" />
-                            <div>
-                              <span className="mock-alert-title">Lead Validation Target Locked</span>
-                              <span className="mock-alert-sub mock-alert-sub-green">Dynamic questionnaires validated securely</span>
-                            </div>
-                          </div>
-                          <div className="mock-field-row">
-                            <div className="mock-field">Client: A. Ramirez</div>
-                            <div className="mock-field">Class Action Type</div>
-                          </div>
-                          <div className="mock-action-btn mock-action-btn-green">Execute Ingestion Sequence</div>
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {/* === MATTER MANAGEMENT: timeline + real photo === */}
-                    {segments[activeTab].mockType === 'timeline' && (
-                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mock-window-body mock-body-stacked">
-                        <div className="mock-photo-strip">
-                          <img
-                            src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80"
-                            alt="Matter pipeline view"
-                            className="mock-strip-img"
-                          />
-                          <div className="mock-photo-strip-overlay">
-                            <span className="mock-photo-label">Matter Pipeline View</span>
-                          </div>
-                        </div>
-                        <div className="mock-content-block mock-timeline-block">
-                          <div className="mock-timeline-spine" />
-                          {[
-                            { label: 'Ingestion Parsing Layer', active: true, desc: 'Structured matrix conversion logs verified' },
-                            { label: 'Conflict Verification Array', active: true, desc: '0 matching entities across active nodes' },
-                            { label: 'Matter Node Generation', active: false, desc: 'Awaiting deployment execution signatures' },
-                          ].map((step, i) => (
-                            <div key={i} className="mock-timeline-row">
-                              <div className={`mock-timeline-dot ${step.active ? 'dot-active' : 'dot-inactive'}`} />
-                              <div className="mock-timeline-card">
-                                <h5 className="mock-timeline-title">{step.label}</h5>
-                                <p className="mock-timeline-desc">{step.desc}</p>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {/* === DOCUMENT AI: docs + real photo === */}
-                    {segments[activeTab].mockType === 'docs' && (
-                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mock-window-body mock-body-stacked">
-                        <div className="mock-photo-strip">
-                          <img
-                            src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=800&q=80"
-                            alt="Document AI vault"
-                            className="mock-strip-img"
-                          />
-                          <div className="mock-photo-strip-overlay">
-                            <span className="mock-photo-label">Document AI Vault</span>
-                          </div>
-                        </div>
-                        <div className="mock-content-block">
-                          <div className="mock-doc-skeleton-block">
-                            <div className="mock-skeleton mock-skeleton-purple mock-skeleton-short" />
-                            <div className="mock-skeleton mock-skeleton-slate mock-skeleton-long" />
-                            <div className="mock-skeleton mock-skeleton-slate mock-skeleton-mid" />
-                          </div>
-                          <div className="mock-doc-sync-bar">
-                            <span className="mock-doc-sync-left">
-                              <span className="mock-ping-dot" />
-                              Custom Retainer Vault Sync Complete
-                            </span>
-                            <span className="mock-doc-verified-badge">Verified</span>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {/* === TIME & INVOICING: chart + real photo === */}
-                    {segments[activeTab].mockType === 'chart' && (
-                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mock-window-body mock-body-stacked">
-                        <div className="mock-photo-strip">
-                          <img
-                            src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=800&q=80"
-                            alt="Time and billing ledger"
-                            className="mock-strip-img"
-                          />
-                          <div className="mock-photo-strip-overlay">
-                            <span className="mock-photo-label">Time & Billing Ledger</span>
-                          </div>
-                        </div>
-                        <div className="mock-content-block mock-chart-block">
-                          <div className="mock-bar-chart">
-                            <motion.div initial={{ height: 0 }} animate={{ height: '40%' }} transition={{ delay: 0.1 }} className="mock-bar mock-bar-slate" />
-                            <motion.div initial={{ height: 0 }} animate={{ height: '70%' }} transition={{ delay: 0.2 }} className="mock-bar mock-bar-slate" />
-                            <motion.div initial={{ height: 0 }} animate={{ height: '100%' }} transition={{ delay: 0.3 }} className="mock-bar mock-bar-peak">
-                              <span className="mock-bar-peak-label">Peak</span>
-                            </motion.div>
-                            <motion.div initial={{ height: 0 }} animate={{ height: '55%' }} transition={{ delay: 0.4 }} className="mock-bar mock-bar-slate" />
-                          </div>
-                          <div className="mock-chart-labels">
-                            <span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-
-                    {/* === SPEND ANALYTICS: metrics + real photo === */}
-                    {segments[activeTab].mockType === 'metrics' && (
-                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mock-window-body mock-body-stacked">
-                        <div className="mock-photo-strip">
-                          <img
-                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
-                            alt="Spend analytics dashboard"
-                            className="mock-strip-img"
-                          />
-                          <div className="mock-photo-strip-overlay">
-                            <span className="mock-photo-label">Spend Analytics Engine</span>
-                          </div>
-                        </div>
-                        <div className="mock-content-block mock-metrics-grid">
-                          <div className="mock-metric-card">
-                            <span className="mock-metric-label">Retainer Leakage Cap</span>
-                            <span className="mock-metric-value">$14,200</span>
-                            <span className="mock-metric-sub mock-metric-sub-green">Within safe boundaries</span>
-                          </div>
-                          <div className="mock-metric-card">
-                            <span className="mock-metric-label">Risk Index</span>
-                            <span className="mock-metric-value mock-metric-value-blue">0.00%</span>
-                            <span className="mock-metric-sub mock-metric-sub-blue">Optimal network state</span>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-
-                  </div>
-
-                  {/* Glass Overlay Badge */}
-                  <div className="glass-card-overlay">
-                    <div className="overlay-header">
-                      <Zap className="overlay-icon" />
-                      <span className="overlay-text">AUTOMATION MATRIX ACTIVE</span>
+                      ))}
                     </div>
                   </div>
 
-                </motion.div>
-              </AnimatePresence>
+                  {/* Right Column: Information & Text */}
+                  <div className="popup-info-side">
+                    <div className="popup-header">
+                      <div className="popup-icon-pill" style={{ backgroundColor: `${selectedFeature.accentColor}15`, color: selectedFeature.accentColor }}>
+                        {(() => {
+                          const Icon = icons[selectedFeature.index];
+                          return <Icon size={20} />;
+                        })()}
+                        <span>Feature Highlight</span>
+                      </div>
+                      <h2>{selectedFeature.title}</h2>
+                      <p className="popup-summary-text">{selectedFeature.summary}</p>
+                    </div>
+
+                    <div className="popup-divider" />
+
+                    <div className="popup-body">
+                      <p className="popup-detailed-desc">{selectedFeature.description}</p>
+                      
+                      <h4 className="bullets-heading">What you can do:</h4>
+                      <ul className="popup-bullet-list">
+                        {selectedFeature.bullets.map((bullet) => (
+                          <li key={bullet}>
+                            <CheckCircle2 size={16} className="bullet-check-icon" style={{ color: selectedFeature.accentColor }} />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Footer Actions */}
+                    <div className="popup-actions-footer">
+                      <button type="button" className="popup-secondary-btn" onClick={() => setSelectedFeature(null)}>
+                        Back to Features
+                      </button>
+                     
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
             </div>
-
-          </div>
-        </div>
-
+          )}
+        </AnimatePresence>
       </div>
-       </section>
-
-    </div>
+    </section>
   );
 }

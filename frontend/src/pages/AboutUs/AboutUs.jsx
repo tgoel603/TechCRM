@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from "react";
 import { motion } from 'framer-motion';
 import {
   Shield,
@@ -14,7 +14,6 @@ import {
   Database,
   ArrowLeft,
   ArrowRight,
-  CheckCircle2,
 } from 'lucide-react';
 import './AboutUs.css';
 
@@ -92,8 +91,6 @@ const TEAM = [
     o: 'Former Practice Manager, 40-attorney firm',
     b: 'Shapes every workflow around how case teams actually work day to day, not how a spec sheet imagines they should.',
     photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-    icon: <Command className="team-abstract-mesh-icon" />,
-    bgClass: 'team-mesh-sky',
   },
   {
     n: 'Daniel Osei',
@@ -101,8 +98,6 @@ const TEAM = [
     o: 'Built RBAC systems for fintech & healthcare',
     b: 'Owns the JWT auth flow, encryption standards, and audit logging that keep privileged case data where it belongs.',
     photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-    icon: <Globe className="team-abstract-mesh-icon" />,
-    bgClass: 'team-mesh-royal',
   },
   {
     n: 'Priya Raman',
@@ -110,8 +105,6 @@ const TEAM = [
     o: 'Onboarded 80+ law firms to legal-tech tools',
     b: "Runs the onboarding process that gets a firm's full case history migrated and staff trained inside two weeks.",
     photo: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80',
-    icon: <Users2 className="team-abstract-mesh-icon" />,
-    bgClass: 'team-mesh-cyan',
   },
 ];
 
@@ -124,9 +117,19 @@ const TRUST_LOGOS = [
 ];
 
 export default function AboutUs() {
+  const [searchTerm, setSearchTerm] = useState("");
+
   const dynamicFadeUp = {
     hidden: { opacity: 0, y: 35, scale: 0.99 },
-    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1],
+      },
+    },
   };
 
   const staggerContainer = {
@@ -134,9 +137,26 @@ export default function AboutUs() {
     visible: { opacity: 1, transition: { staggerChildren: 0.12 } },
   };
 
+  const filteredValues = VALUES.filter((item) =>
+    (item.title + " " + item.desc).toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const filteredRoadmap = ROADMAP.filter((item) =>
+    (item.title + " " + item.d).toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const filteredTeam = TEAM.filter((item) =>
+    (item.n + " " + item.r + " " + item.b).toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  const noResults =
+    searchTerm &&
+    filteredValues.length === 0 &&
+    filteredRoadmap.length === 0 &&
+    filteredTeam.length === 0;
+
   return (
     <div className="premium-about-canvas">
-
       {/* 1. HERO BANNER */}
       <section className="res-hero-banner about-hero-banner">
         <div className="res-hero-bg-overlay" />
@@ -160,13 +180,18 @@ export default function AboutUs() {
             </p>
             <div className="res-search-container mt-8">
               <Search className="search-icon" />
-              <input type="text" placeholder="Search our story, team, or platform milestones..." />
+              <input
+                type="text"
+                placeholder="Search our story, team, or platform milestones..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              {noResults && (
+                <div className="about-no-results">No matching results found.</div>
+              )}
             </div>
           </motion.div>
         </div>
-
-        {/* Hero floating image cards */}
-       
       </section>
 
       {/* TRUST BAR */}
@@ -219,7 +244,6 @@ export default function AboutUs() {
               <h2 className="thesis-main-heading">
                 Most firms run on four tools that were never built to talk to each other.
               </h2>
-              {/* Thesis image */}
               <div className="thesis-image-frame">
                 <img
                   src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=700&q=80"
@@ -243,7 +267,6 @@ export default function AboutUs() {
                 everywhere it matters, to exactly the people who should see it.
               </p>
 
-              {/* Feature image grid */}
               <div className="thesis-mini-image-grid">
                 <div className="thesis-mini-img-card">
                   <img
@@ -283,36 +306,40 @@ export default function AboutUs() {
             </p>
           </div>
 
-          <div className="pillars-flipping-matrix-grid">
-            {VALUES.map((val, idx) => (
-              <div key={idx} className="flip-card-3d-wrapper">
-                <div className="flip-card-inner-engine">
-                  <div className="flip-card-front-slate">
-                    <div className="front-top-flex">
-                      <div className="front-luxury-icon-box">{val.icon}</div>
-                      <span className="front-matrix-counter">{val.num}</span>
+          {filteredValues.length === 0 ? (
+            <p className="about-empty-state">No matching values found.</p>
+          ) : (
+            <div className="pillars-flipping-matrix-grid">
+              {filteredValues.map((val, idx) => (
+                <div key={idx} className="flip-card-3d-wrapper">
+                  <div className="flip-card-inner-engine">
+                    <div className="flip-card-front-slate">
+                      <div className="front-top-flex">
+                        <div className="front-luxury-icon-box">{val.icon}</div>
+                        <span className="front-matrix-counter">{val.num}</span>
+                      </div>
+                      <h4 className="pillar-card-headline-text-center">{val.title}</h4>
+                      <div className="front-interactive-hint">
+                        <span>See it in practice</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 ml-1 inline" />
+                      </div>
+                      <div className="front-bottom-accent-bar" />
                     </div>
-                    <h4 className="pillar-card-headline-text-center">{val.title}</h4>
-                    <div className="front-interactive-hint">
-                      <span>See it in practice</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 ml-1 inline" />
-                    </div>
-                    <div className="front-bottom-accent-bar" />
-                  </div>
 
-                  <div className="flip-card-back-slate">
-                    <div className="back-ambient-glow" />
-                    <span className="back-matrix-counter-watermark">{val.num}</span>
-                    <h4 className="back-card-title">{val.title}</h4>
-                    <p className="pillar-card-body-description-center">{val.desc}</p>
-                    <div className="back-status-node">
-                      <span className="back-pulse-indicator" /> In every module
+                    <div className="flip-card-back-slate">
+                      <div className="back-ambient-glow" />
+                      <span className="back-matrix-counter-watermark">{val.num}</span>
+                      <h4 className="back-card-title">{val.title}</h4>
+                      <p className="pillar-card-body-description-center">{val.desc}</p>
+                      <div className="back-status-node">
+                        <span className="back-pulse-indicator" /> In every module
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -354,65 +381,68 @@ export default function AboutUs() {
             </p>
           </div>
 
-          <div className="roadmap-axis-wrapper">
-            <div className="roadmap-center-spinal-line">
-              <div className="spinal-liquid-laser-pulse" />
-            </div>
-
-            {ROADMAP.map((node, i) => (
-              <div key={i} className={`roadmap-node-row-card ${i % 2 === 0 ? 'align-node-left' : 'align-node-right'}`}>
-                <div className="roadmap-pulse-anchor-node">
-                  <div className="anchor-inner-core" />
-                </div>
-
-                <motion.div
-                  initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50, y: 30 }}
-                  whileInView={{ opacity: 1, x: 0, y: 0 }}
-                  viewport={{ once: true, margin: '-100px' }}
-                  transition={{ duration: 0.8, ease: 'easeOut' }}
-                  whileHover={{ y: -6, scale: 1.015 }}
-                  className="roadmap-inner-payload-card group"
-                >
-                  <div className="roadmap-card-header-flex">
-                    <span className="roadmap-year-badge">{node.year}</span>
-                    <span className="roadmap-version-tag">{node.badge}</span>
-                  </div>
-
-                  <h4 className="roadmap-node-headline-text">{node.title}</h4>
-                  <p className="roadmap-node-body-paragraph">{node.d}</p>
-
-                  <div className="roadmap-card-footer-telemetry">
-                    <span className="telemetry-stat-label-node">{node.stats}</span>
-                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                </motion.div>
-
-                {/* Real image panel replacing the gradient canvas */}
-                <motion.div
-                  initial={{ opacity: 0, x: i % 2 === 0 ? 50 : -50, scale: 0.96 }}
-                  whileInView={{ opacity: 1, x: 0, scale: 1 }}
-                  viewport={{ once: true, margin: '-100px' }}
-                  transition={{ duration: 0.85, ease: 'easeOut', delay: 0.08 }}
-                  whileHover={{ scale: 1.03 }}
-                  className="roadmap-blank-side-image-luxury-panel"
-                >
-                  <div className="blank-side-outer-ring">
-                    <div className="roadmap-real-image-frame">
-                      <img src={node.image} alt={node.imageAlt} className="roadmap-real-img" />
-                      <div className="roadmap-img-overlay">
-                        <div className="roadmap-img-badge">
-                          {node.vector}
-                          <span>{node.year} RELEASE</span>
-                        </div>
-                      </div>
-                      <div className="canvas-tech-corner-marker marker-tl" />
-                      <div className="canvas-tech-corner-marker marker-br" />
-                    </div>
-                  </div>
-                </motion.div>
+          {filteredRoadmap.length === 0 ? (
+            <p className="about-empty-state">No matching milestones found.</p>
+          ) : (
+            <div className="roadmap-axis-wrapper">
+              <div className="roadmap-center-spinal-line">
+                <div className="spinal-liquid-laser-pulse" />
               </div>
-            ))}
-          </div>
+
+              {filteredRoadmap.map((node, i) => (
+                <div key={i} className={`roadmap-node-row-card ${i % 2 === 0 ? 'align-node-left' : 'align-node-right'}`}>
+                  <div className="roadmap-pulse-anchor-node">
+                    <div className="anchor-inner-core" />
+                  </div>
+
+                  <motion.div
+                    initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50, y: 30 }}
+                    whileInView={{ opacity: 1, x: 0, y: 0 }}
+                    viewport={{ once: true, margin: '-100px' }}
+                    transition={{ duration: 0.8, ease: 'easeOut' }}
+                    whileHover={{ y: -6, scale: 1.015 }}
+                    className="roadmap-inner-payload-card group"
+                  >
+                    <div className="roadmap-card-header-flex">
+                      <span className="roadmap-year-badge">{node.year}</span>
+                      <span className="roadmap-version-tag">{node.badge}</span>
+                    </div>
+
+                    <h4 className="roadmap-node-headline-text">{node.title}</h4>
+                    <p className="roadmap-node-body-paragraph">{node.d}</p>
+
+                    <div className="roadmap-card-footer-telemetry">
+                      <span className="telemetry-stat-label-node">{node.stats}</span>
+                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </div>
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, x: i % 2 === 0 ? 50 : -50, scale: 0.96 }}
+                    whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                    viewport={{ once: true, margin: '-100px' }}
+                    transition={{ duration: 0.85, ease: 'easeOut', delay: 0.08 }}
+                    whileHover={{ scale: 1.03 }}
+                    className="roadmap-blank-side-image-luxury-panel"
+                  >
+                    <div className="blank-side-outer-ring">
+                      <div className="roadmap-real-image-frame">
+                        <img src={node.image} alt={node.imageAlt} className="roadmap-real-img" />
+                        <div className="roadmap-img-overlay">
+                          <div className="roadmap-img-badge">
+                            {node.vector}
+                            <span>{node.year} RELEASE</span>
+                          </div>
+                        </div>
+                        <div className="canvas-tech-corner-marker marker-tl" />
+                        <div className="canvas-tech-corner-marker marker-br" />
+                      </div>
+                    </div>
+                  </motion.div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -428,98 +458,73 @@ export default function AboutUs() {
             </p>
           </div>
 
-          <div className="team-carousel-viewport-wrapper">
-            <button
-              className="carousel-control-arrow-btn arrow-pos-left"
-              onClick={() => {
-                const container = document.getElementById('team-luxury-slider-grid');
-                if (container) container.scrollBy({ left: -360, behavior: 'smooth' });
-              }}
-              aria-label="Previous Slide"
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </button>
+          {filteredTeam.length === 0 ? (
+            <p className="about-empty-state">No matching team members found.</p>
+          ) : (
+            <div className="team-carousel-viewport-wrapper">
+              <button
+                className="carousel-control-arrow-btn arrow-pos-left"
+                onClick={() => {
+                  const container = document.getElementById('team-luxury-slider-grid');
+                  if (container) container.scrollBy({ left: -360, behavior: 'smooth' });
+                }}
+                aria-label="Previous Slide"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
 
-            <button
-              className="carousel-control-arrow-btn arrow-pos-right"
-              onClick={() => {
-                const container = document.getElementById('team-luxury-slider-grid');
-                if (container) container.scrollBy({ left: 360, behavior: 'smooth' });
-              }}
-              aria-label="Next Slide"
-            >
-              <ArrowRight className="w-5 h-5" />
-            </button>
+              <button
+                className="carousel-control-arrow-btn arrow-pos-right"
+                onClick={() => {
+                  const container = document.getElementById('team-luxury-slider-grid');
+                  if (container) container.scrollBy({ left: 360, behavior: 'smooth' });
+                }}
+                aria-label="Next Slide"
+              >
+                <ArrowRight className="w-5 h-5" />
+              </button>
 
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={{
-                hidden: { opacity: 0 },
-                visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-              }}
-              id="team-luxury-slider-grid"
-              className="team-luxury-slider-scroll-track"
-            >
-              {TEAM.map((leader, i) => (
-                <motion.div
-                  variants={{
-                    hidden: { opacity: 0, y: 30 },
-                    visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100, damping: 16 } },
-                  }}
-                  key={i}
-                  className="team-premium-profile-card group"
-                >
-                  <div className="profile-top-abstract-image-frame">
-                    {/* Real team photo */}
-                    <img
-                      src={leader.photo}
-                      alt={leader.n}
-                      className="team-real-photo"
-                    />
-                    <div className="profile-hover-blue-tint-overlay" />
-                  </div>
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={{
+                  hidden: { opacity: 0 },
+                  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
+                }}
+                id="team-luxury-slider-grid"
+                className="team-luxury-slider-scroll-track"
+              >
+                {filteredTeam.map((leader, i) => (
+                  <motion.div
+                    variants={{
+                      hidden: { opacity: 0, y: 30 },
+                      visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100, damping: 16 } },
+                    }}
+                    key={i}
+                    className="team-premium-profile-card group"
+                  >
+                    <div className="profile-top-abstract-image-frame">
+                      <img src={leader.photo} alt={leader.n} className="team-real-photo" />
+                      <div className="profile-hover-blue-tint-overlay" />
+                    </div>
 
-                  <div className="profile-meta-content-block">
-                    <span className="profile-origin-badge-text">{leader.o}</span>
-                    <h4 className="profile-name-string">{leader.n}</h4>
-                    <span className="profile-role-string-caption">{leader.r}</span>
-                    <p className="profile-bio-description-p">{leader.b}</p>
-                  </div>
-                  <div className="profile-card-bottom-bar-accent" />
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
+                    <div className="profile-meta-content-block">
+                      <span className="profile-origin-badge-text">{leader.o}</span>
+                      <h4 className="profile-name-string">{leader.n}</h4>
+                      <span className="profile-role-string-caption">{leader.r}</span>
+                      <p className="profile-bio-description-p">{leader.b}</p>
+                    </div>
+                    <div className="profile-card-bottom-bar-accent" />
+                  </motion.div>
+                ))}
+              </motion.div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* 7. CLOSING CTA */}
-      <section className="premium-closing-cta-band-section">
-        <div className="cta-bg-image-layer">
-          <img
-            src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1920&q=80"
-            alt="Modern office"
-            className="cta-bg-img"
-          />
-        </div>
-        <div className="cta-deep-blue-radial-wash" />
-        <div className="premium-about-container relative-content-layer">
-          <h2 className="cta-giant-heading">See how it fits your firm's caseload.</h2>
-          <p className="cta-body-paragraph-desc">
-            A 30-minute walkthrough, no setup, no pressure — just your workflow
-            mapped against the platform.
-          </p>
-          <motion.button
-            whileHover={{ scale: 1.03, y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="cta-luxury-primary-action-trigger-btn"
-          >
-            Request a Demo <ArrowUpRight className="w-4 h-4 ml-2 inline-block" />
-          </motion.button>
-        </div>
-      </section>
+     
     </div>
   );
 }

@@ -1,28 +1,37 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X, Activity, Sparkles, MoveRight } from 'lucide-react';
+import { ChevronDown, Menu, X, Sparkles, MoveRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Login from '../Login/Login';
+import logo from "../../assets/ASL-Legaltech-CRM.png";
+import { useAuthModal } from '../../context/AuthModalContext';
 import './Navbar.css';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [loginRole, setModalRole] = useState('user');
+  const [solutionsOpen, setSolutionsOpen] = useState(false); // desktop hover dropdown
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false); // mobile drawer accordion
   const location = useLocation();
+  const { openAuthModal } = useAuthModal();
 
   const triggerAuthGate = (role) => {
-    setModalRole(role);
-    setAuthModalOpen(true);
+    openAuthModal('signin', role);
     setIsOpen(false);
   };
+
+  const solutionLinks = [
+    { name: 'Individual Advocates', path: '/solutions/individual-advocates' },
+    { name: 'Law Firms', path: '/solutions/law-firms' },
+    { name: 'Corporate Legal Teams', path: '/solutions/corporate-legal-teams' },
+    { name: 'Legal Consultants', path: '/solutions/legal-consultants' },
+    { name: 'Government Panels', path: '/solutions/government-panels' },
+    { name: 'Legal Startups', path: '/solutions/legal-startups' },
+  ];
 
   const menuItems = [
     { name: 'Home', path: '/' },
     { name: 'About Us', path: '/about-us' },
-    { name: 'Services', path: '/services' },
+    { name: 'Solutions', path: '/services', children: solutionLinks }, // 👈 updated
     { name: 'Resources', path: '/resources' },
-    { name: 'Dashboard', path: '/user-dashboard' },
     { name: 'Pricing', path: '/pricing' },
     { name: 'Contact Us', path: '/contact-us' }
   ];
@@ -52,25 +61,64 @@ export default function Navbar() {
         <div className="nav-container">
           {/* Logo Group */}
           <Link to="/" className="logo-group">
-            <motion.div whileHover={{ scale: 1.05, rotate: 180 }} transition={{ duration: 0.4 }} className="logo-box">
-              <Activity className="logo-icon" />
-            </motion.div>
-            <span className="logo-text">
-              TECH<span className="logo-accent">|crm</span>
-            </span>
+            <motion.img
+              src={logo}
+              alt="ASL LegalTech CRM"
+              className="navbar-logo"
+              whileHover={{ scale: 1.04, y: -2 }}
+              transition={{ duration: 0.25 }}
+            />
           </Link>
 
           {/* Desktop Nav Links */}
           <div className="nav-links">
             {menuItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
-                className={`nav-item ${location.pathname === item.path ? 'nav-item-active' : ''}`}
-              >
-                <span>{item.name}</span>
-                
-              </Link>
+              item.children ? (
+                <div
+                  key={item.name}
+                  className="nav-item-dropdown-wrap"
+                  onMouseEnter={() => setSolutionsOpen(true)}
+                  onMouseLeave={() => setSolutionsOpen(false)}
+                >
+                  <Link
+                    to={item.path}
+                    className={`nav-item ${location.pathname.startsWith('/services') || location.pathname.startsWith('/solutions') ? 'nav-item-active' : ''}`}
+                  >
+                    <span>{item.name}</span>
+                    <ChevronDown className={`chevron ${solutionsOpen ? 'chevron-open' : ''}`} />
+                  </Link>
+
+                  <AnimatePresence>
+                    {solutionsOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.18 }}
+                        className="solutions-dropdown"
+                      >
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.path}
+                            to={child.path}
+                            className="solutions-dropdown-item"
+                          >
+                            {child.name}
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ) : (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  className={`nav-item ${location.pathname === item.path ? 'nav-item-active' : ''}`}
+                >
+                  <span>{item.name}</span>
+                </Link>
+              )
             ))}
           </div>
 
@@ -104,15 +152,60 @@ export default function Navbar() {
           >
             <div className="drawer-links-stack">
               {menuItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  onClick={() => setIsOpen(false)}
-                  className="drawer-nav-item"
-                >
-                  <span>{item.name}</span>
-                  <ChevronDown className="drawer-chevron" />
-                </Link>
+                item.children ? (
+                  <div key={item.name} className="drawer-accordion">
+                    <div className="drawer-accordion-head">
+                      <Link
+                        to={item.path}
+                        onClick={() => setIsOpen(false)}
+                        className="drawer-nav-item drawer-nav-item-flex"
+                      >
+                        <span>{item.name}</span>
+                      </Link>
+                      <button
+                        className="drawer-accordion-toggle"
+                        onClick={() => setMobileSolutionsOpen(!mobileSolutionsOpen)}
+                        aria-label="Toggle Solutions submenu"
+                      >
+                        <ChevronDown
+                          className={`drawer-chevron ${mobileSolutionsOpen ? 'drawer-chevron-open' : ''}`}
+                        />
+                      </button>
+                    </div>
+
+                    <AnimatePresence>
+                      {mobileSolutionsOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="drawer-submenu"
+                        >
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.path}
+                              to={child.path}
+                              onClick={() => setIsOpen(false)}
+                              className="drawer-submenu-item"
+                            >
+                              {child.name}
+                            </Link>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    onClick={() => setIsOpen(false)}
+                    className="drawer-nav-item"
+                  >
+                    <span>{item.name}</span>
+                    <ChevronDown className="drawer-chevron" />
+                  </Link>
+                )
               ))}
               <div className="drawer-action-row">
                 <button className="btn-drawer-signin" onClick={() => triggerAuthGate('user')}>
@@ -124,13 +217,6 @@ export default function Navbar() {
               </div>
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* AUTH MODAL */}
-      <AnimatePresence>
-        {authModalOpen && (
-          <Login isOpen={authModalOpen} initialRole={loginRole} onClose={() => setAuthModalOpen(false)} />
         )}
       </AnimatePresence>
     </div>

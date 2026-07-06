@@ -1,148 +1,311 @@
-import React, { useRef, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { Shield, Lock, Globe, Database, Server, FileText, Cpu, Scale, Fingerprint, BrainCircuit, ChevronRight, ArrowUpRight } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import {
+  FolderKanban, Users, Bot, CalendarDays, Receipt, Archive,
+  UsersRound, FileSignature, Video, Store, ChevronRight, ArrowUpRight, ChevronDown
+} from 'lucide-react';
 import './Services.css';
 
 const services = [
-  { title: "Cyber Law Consultation", desc: "Expert navigation through cyber litigation, digital torts, and jurisdictional challenges in cyberspace.", icon: Shield, img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" },
-  { title: "Data Privacy Compliance", desc: "Protecting organizational integrity with rigorous privacy frameworks and risk assessment protocols.", icon: Lock, img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" },
-  { title: "GDPR Compliance", desc: "End-to-end audit and implementation of European data sovereignty and privacy standards.", icon: Globe, img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" },
-  { title: "Digital Evidence", desc: "Secure, chain-of-custody compliant storage and forensic preservation for legal assets.", icon: Database, img: "https://images.unsplash.com/photo-1558494949-ef010bbbb317?auto=format&fit=crop&w=800&q=80" },
-  { title: "E-Discovery Solutions", desc: "Advanced forensic discovery pipelines for large-scale data retrieval and processing.", icon: Server, img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" },
-  { title: "IT Contract Review", desc: "AI-driven analysis of infrastructure agreements, SLA verification, and liability assessment.", icon: FileText, img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" },
-  { title: "SaaS Management", desc: "Streamlined lifecycle tracking, compliance monitoring, and renewal optimization for cloud contracts.", icon: Cpu, img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" },
-  { title: "Licensing Support", desc: "Patent and software licensing defense, verification, and IP portfolio management.", icon: Scale, img: "https://images.unsplash.com/photo-1589829085413-56de8918c520?auto=format&fit=crop&w=800&q=80" },
-  { title: "Signature Verification", desc: "Cryptographic validation of electronic authentication protocols and secure identity assurance.", icon: Fingerprint, img: "https://images.unsplash.com/photo-1599507593446-5f0426f8d070?auto=format&fit=crop&w=800&q=80" },
-  { title: "Dispute Resolution", desc: "Virtual mediation platforms designed for high-speed, cost-effective digital legal resolution.", icon: BrainCircuit, img: "https://images.unsplash.com/photo-1477039181255-7d2d0913912d?auto=format&fit=crop&w=800&q=80" }
+  {
+    title: "Case Management",
+    desc: "Track every matter end-to-end — case number, court, judge, lawyer, status, and stage — with a live timeline of every activity from filing to judgement.",
+    icon: FolderKanban,
+    img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80",
+    details: [
+      "Full case record — Case Number, Court, Judge, Lawyer, Status & Stage",
+      "Next hearing date tracked automatically against your court diary",
+      "Complete case timeline — Client Added, Petition Filed, Reply Filed, Evidence, Cross, Arguments, Judgement",
+      "Assign cases to junior lawyers and track review approvals",
+    ],
+  },
+  {
+    title: "Client Portal",
+    desc: "A dedicated, secure dashboard where clients track hearings, payments, documents, and messages — without ever calling the office for an update.",
+    icon: Users,
+    img: "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80",
+    details: [
+      "Live dashboard — upcoming hearings, pending payments, and recent documents",
+      "Direct secure chat with the assigned lawyer, including images, PDFs & documents",
+      "Book office meetings, video meetings, or audio calls in a few clicks",
+      "SMS, Email & WhatsApp notifications so nothing is ever missed",
+    ],
+  },
+  {
+    title: "AI Legal Assistant",
+    desc: "An AI layer across the platform for legal chat, document review, and case summarisation — built to assist, not replace, professional judgement.",
+    icon: Bot,
+    img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+    details: [
+      "AI Legal Chat — ask in plain language, get required documents, applicable law & next steps",
+      "AI Document Review — upload a PDF, get missing clauses, risk flags & suggestions",
+      "AI Case Summary — upload up to 50 pages, get key facts, issues, arguments & next steps",
+      "AI Legal Research across IPC/BNS, the Constitution, Acts, and Supreme Court & High Court judgements",
+      "Every AI output carries a disclaimer — informational only, not a substitute for legal advice",
+    ],
+  },
+  {
+    title: "Court Diary",
+    desc: "Never miss a hearing — a synced calendar with automatic reminders across SMS, WhatsApp, and email, plus Google & Outlook sync.",
+    icon: CalendarDays,
+    img: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80",
+    details: [
+      "Today's, upcoming & completed hearings in one calendar view",
+      "Auto-reminders via SMS, WhatsApp, and Email before every hearing",
+      "Two-way sync with Google Calendar and Outlook",
+      "Tasks and meetings tracked alongside hearing schedules",
+    ],
+  },
+  {
+    title: "Billing",
+    desc: "Generate invoices, track expenses, and reconcile GST — with clear reports on revenue, pending bills, and monthly income.",
+    icon: Receipt,
+    img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80",
+    details: [
+      "Invoicing with integrated payment gateway & downloadable receipts",
+      "Expense tracking and GST-ready reports",
+      "Time tracking — start/stop timers converted directly into billable hours",
+      "Revenue reports — monthly income, pending bills & client growth",
+    ],
+  },
+  {
+    title: "Document Vault",
+    desc: "Secure, encrypted, audit-logged storage — organised into folders for contracts, notices, evidence, petitions, and court orders.",
+    icon: Archive,
+    img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+    details: [
+      "Organised folders — Contracts, Notices, Evidence, Petitions, Court Orders",
+      "Category tagging — Aadhar, PAN, Agreement, FIR, Affidavit, Evidence & more",
+      "Clients can upload, download, and share documents directly",
+      "Every file timestamped and audit-logged for a defensible record",
+    ],
+  },
+  {
+    title: "Team Management",
+    desc: "Manage partners, associates, junior lawyers, and support staff — with attendance, leave, payroll, and permission-based access.",
+    icon: UsersRound,
+    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+    details: [
+      "Manage junior lawyers, assistants & receptionists under one roster",
+      "Attendance, leave & payroll tracking for every team member",
+      "Granular, role-based permissions across cases and documents",
+      "Private internal notes visible only to your team, never clients",
+    ],
+  },
+  {
+    title: "eSign",
+    desc: "Legally binding electronic signatures for clients, lawyers, and witnesses — built directly into every document workflow.",
+    icon: FileSignature,
+    img: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&q=80",
+    details: [
+      "Client, lawyer & witness signing flows in a single document journey",
+      "Full audit trail — identity, timestamp & consent captured for every signature",
+      "Works across 100+ ready-to-use legal templates in the platform",
+      "Signed documents auto-filed into the relevant case's Document Vault",
+    ],
+  },
+  {
+    title: "Video Consultation",
+    desc: "Meet clients from anywhere — Zoom, Google Meet, or our inbuilt WebRTC engine — without leaving the platform.",
+    icon: Video,
+    img: "https://images.unsplash.com/photo-1590650046871-92c887180603?auto=format&fit=crop&w=800&q=80",
+    details: [
+      "Native integrations with Zoom and Google Meet",
+      "Inbuilt WebRTC video calling — no external app required",
+      "Consultations bookable directly from the client's dashboard",
+      "Session reminders sent via SMS, WhatsApp & Email automatically",
+    ],
+  },
+  {
+    title: "Legal Marketplace",
+    desc: "Discover verified advocates by city, practice area, and experience — or purchase ready-made legal document templates instantly.",
+    icon: Store,
+    img: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80",
+    details: [
+      "Advocate search by city, practice area, experience, language & ratings",
+      "Transparent consultation fees before you book",
+      "100+ document templates — Rent Agreement, NDA, Employment Contract, Partnership Deed & more",
+      "All marketplace lawyers & firms are KYC and Bar Council verified",
+    ],
+  },
 ];
 
 export default function Services() {
+  const marqueeRef = useRef(null);
+  const [expanded, setExpanded] = useState(() => new Set());
+
+  const toggleExpanded = (idx) => {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(idx)) {
+        next.delete(idx);
+      } else {
+        next.add(idx);
+      }
+      return next;
+    });
+  };
+
   return (
-    <div className="services-page-canvas">
-      {/* 1. HERO BANNER */}
-      <section className="services-hero-banner">
-        <div className="absolute inset-0 bg-blue-900/40" />
-        <motion.div className="container mx-auto px-6 relative z-10 text-center">
-          <h1 className="text-6xl font-black text-white mb-6">Architecting the Future of <br/><span className="text-blue-300">Legal Technology</span></h1>
-          <p className="text-blue-100 max-w-2xl mx-auto text-lg">Next-gen digital infrastructure for firms that demand precision, security, and velocity.</p>
-        </motion.div>
-      </section>
+    <div className="svc-canvas">
 
-      {/* 2. TECH CAROUSEL */}
-      <section className="bg-white py-8 border-b border-slate-100 overflow-hidden">
-        <motion.div animate={{ x: ["0%", "-50%"] }} transition={{ duration: 30, ease: "linear", repeat: Infinity }} className="flex gap-12 whitespace-nowrap text-blue-600 font-bold tracking-widest">
-           {[...Array(6)].map((_, i) => <div key={i}>● BLOCKCHAIN 2.0 ● AI-DRIVEN LITIGATION ● QUANTUM COMPLIANCE ● ZERO-TRUST ARCHITECTURE</div>)}
-        </motion.div>
-      </section>
+      {/* ── 1. HERO ── */}
+     <section className="svc-hero">
+    <div className="svc-hero-overlay"></div>
+    <div className="svc-hero-grid"></div>
 
-      {/* 3-12. DYNAMIC SERVICE SECTIONS */}
-      {services.map((service, idx) => (
-  <section key={idx} className="py-24 relative overflow-hidden bg-slate-50">
-    {/* Animated background mesh glow */}
-    <motion.div 
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-50 via-slate-50 to-slate-50" 
-    />
-    
-    <div className="container mx-auto px-6 relative">
-      <motion.div 
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        viewport={{ once: true, margin: "-100px" }}
-        className="grid md:grid-cols-2 gap-12 items-center bg-white p-8 md:p-16 rounded-[3rem] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-slate-100 group"
-      >
-        {/* TEXT CONTENT WITH STAGGERED REVEAL */}
-        <motion.div 
-          initial={{ opacity: 0, x: idx % 2 === 0 ? -30 : 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className={idx % 2 !== 0 ? 'md:order-2' : ''}
-        >
-          <div className="flex items-center gap-3 mb-6">
-            <motion.span whileHover={{ rotate: 10 }} className="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-600/20">
-              <service.icon size={22} />
-            </motion.span>
-            <span className="text-blue-600 font-black text-[10px] uppercase tracking-[0.3em]">Operational Node {String(idx + 1).padStart(2, '0')}</span>
-          </div>
-          
-          <h2 className="text-5xl font-black text-slate-900 mb-6 leading-[1.05] tracking-tighter">
-            {service.title}
-          </h2>
-          <p className="text-slate-500 text-lg leading-relaxed mb-8">
-            {service.desc} Utilizing our proprietary forensic algorithms, we ensure your operation is not just compliant, but fully future-proofed against evolving digital threats.
-          </p>
+    <div className="svc-hero-inner">
 
-          <button className="px-8 py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-blue-600 transition-all flex items-center gap-2 hover:gap-4 group/btn">
-            Explore Technical Specs <ArrowUpRight size={18} className="group-hover/btn:translate-x-1 transition-transform" />
-          </button>
-        </motion.div>
+        <div className="svc-pill">
+            <span className="svc-pill-dot"></span>
+            LEGAL TECH SERVICES
+        </div>
 
-        {/* IMAGE WITH PARALLAX GLOW */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7 }}
-          className="relative h-[450px] w-full rounded-[2.5rem] overflow-hidden shadow-2xl"
-        >
-          {/* Parallax Image Hover */}
-          <motion.img 
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.7 }}
-            src={service.img} 
-            alt={service.title} 
-            className="w-full h-full object-cover" 
-          />
-          <div className="absolute inset-0 bg-gradient-to-tr from-blue-900/30 to-transparent" />
-          
-          {/* Glass Badge */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="absolute bottom-8 left-8 bg-white/80 backdrop-blur-xl px-8 py-4 rounded-3xl border border-white/50 shadow-2xl"
-          >
-             <p className="text-slate-900 font-black text-sm tracking-widest uppercase">Encryption Status: <span className="text-blue-600">Active</span></p>
-          </motion.div>
-        </motion.div>
-      </motion.div>
+        <h1 className="svc-hero-title">
+            Everything Your Practice Needs,
+            <span className="svc-hero-accent">
+                {" "}In One Platform
+            </span>
+        </h1>
+
+        <p className="svc-hero-sub">
+            From case management to AI-powered drafting — a complete legal
+            practice management suite built for advocates, firms, and corporate legal teams.
+        </p>
+
+        <div className="svc-hero-btns">
+            <a href="#services" className="svc-btn-primary">
+                Explore Services
+            </a>
+
+            <a href="/contact-us" className="svc-btn-ghost">
+                Talk to an Expert
+            </a>
+        </div>
+
     </div>
-  </section>
-))}
-    <section className="signature-services-section">
-  <div className="container mx-auto px-6 mb-16 text-center">
-    <h2 className="text-4xl font-black text-white mb-4">Signature Specialization Nodes</h2>
-    <p className="text-blue-50 text-lg opacity-90">Core operational frameworks engineered for digital enterprise security.</p>
-  </div>
-
-  <div className="flex gap-6 overflow-hidden py-10">
-    <motion.div 
-      animate={{ x: ["0%", "-50%"] }} 
-      transition={{ duration: 50, ease: "linear", repeat: Infinity }} 
-      className="flex gap-8 px-4"
-    >
-      {[...services, ...services].map((s, i) => (
-        <motion.div 
-          key={i}
-          whileHover={{ y: -12 }}
-          className="min-w-[320px] p-8 rounded-[2rem] bg-white shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:shadow-[0_30px_60px_rgba(0,0,0,0.2)] transition-all"
-        >
-          <div className="mb-6 inline-flex p-4 rounded-3xl bg-blue-50 text-blue-600">
-            <s.icon size={28} />
-          </div>
-          <h4 className="font-black text-slate-900 text-xl mb-2">{s.title}</h4>
-          <p className="text-slate-500 text-sm leading-relaxed mb-6">
-            Advanced {s.title.toLowerCase()} protocols designed for enterprise scalability and rigorous data protection.
-          </p>
-          <div className="flex items-center gap-2 text-blue-600 font-bold text-sm">
-            Explore Documentation <ChevronRight size={16} />
-          </div>
-        </motion.div>
-      ))}
-    </motion.div>
-  </div>
 </section>
+
+      {/* ── 2. TICKER ── */}
+      <div className="svc-ticker">
+        <div className="svc-ticker-track">
+          {[...Array(8)].map((_, i) => (
+            <span key={i} className="svc-ticker-item">
+              ● AI LEGAL RESEARCH &nbsp;&nbsp; ● SMART COURT DIARY &nbsp;&nbsp; ● SECURE DOCUMENT VAULT &nbsp;&nbsp; ● VERIFIED LEGAL MARKETPLACE &nbsp;&nbsp;
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ── 3. SERVICE SECTIONS ── */}
+      <div id="services">
+        {services.map((svc, idx) => {
+          const Icon = svc.icon;
+          const isEven = idx % 2 === 0;
+          const isOpen = expanded.has(idx);
+          return (
+            <section key={idx} className="svc-section">
+              <div className="svc-section-glow" />
+              <div className="svc-container">
+                <div className={`svc-section-grid ${isEven ? '' : 'svc-section-grid-reverse'}`}>
+
+                  {/* Text */}
+                  <div className="svc-text-col">
+                    <div className="svc-node-row">
+                      <div className="svc-icon-box">
+                        <Icon size={20} />
+                      </div>
+                      <span className="svc-node-label">
+                        Operational Node {String(idx + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <h2 className="svc-section-title">{svc.title}</h2>
+                    <p className="svc-section-desc">{svc.desc}</p>
+
+                    {/* Expandable details — no separate page, expands inline */}
+                    <div
+                      className={`svc-details-wrap ${isOpen ? 'svc-details-open' : ''}`}
+                      aria-hidden={!isOpen}
+                    >
+                      <ul className="svc-details-list">
+                        {svc.details.map((point, i) => (
+                          <li key={i}>
+                            <ChevronRight size={14} className="svc-details-bullet" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="svc-explore-btn"
+                      onClick={() => toggleExpanded(idx)}
+                      aria-expanded={isOpen}
+                    >
+                      {isOpen ? 'Show Less' : 'Read More'}
+                      {isOpen ? (
+                        <ChevronDown size={16} className="svc-explore-chevron svc-explore-chevron-open" />
+                      ) : (
+                        <ArrowUpRight size={16} />
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Image */}
+                  <div className="svc-img-col">
+                    <div className="svc-img-wrap">
+                      <img src={svc.img} alt={svc.title} className="svc-img" />
+                      <div className="svc-img-overlay" />
+                    
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {/* ── 4. SIGNATURE CARDS MARQUEE ── */}
+      <section className="svc-signature-section">
+        <div className="svc-container">
+          <div className="svc-signature-header">
+            <span className="svc-pill svc-pill-light">
+              <span className="svc-pill-dot svc-pill-dot-white" />
+              Signature Nodes
+            </span>
+            <h2 className="svc-signature-title">Signature Specialization Nodes</h2>
+            <p className="svc-signature-sub">
+              Core operational modules engineered for modern legal practice management.
+            </p>
+          </div>
+        </div>
+
+        <div className="svc-marquee-wrap">
+          <div className="svc-marquee-track">
+            {[...services, ...services].map((s, i) => {
+              const SIcon = s.icon;
+              return (
+                <div key={i} className="svc-sig-card">
+                  <div className="svc-sig-icon">
+                    <SIcon size={24} />
+                  </div>
+                  <h4 className="svc-sig-name">{s.title}</h4>
+                  <p className="svc-sig-desc">
+                    {s.desc}
+                  </p>
+                  <div className="svc-sig-link">
+                    Explore Documentation <ChevronRight size={14} />
+                  </div>
+                  <div className="svc-sig-line" />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }

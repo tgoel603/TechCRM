@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, User, Lock, Eye, EyeOff, MoveRight, Mail, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { useAuthModal } from '../../context/AuthModalContext';
 import './Login.css';
 
-export default function Login({ isOpen, onClose, initialRole = 'user' }) {
-  const [authMode, setAuthMode] = useState('signin'); // 'signin', 'signup', ya 'reset'
-  const [loginRole, setLoginRole] = useState(initialRole); // 'user' or 'admin'
+export default function Login() {
+  const { isOpen, authMode, role: loginRole, closeAuthModal, setAuthMode, setRole } = useAuthModal();
   const [showPassword, setShowPassword] = useState(false);
-  
+
   // Form input states
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -17,6 +17,18 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
   // Status popups states
   const [statusMessage, setStatusMessage] = useState(null);
   const [statusType, setStatusType] = useState(''); // 'error' or 'success'
+
+  // Modal band hote hi form reset ho jaye
+  useEffect(() => {
+    if (!isOpen) {
+      setStatusMessage(null);
+      setUsername('');
+      setPassword('');
+      setFullName('');
+      setResetEmail('');
+      setShowPassword(false);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -60,7 +72,7 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
   };
 
   const toggleRole = () => {
-    setLoginRole(loginRole === 'user' ? 'admin' : 'user');
+    setRole(loginRole === 'user' ? 'admin' : 'user');
     setStatusMessage(null); // Switch karte hi error clear karein
   };
 
@@ -71,7 +83,7 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
         initial={{ opacity: 0 }} 
         animate={{ opacity: 1 }} 
         exit={{ opacity: 0 }} 
-        onClick={onClose} 
+        onClick={closeAuthModal} 
         className="auth-blur-backdrop" 
       />
       
@@ -83,7 +95,7 @@ export default function Login({ isOpen, onClose, initialRole = 'user' }) {
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
         className="auth-card-sheet"
       >
-        <button onClick={onClose} className="auth-close-btn">
+        <button onClick={closeAuthModal} className="auth-close-btn">
           <X className="w-5 h-5" />
         </button>
 

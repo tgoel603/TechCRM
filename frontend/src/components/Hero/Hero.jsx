@@ -1,71 +1,162 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Users2, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Play, Users2, ShieldCheck, Zap, ChevronRight } from 'lucide-react';
+import heroBanner from "../../assets/hero-tech-bg-vectors.png";
+import { useAuthModal } from '../../context/AuthModalContext';
 import './Hero.css';
 
+const visualCards = [
+  {
+    title: "Real-Time Automation Efficiency",
+    value: "99.4%",
+    metric: "+12.3% upper boundary log",
+    desc: "Agentic pipelines routing inbound client queries instantly.",
+    icon: <Zap className="metric-icon-element" style={{ color: '#7c3aed' }} />,
+    delay: 0.2
+  },
+  {
+    title: "Active Enterprise Integrity Checks",
+    value: "24M+",
+    metric: "Zero clearance latency anomalies",
+    desc: "Asynchronous conflict validation algorithms mapping nodes.",
+    icon: <ShieldCheck className="metric-icon-element" style={{ color: '#5b21b6' }} />,
+    delay: 0.3
+  },
+  {
+    title: "Firms Scaled Globally",
+    value: "70K+",
+    metric: "Verified structural active modules",
+    desc: "High-volume litigation portfolios running concurrent matrix tracks.",
+    icon: <Users2 className="metric-icon-element" style={{ color: '#a855f7' }} />,
+    delay: 0.4
+  }
+];
+
 export default function Hero() {
-  // Premium Enterprise Showcases - Replacing the old simulator console layout completely
-  const visualCards = [
-    {
-      title: "Real-Time Automation Efficiency",
-      value: "99.4%",
-      metric: "+12.3% upper boundary log",
-      desc: "Agentic pipelines routing inbound client queries instantly.",
-      icon: <Zap className="metric-icon-element text-blue-600" />,
-      delay: 0.2
-    },
-    {
-      title: "Active Enterprise Integrity Checks",
-      value: "24M+",
-      metric: "Zero clearance latency anomalies",
-      desc: "Asynchronous conflict validation algorithms mapping nodes.",
-      icon: <ShieldCheck className="metric-icon-element text-indigo-600" />,
-      delay: 0.3
-    },
-    {
-      title: "Firms Scaled Globally",
-      value: "70K+",
-      metric: "Verified structural active modules",
-      desc: "High-volume litigation portfolios running concurrent matrix tracks.",
-      icon: <Users2 className="metric-icon-element text-sky-600" />,
-      delay: 0.4
+  const { openAuthModal } = useAuthModal();
+
+  const handleBookDemo = () => {
+    // Scroll to contact section or open demo modal
+    const el = document.getElementById('contact');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.location.href = '/contact-us';
     }
-  ];
+  };
+
+  const handleFreeTrial = () => {
+    // Register page pe redirect karne ke bajaye, seedha Login modal
+    // ko "signup" mode me kholte hain — same Login modal jo Navbar
+    // "Sign In" bhi use karta hai.
+    openAuthModal('signup', 'user');
+  };
 
   return (
-    <section className="hero-section">
-      {/* Enhanced Contrast Technical Background Texture Overlay */}
+    <section
+      className="hero-section"
+      style={{ backgroundImage: `url(${heroBanner})` }}
+    >
       <div className="tech-bg-overlay" />
       <div className="radial-vignette" />
 
+      {/* Animated grid mesh */}
+      <div className="hero-grid-mesh" />
+
+      {/* Ambient glows */}
+      <div className="hero-glow hero-glow--tl" />
+      <div className="hero-glow hero-glow--br" />
+
       <div className="hero-container">
-        {/* Dynamic Mobile Responsive Typography Structure (Kept exactly same) */}
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
+
+        {/* ── PILL BADGE ── */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
+          className="hero-badge-pill"
+        >
+          <span className="hero-badge-dot" />
+          AI-Powered Legal Practice Management
+          <ChevronRight size={13} />
+        </motion.div>
+
+        {/* ── HEADLINE ── */}
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.1 }}
           className="hero-title"
         >
-          The <span className="font-serif-premium italic title-italic-accent">agentic</span> infrastructure <br /> for high-volume law.
+          Manage Your Entire<br />
+          Legal Practice With{' '}
+          <span className="font-serif-premium italic title-italic-accent">
+            AI Powered
+          </span>
+          <br />
+          <span className="hero-title-gradient">LegalTech CRM</span>
         </motion.h1>
 
-        <motion.p 
+        {/* ── SUBTITLE ── */}
+        <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
+          transition={{ delay: 0.3 }}
           className="hero-subtitle"
         >
-          Unify decoupled records into an asynchronous platform of action. TechCRM orchestrates distributed databases, dynamic case routing layers, and LLM-driven intelligence checks onto a single, high-throughput secure layer.
+          Unify case management, client communication, AI document drafting,
+          court scheduling, billing, and team collaboration — all in one
+          secure, high-throughput platform built for modern legal practice.
         </motion.p>
 
-        {/* Action Button Array (Kept exactly same) */}
-        <div className="hero-buttons">
-          <button className="btn-secondary-pill">Review API Specs</button>
-          <button className="btn-primary-pill">
-            Deploy Architecture Engine <ArrowRight className="arrow" />
+        {/* ── CTA BUTTONS ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45 }}
+          className="hero-buttons"
+        >
+          {/* Book Demo */}
+          <button
+            className="btn-primary-pill"
+            onClick={handleBookDemo}
+            aria-label="Book a product demo"
+          >
+            <span className="btn-icon-wrap">
+              <Play size={14} fill="white" />
+            </span>
+            Book Demo
+            <ArrowRight className="arrow" />
           </button>
-        </div>
 
-        {/* 🔥 NEW UPGRADED PREMIUM INTERFACE SHOWCASE (Replaced old console sandbox) */}
+          {/* Start Free Trial */}
+          <button
+            className="btn-secondary-pill"
+            onClick={handleFreeTrial}
+            aria-label="Start your free trial"
+          >
+            Start Free Trial
+            <ArrowRight className="arrow arrow-dark" />
+          </button>
+        </motion.div>
+
+        {/* ── TRUST LINE ── */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          className="hero-trust-line"
+        >
+          <span className="trust-avatars">
+            {['A','B','C','D'].map((l, i) => (
+              <span key={i} className="trust-avatar" style={{ zIndex: 4 - i }}>{l}</span>
+            ))}
+          </span>
+          <span className="trust-text">
+            Trusted by <strong>70,000+</strong> legal professionals across 40+ countries
+          </span>
+        </motion.div>
+
+        {/* ── METRIC CARDS ── */}
         <div className="metrics-showcase-wrapper">
           <div className="metrics-cards-grid">
             {visualCards.map((card, idx) => (
@@ -75,7 +166,7 @@ export default function Hero() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: card.delay }}
-                whileHover={{ y: -6, boxShadow: "0 30px 60px -15px rgba(0,0,0,0.08)" }}
+                whileHover={{ y: -6, boxShadow: "0 30px 60px -15px rgba(91,33,182,0.15)" }}
                 className="premium-metric-card"
               >
                 <div className="metric-card-header">
