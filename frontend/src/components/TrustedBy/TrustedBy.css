@@ -1,7 +1,7 @@
 .trusted-section{
   position:relative;
   padding:80px 20px;
-  background:#ffffff;
+  background:#FFFFFF;
   overflow:hidden;
 }
 
@@ -19,7 +19,7 @@
   height:320px;
   top:-120px;
   left:5%;
-  background:rgba(78, 47, 255, 0.14);
+  background:rgba(74,46,128,.14);
   animation:floatOrb 10s ease-in-out infinite;
 }
 
@@ -28,7 +28,7 @@
   height:260px;
   right:5%;
   top:120px;
-  background:rgba(149, 122, 255, 0.12);
+  background:rgba(131,122,152,.12);
   animation:floatOrb 12s ease-in-out infinite;
 }
 
@@ -61,10 +61,10 @@
 
   border-radius:999px;
 
-  background:#f0eeff;
-  border:1px solid #e3dbff;
+  background:#F2EEF8;
+  border:1px solid #D8D2E8;
 
-  color:#5f2fff;
+  color:#4A2E80;
 
   font-size:12px;
   font-weight:700;
@@ -76,7 +76,7 @@
   height:8px;
 
   border-radius:50%;
-  background:#782fff;
+  background:#4A2E80;
 
   animation:pulse 2s infinite;
 }
@@ -102,14 +102,14 @@
   line-height:1.05;
   font-weight:800;
 
-  color:#180f2a;
+  color:#21194B;
 }
 
 .trusted-heading span{
   background:linear-gradient(
     135deg,
-    #7b2fff,
-    #a47aff
+    #4A2E80,
+    #837A98
   );
 
   -webkit-background-clip:text;
@@ -124,7 +124,7 @@
   font-size:18px;
   line-height:1.8;
 
-  color:#74648b;
+  color:#837A98;
 }
 
 /* ---------- Badges ---------- */
@@ -143,17 +143,17 @@
 
   border-radius:999px;
 
-  background:#ffffff;
+  background:#FFFFFF;
 
-  border:1px solid #eee6fc;
+  border:1px solid #E4DDED;
 
-  color:#662fff;
+  color:#4A2E80;
 
   font-size:13px;
   font-weight:700;
 
   box-shadow:
-  0 10px 30px rgba(127, 47, 255, 0.06);
+  0 10px 30px rgba(74,46,128,.06);
 
   transition:.3s ease;
 }
@@ -199,18 +199,18 @@
   justify-content:center;
   align-items:center;
 
-  background:#ffffff;
+  background:#FFFFFF;
 
   border-radius:20px;
 
-  border:1px solid #ece7f8;
+  border:1px solid #E4DDED;
 
-  color:#3b3355;
+  color:#493877;
 
   font-weight:700;
 
   box-shadow:
-  0 8px 20px rgba(23, 15, 42, 0.04);
+  0 8px 20px rgba(33,25,75,.04);
 
   transition:.35s ease;
 }
@@ -220,12 +220,12 @@
   translateY(-8px)
   scale(1.03);
 
-  color:#6d2fff;
+  color:#4A2E80;
 
-  border-color:#bfd1ff;
+  border-color:#837A98;
 
   box-shadow:
-  0 25px 45px rgba(109, 47, 255, 0.12);
+  0 25px 45px rgba(74,46,128,.12);
 }
 
 /* ---------- Stats ---------- */
@@ -244,16 +244,16 @@
   background:
   linear-gradient(
     180deg,
-    #ffffff,
-    #fcf8ff
+    #FFFFFF,
+    #F7F5FB
   );
 
   border-radius:28px;
 
-  border:1px solid #eee8f7;
+  border:1px solid #E4DDED;
 
   box-shadow:
-  0 20px 40px rgba(26, 15, 42, 0.05);
+  0 20px 40px rgba(33,25,75,.05);
 
   transition:.35s ease;
 }
@@ -262,7 +262,7 @@
   transform:translateY(-8px);
 
   box-shadow:
-  0 30px 60px rgba(130, 47, 255, 0.1);
+  0 30px 60px rgba(74,46,128,.10);
 }
 
 .stat-card h3{
@@ -272,8 +272,8 @@
   background:
   linear-gradient(
     135deg,
-    #9e2fff,
-    #af6dff
+    #4A2E80,
+    #837A98
   );
 
   -webkit-background-clip:text;
@@ -283,7 +283,7 @@
 .stat-card p{
   margin-top:10px;
 
-  color:#75648b;
+  color:#837A98;
   font-size:15px;
   font-weight:500;
 }

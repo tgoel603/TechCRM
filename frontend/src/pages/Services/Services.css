@@ -21,22 +21,25 @@
 .svc-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(179,130,252,0.92) 0%,
-    rgba(255,255,255,1) 100%
-  );
+  background:  linear-gradient(180deg, rgba(74, 46, 128, 0.88) 0%, rgba(255, 255, 255, 1) 100%);
   z-index: 0;
 }
-
 .svc-hero-grid {
+
   position: absolute;
+
   inset: 0;
+
   background-image:
+
     linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+
     linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+
   background-size: 48px 48px;
+
   z-index: 0;
+
 }
 
 .svc-hero-inner {
@@ -51,23 +54,24 @@
 .svc-hero-title {
   font-size: clamp(2.4rem,5vw,3.6rem);
   font-weight: 900;
-  color: #1a0f2a;
+  color: #21194B; /* Updated to #21194B */
   margin: 18px 0 12px;
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
 .svc-hero-accent {
-  color: #7b25eb;
+  color: #4a2e80; /* Updated to #4a2e80 */
 }
 
 .svc-hero-sub {
-  color: #564769;
+  color: #837A98; /* Updated to #837A98 */
   font-size: 1.05rem;
   max-width: 560px;
   margin: 0 auto 2rem;
   line-height: 1.7;
 }
+
 .svc-hero-btns {
   display: flex;
   justify-content: center;
@@ -82,9 +86,9 @@
   gap: 8px;
 
   background: rgba(255,255,255,0.6);
-  border: 1px solid rgba(133,37,235,0.25);
+  border: 1px solid rgba(74, 46, 128, 0.25); /* Updated to #4a2e80 */
 
-  color: #621dd8;
+  color: #4a2e80; /* Updated to #4a2e80 */
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -98,8 +102,9 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #7b25eb;
+  background: #4a2e80; /* Updated to #4a2e80 */
 }
+
 .svc-pill-light {
   background: rgba(255,255,255,0.14);
   border-color: rgba(255,255,255,0.25);
@@ -120,7 +125,7 @@
 .svc-btn-primary {
   display: inline-flex;
   align-items: center;
-  background: #7e25eb;
+  background: #4a2e80; /* Updated to #4a2e80 */
   color: #ffffff;
   font-weight: 700;
   font-size: 14px;
@@ -128,12 +133,12 @@
   border-radius: 999px;
   text-decoration: none;
   transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
-  box-shadow: 0 8px 24px rgba(113, 37, 235, 0.4);
+  box-shadow: 0 8px 24px rgba(74, 46, 128, 0.4); /* Updated to #4a2e80 */
 }
 
 .svc-btn-primary:hover {
-  background: #6e1dd8;
-  box-shadow: 0 12px 32px rgba(126, 37, 235, 0.5);
+  background: #291C55; /* Updated to #291C55 */
+  box-shadow: 0 12px 32px rgba(41, 28, 85, 0.5); /* Updated to #291C55 */
   transform: translateY(-2px);
 }
 
@@ -162,8 +167,8 @@
    ================================================================ */
 .svc-ticker {
   background: #ffffff;
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  border-top: 1px solid #837A98; /* Updated to #837A98 */
+  border-bottom: 1px solid #837A98; /* Updated to #837A98 */
   overflow: hidden;
   padding: 0.85rem 0;
   white-space: nowrap;
@@ -177,7 +182,7 @@
 .svc-ticker-item {
   font-size: 11.5px;
   font-weight: 800;
-  color: #6725eb;
+  color: #493877; /* Updated to #493877 */
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding-right: 2rem;
@@ -194,7 +199,7 @@
 
 .svc-section {
   position: relative;
-  background: #f8fafc;
+  background: #fdfcff; /* Paper tone */
   padding: 6rem 0;
   overflow: hidden;
 }
@@ -212,7 +217,7 @@
   height: 400px;
   background: radial-gradient(
     ellipse at center,
-    rgba(110, 37, 235, 0.05) 0%,
+    rgba(74, 46, 128, 0.05) 0%, /* Updated to #4a2e80 */
     transparent 70%
   );
   pointer-events: none;
@@ -262,7 +267,7 @@
 .svc-icon-box {
   width: 48px;
   height: 48px;
-  background: #7b25eb;
+  background: #4a2e80; /* Updated to #4a2e80 */
   border-radius: 14px;
   display: flex;
   align-items: center;
@@ -275,21 +280,21 @@
   font-weight: 800;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #7b25eb;
+  color: #4a2e80; /* Updated to #4a2e80 */
 }
 
 .svc-section-title {
   font-size: clamp(2rem, 4vw, 3.2rem);
   font-weight: 900;
   line-height: 1.1;
-  color: #170f2b;
+  color: #21194B; /* Updated to #21194B */
   margin-bottom: 20px;
 }
 
 .svc-section-desc {
   font-size: 1.05rem;
   line-height: 1.8;
-  color: #6b6480;
+  color: #837A98; /* Updated to #837A98 */
   margin-bottom: 32px;
 }
 
@@ -297,7 +302,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #170f2b;
+  background: #21194B; /* Updated to #21194B */
   color: white;
   border: none;
   border-radius: 16px;
@@ -308,7 +313,7 @@
 }
 
 .svc-explore-btn:hover {
-  background: #7b25eb;
+  background: #4a2e80; /* Updated to #4a2e80 */
   transform: translateY(-2px);
 }
 
@@ -325,7 +330,7 @@
   overflow: hidden;
   border-radius: 32px;
   aspect-ratio: 16/10;
-  box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+  box-shadow: 0 25px 70px rgba(33, 25, 75, 0.15); /* Tinted Shadow */
 }
 
 .svc-img {
@@ -340,7 +345,7 @@
   inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(123,37,235,.15),
+    rgba(74, 46, 128, 0.15), /* Updated to #4a2e80 */
     transparent
   );
 }
@@ -358,7 +363,7 @@
 }
 
 .svc-badge-active {
-  color: #7b25eb;
+  color: #4a2e80; /* Updated to #4a2e80 */
   font-weight: 900;
 }
 
@@ -418,7 +423,7 @@
    4 — SIGNATURE MARQUEE SECTION
    ================================================================ */
 .svc-signature-section {
-  background: linear-gradient(135deg, #2d0a6e 0%, #491eaf 45%, #6a25eb 100%);
+  background: linear-gradient(135deg, #21194B 0%, #291C55 45%, #4a2e80 100__); /* Updated to User Palette */
   padding: 5rem 0 4rem;
   overflow: hidden;
   position: relative;
@@ -486,7 +491,7 @@
   background: #ffffff;
   border-radius: 22px;
   padding: 1.75rem;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.14);
+  box-shadow: 0 12px 32px rgba(33, 25, 75, 0.14);
   border: 1px solid transparent;
   position: relative;
   overflow: hidden;
@@ -496,39 +501,39 @@
 
 .svc-sig-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 24px 48px rgba(0,0,0,0.2);
-  border-color: #93c5fd;
+  box-shadow: 0 24px 48px rgba(33, 25, 75, 0.2);
+  border-color: #837A98; /* Updated to #837A98 */
 }
 
 .svc-sig-icon {
   width: 50px;
   height: 50px;
-  background: #eff6ff;
+  background: #f7f5fa;
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #7b25eb;
+  color: #4a2e80; /* Updated to #4a2e80 */
   margin-bottom: 1.1rem;
   transition: background 0.3s, color 0.3s;
 }
 
 .svc-sig-card:hover .svc-sig-icon {
-  background: #7e25eb;
+  background: #4a2e80; /* Updated to #4a2e80 */
   color: #ffffff;
 }
 
 .svc-sig-name {
   font-size: 1.05rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #21194B; /* Updated to #21194B */
   letter-spacing: -0.02em;
   margin: 0 0 0.5rem;
 }
 
 .svc-sig-desc {
   font-size: 12.5px;
-  color: #64748b;
+  color: #837A98; /* Updated to #837A98 */
   line-height: 1.65;
   margin-bottom: 1.1rem;
 }
@@ -539,7 +544,7 @@
   gap: 5px;
   font-size: 12px;
   font-weight: 800;
-  color: #7b25eb;
+  color: #4a2e80; /* Updated to #4a2e80 */
   transition: gap 0.2s;
 }
 
@@ -554,7 +559,7 @@
   left: 0;
   height: 3px;
   width: 0;
-  background: linear-gradient(90deg, #8b25eb, #b893fd);
+  background: linear-gradient(90deg, #4a2e80, #837A98); /* Updated to User Palette */
   border-radius: 0 0 22px 22px;
   transition: width 0.4s ease;
 }
@@ -602,8 +607,8 @@
   list-style: none;
   margin: 0;
   padding: 20px 24px;
-  background: #faf8fc;
-  border: 1px solid #f0e8fb;
+  background: #fbf9fc;
+  border: 1px solid #ece8f2;
   border-radius: 18px;
   display: flex;
   flex-direction: column;
@@ -616,13 +621,13 @@
   gap: 10px;
   font-size: 0.95rem;
   line-height: 1.6;
-  color: #4b4460;
+  color: #493877; /* Updated to #493877 */
 }
 
 .svc-details-bullet {
   flex-shrink: 0;
   margin-top: 3px;
-  color: #7b25eb;
+  color: #4a2e80; /* Updated to #4a2e80 */
 }
 
 .svc-explore-chevron {

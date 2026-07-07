@@ -486,18 +486,7 @@ export default function Pricing() {
         </div>
       </section>
 
-      {/* 6. CLOSING CTA */}
-      <section className="pr-cta-section">
-        <div className="pr-cta-card">
-          <div className="pr-cta-glow" />
-          <Gavel className="pr-cta-icon" />
-          <h2>Still deciding which plan fits?</h2>
-          <p>Talk to our team and we'll recommend the right plan for your firm's size and workflow.</p>
-          <button className="pr-cta-btn" onClick={() => navigate('/contact-us')}>
-            Talk to sales <ArrowUpRight size={18} />
-          </button>
-        </div>
-      </section>
+     
     </div>
   );
 }

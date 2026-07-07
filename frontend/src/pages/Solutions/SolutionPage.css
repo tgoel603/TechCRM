@@ -7,14 +7,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap');
 
 .sol-page {
-  --sol-ink: #180f2a;
-  --sol-paper: #faf8fc;
-  --sol-accent: #7125eb;
-  --sol-accent-deep: #4c0fc4;
-  --sol-soft: #f2ecfb;
-  --sol-muted: #72648b;
-  --sol-line: #ece4f6;
-  --sol-gold: #c9932f;
+  --sol-ink: #21194B;
+  --sol-paper: #F8F7FC;
+  --sol-accent: #4A2E80;
+  --sol-accent-deep: #291C55;
+  --sol-soft: #ECE8F6;
+  --sol-muted: #837A98;
+  --sol-line: #D8D2E8;
+  --sol-gold: #837A98;
 
   background: var(--sol-paper);
   overflow-x: hidden;

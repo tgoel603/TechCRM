@@ -2,7 +2,7 @@ import Hero from '../../components/Hero/Hero';
 import TrustedBy from '../../components/TrustedBy/TrustedBy';
 import Features from '../../components/Features/Features';
 import ProductShowcase from '../../components/ProductShowcase/ProductShowcase';
-import Stats from '../../components/Stats/Stats';
+import CTA from '../../components/CTA/CTA';
 import Testimonials from '../../components/Testimonials/Testimonials';
 import FAQ from '../../components/FAQ/FAQ';
 
@@ -24,11 +24,13 @@ export default function Home() {
 
         <ProductShowcase />
 
-        <Stats />
+        
 
         <Testimonials />
 
         <FAQ />
+        
+        <CTA />
 
         
 

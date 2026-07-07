@@ -41,11 +41,13 @@ const featuredPosts = blogData.filter((p) => p.featured);
 const trendingPosts = blogData.filter((p) => p.trendingTag);
 const latestArticles = blogData.filter((p) => p.latest);
 
+// Each Knowledge Hub card maps to a category so clicking it jumps
+// straight into the filtered set of related articles below.
 const knowledgeHub = [
-  { id: 'kh-1', icon: BookOpen, title: 'Legal Tech Glossary', desc: 'Plain-language definitions for 200+ legal-technology terms.', count: '200+ terms' },
-  { id: 'kh-2', icon: FolderCheck, title: 'Compliance Checklists', desc: 'Downloadable, jurisdiction-specific compliance frameworks.', count: '40+ guides' },
-  { id: 'kh-3', icon: TrendingUp, title: 'Industry Benchmarks', desc: 'Annual data on billing rates, case durations, and tech adoption.', count: '12 reports' },
-  { id: 'kh-4', icon: Users, title: 'Expert Roundtables', desc: 'Recorded sessions with practicing attorneys and CTOs.', count: '30+ sessions' },
+  { id: 'kh-1', icon: BookOpen, title: 'Legal Tech Glossary', desc: 'Plain-language definitions for 200+ legal-technology terms.', count: '200+ terms', category: 'AI & Legal' },
+  { id: 'kh-2', icon: FolderCheck, title: 'Compliance Checklists', desc: 'Downloadable, jurisdiction-specific compliance frameworks.', count: '40+ guides', category: 'Compliance' },
+  { id: 'kh-3', icon: TrendingUp, title: 'Industry Benchmarks', desc: 'Annual data on billing rates, case durations, and tech adoption.', count: '12 reports', category: 'Regulatory' },
+  { id: 'kh-4', icon: Users, title: 'Expert Roundtables', desc: 'Recorded sessions with practicing attorneys and CTOs.', count: '30+ sessions', category: 'Litigation' },
 ];
 
 const faqs = [
@@ -98,6 +100,14 @@ export default function Resources() {
 
   const handleCategoryClick = (name) => {
     setActiveCategory((prev) => (prev === name ? null : name));
+  };
+
+  // Knowledge Hub cards jump straight to their related articles: set the
+  // category filter and scroll up so the person sees results immediately.
+  const handleKnowledgeClick = (category) => {
+    setSearchQuery('');
+    setActiveCategory(category);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const clearFilters = () => {
@@ -448,11 +458,20 @@ export default function Resources() {
                   return (
                     <motion.div
                       key={item.id}
+                      role="button"
+                      tabIndex={0}
                       initial={{ opacity: 0, y: 24 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: i * 0.08 }}
                       className="res-knowledge-card"
+                      onClick={() => handleKnowledgeClick(item.category)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleKnowledgeClick(item.category);
+                        }
+                      }}
                     >
                       <div className="res-knowledge-icon">
                         <Icon size={24} strokeWidth={1.6} />
@@ -470,43 +489,7 @@ export default function Resources() {
             </div>
           </section>
 
-          {/* 8. FAQ SECTION */}
-          <section className="res-section res-faq-section">
-            <div className="res-container res-faq-container">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="res-section-header"
-              >
-                <span className="res-eyebrow">Need clarity?</span>
-                <h2 className="res-section-title">Frequently Asked Questions</h2>
-              </motion.div>
-
-              <div className="res-faq-list">
-                {faqs.map((faq, i) => (
-                  <motion.div
-                    key={faq.q}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: i * 0.06 }}
-                    className={`res-faq-item ${openFaq === i ? 'res-faq-open' : ''}`}
-                    onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
-                  >
-                    <div className="res-faq-question">
-                      <h4>{faq.q}</h4>
-                      <ChevronDown size={20} className="res-faq-chevron" />
-                    </div>
-                    <div className="res-faq-answer-wrap">
-                      <p className="res-faq-answer">{faq.a}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </section>
+        
 
           {/* 9. NEWSLETTER / PREMIUM CTA */}
           <section className="res-cta-section">

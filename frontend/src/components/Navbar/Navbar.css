@@ -12,7 +12,8 @@
 /* ---------- Announcement marquee bar ---------- */
 
 .announcement-bar {
-  background: linear-gradient(90deg, #180f2a, #491d8a, #1d0f2a);
+  /* Updated with #21194B, #4a2e80, and #291C55 */
+  background: linear-gradient(90deg, #21194B, #4a2e80, #291C55);
   overflow: hidden;
   white-space: nowrap;
   height: 34px;
@@ -57,7 +58,7 @@
 .icon-sparkle {
   width: 13px;
   height: 13px;
-  color: #a560fa;
+  color: #4a2e80; /* Updated to #4a2e80 */
   flex-shrink: 0;
 }
 
@@ -65,11 +66,11 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #b893fd;
+  color: #837A98; /* Updated to #837A98 */
   font-size: 0.78rem;
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: rgba(189, 147, 253, 0.4);
+  text-decoration-color: rgba(131, 122, 152, 0.4);
 }
 
 .arrow-icon {
@@ -86,8 +87,8 @@
 
 .main-nav {
   background: #ffffff;
-  border-bottom: 1px solid #eef2f7;
-  box-shadow: 0 1px 0 rgba(25, 15, 42, 0.02);
+  border-bottom: 1px solid #ece8f2; /* Updated matching soft border */
+  box-shadow: 0 1px 0 rgba(33, 25, 75, 0.02); /* Tinted with #21194B */
 }
 
 .nav-container {
@@ -115,7 +116,7 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: #6425eb;
+  background: #4a2e80; /* Updated to #4a2e80 */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -130,12 +131,12 @@
 .logo-text {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #1a0f2a;
+  color: #21194B; /* Updated to #21194B */
   letter-spacing: -0.01em;
 }
 
 .logo-accent {
-  color: #7125eb;
+  color: #4a2e80; /* Updated to #4a2e80 */
   font-weight: 600;
 }
 
@@ -155,7 +156,7 @@
   gap: 4px;
   padding: 8px 16px;
   border-radius: 8px;
-  color: #614769;
+  color: #837A98; /* Updated to #837A98 */
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
@@ -163,13 +164,13 @@
 }
 
 .nav-item:hover {
-  background: #f1f5f9;
-  color: #200f2a;
+  background: #f1ecf7; /* Soft palette backdrop */
+  color: #291C55; /* Updated to #291C55 */
 }
 
 .nav-item-active {
-  color: #7e25eb;
-  background: #eff6ff;
+  color: #4a2e80; /* Updated to #4a2e80 */
+  background: #f7f5fa;
 }
 
 .chevron {
@@ -188,7 +189,7 @@
 }
 
 .btn-signin {
-  background: #8b25eb;
+  background: #4a2e80; /* Updated to #4a2e80 */
   color: #ffffff;
   font-size: 0.88rem;
   font-weight: 700;
@@ -196,13 +197,13 @@
   border-radius: 999px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 6px 16px -4px rgba(126, 37, 235, 0.4);
+  box-shadow: 0 6px 16px -4px rgba(74, 46, 128, 0.4); /* Updated shadow */
   transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-signin:hover {
-  background: #681dd8;
-  box-shadow: 0 8px 20px -4px rgba(119, 37, 235, 0.5);
+  background: #291C55; /* Updated to #291C55 */
+  box-shadow: 0 8px 20px -4px rgba(41, 28, 85, 0.5);
 }
 
 .desktop-only-btn {
@@ -214,7 +215,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #1e0f2a;
+  color: #21194B; /* Updated to #21194B */
   padding: 4px;
 }
 
@@ -228,8 +229,8 @@
 .mobile-drawer-slate {
   display: none;
   background: #ffffff;
-  border-bottom: 1px solid #f1eef7;
-  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid #ece8f2;
+  box-shadow: 0 12px 24px -8px rgba(33, 25, 75, 0.08);
 }
 
 .drawer-links-stack {
@@ -244,8 +245,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 13px 4px;
-  border-bottom: 1px solid #f1f5f9;
-  color: #170f2a;
+  border-bottom: 1px solid #ece8f2;
+  color: #21194B; /* Updated to #21194B */
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
@@ -254,7 +255,7 @@
 .drawer-chevron {
   width: 16px;
   height: 16px;
-  color: #a694b8;
+  color: #837A98; /* Updated to #837A98 */
 }
 
 .drawer-action-row {
@@ -265,7 +266,7 @@
 }
 
 .btn-drawer-signin {
-  background: #6e25eb;
+  background: #4a2e80; /* Updated to #4a2e80 */
   color: #ffffff;
   font-weight: 700;
   font-size: 0.92rem;
@@ -276,13 +277,13 @@
 }
 
 .btn-drawer-admin {
-  background: #f1f5f9;
-  color: #1a0f2a;
+  background: #f7f5fa;
+  color: #21194B; /* Updated to #21194B */
   font-weight: 700;
   font-size: 0.92rem;
   padding: 13px 0;
   border-radius: 0.85rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #ece8f2;
   cursor: pointer;
 }
 
@@ -305,13 +306,14 @@
     display: block;
   }
 }
-.logo-group{
-  display:flex;
-  align-items:center;
-  text-decoration:none;
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
 }
 
-.navbar-logo{
+.navbar-logo {
   height:120px;
   width:auto;
   object-fit:contain;
@@ -320,18 +322,16 @@
   transition:all .3s ease;
 }
 
-.navbar-logo:hover{
-  filter:drop-shadow(
-    0 12px 25px rgba(141, 47, 255, 0.18)
+.navbar-logo:hover {
+  filter: drop-shadow(
+    0 12px 25px rgba(74, 46, 128, 0.18) /* Updated to #4a2e80 */
   );
 }
 
-@media(max-width:768px){
-
-  .navbar-logo{
+@media(max-width:768px) {
+  .navbar-logo {
     height:52px;
   }
-
 }
 
 /* ---------- Solutions Dropdown (desktop) ---------- */
@@ -351,8 +351,8 @@
   min-width: 240px;
   background: #ffffff;
   border-radius: 12px;
-  border: 1px solid #eef2f7;
-  box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.14);
+  border: 1px solid #ece8f2;
+  box-shadow: 0 16px 32px -8px rgba(33, 25, 75, 0.14);
   padding: 8px;
   display: flex;
   flex-direction: column;
@@ -363,7 +363,7 @@
 .solutions-dropdown-item {
   padding: 10px 14px;
   border-radius: 8px;
-  color: #33253f;
+  color: #493877; /* Updated to #493877 */
   font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;
@@ -371,14 +371,14 @@
 }
 
 .solutions-dropdown-item:hover {
-  background: #f3ecff;
-  color: #7e25eb;
+  background: #f1ecf7;
+  color: #4a2e80; /* Updated to #4a2e80 */
 }
 
 /* ---------- Mobile drawer accordion ---------- */
 
 .drawer-accordion {
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid #ece8f2;
 }
 
 .drawer-accordion-head {
@@ -412,12 +412,12 @@
 
 .drawer-submenu-item {
   padding: 10px 4px;
-  color: #614769;
+  color: #837A98; /* Updated to #837A98 */
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
 }
 
 .drawer-submenu-item:hover {
-  color: #7e25eb;
+  color: #4a2e80; /* Updated to #4a2e80 */
 }

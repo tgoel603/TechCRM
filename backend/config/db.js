@@ -1,32 +1,29 @@
- const { Sequelize } = require("sequelize");
-require("dotenv").config();
+const mysql = require("mysql2");
 
-const sequelize = new Sequelize(
-  process.env.DB_NAME,
-  process.env.DB_USER,
-  process.env.DB_PASSWORD,
-  {
-    host: process.env.DB_HOST,
-    port: process.env.DB_PORT || 3307,
-    dialect: "mysql",
-    logging: false,
-    pool: {
-      max: 5,
-      min: 0,
-      acquire: 30000,
-      idle: 10000,
-    },
-  }
-);
+const db = mysql.createConnection({
 
-const connectDB = async () => {
-  try {
-    await sequelize.authenticate();
-    console.log("✅ MySQL Connected Successfully!");
-  } catch (error) {
-    console.error("❌ MySQL Connection Failed:", error);
-    process.exit(1);
-  }
-};
+host:"localhost",
 
-module.exports = { sequelize, connectDB };
+user:"root",
+
+password:"",
+
+database:"techcrm"
+
+});
+
+db.connect((err)=>{
+
+if(err){
+
+console.log(err);
+
+}else{
+
+console.log("MySQL Connected");
+
+}
+
+});
+
+module.exports=db;

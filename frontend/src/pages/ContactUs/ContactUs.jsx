@@ -2,8 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Mail, Phone, Clock, Send, CheckCircle2, ArrowUpRight, ChevronDown,
-  MessageCircle, CalendarDays, Bot, Building2, X, User, Sparkles
+  MessageCircle, CalendarDays, Bot, Building2, X, User, Sparkles, Loader2
 } from 'lucide-react';
+
+import API from "../../api/api";
+import toast from "react-hot-toast";
 import './ContactUs.css';
 
 /* ---------- Friendly, keyword-based assistant replies ---------- */
@@ -34,7 +37,21 @@ function getAssistantReply(userText) {
 }
 
 export default function ContactUs() {
+  /* ---------- Form State ---------- */
+  const [contactForm, setContactForm] = useState({
+    full_name: "",
+    email: "",
+    phone: "",
+    company: "",
+    subject: "",
+    message: "",
+  });
+
+  /* ---------- Loading and Status States ---------- */
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
+
   const [activeFaq, setActiveFaq] = useState(null);
   const [localTime, setLocalTime] = useState('');
   const [isOnline, setIsOnline] = useState(true);
@@ -58,14 +75,12 @@ export default function ContactUs() {
 
   const todayStr = new Date().toISOString().split('T')[0];
 
-  // TODO: replace with your real WhatsApp Business number (country code + number, no + or spaces)
-  const whatsappNumber = '918005553020';
+  const whatsappNumber = '918810277348';
   const whatsappMessage = encodeURIComponent("Hi ASL LegalTech CRM team, I'd like to know more about your platform.");
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
-  // TODO: replace with your real support email & phone number
-  const supportEmail = 'support@asllegaltech.com';
-  const supportPhone = '+91 80055 53020';
+  const supportEmail = 'contact@appsitelabs.com';
+  const supportPhone = '+91 8810277348';
 
   // Live IST clock + business-hours online status (9 AM – 8 PM IST)
   useEffect(() => {
@@ -93,6 +108,45 @@ export default function ContactUs() {
     }
   }, [chatMessages, isTyping, chatOpen]);
 
+  /* ---------- Event Handlers ---------- */
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setContactForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      setLoading(true);
+      const res = await API.post("/contact", {
+        ...contactForm,
+        form_type: "contact"
+      });
+      toast.success(res.data.message);
+      setFormSubmitted(true);
+      setContactForm({
+        full_name: "",
+        email: "",
+        phone: "",
+        company: "",
+        subject: "",
+        message: "",
+      });
+    }
+    catch (err) {
+      toast.error(
+        err.response?.data?.message ||
+        "Something went wrong."
+      );
+    }
+    finally {
+      setLoading(false);
+    }
+  };
+
   const closeDemoModal = () => {
     setDemoOpen(false);
     setTimeout(() => {
@@ -101,7 +155,6 @@ export default function ContactUs() {
     }, 400);
   };
 
-  // Escape key closes whichever popup is open
   useEffect(() => {
     const handleEsc = (e) => {
       if (e.key !== 'Escape') return;
@@ -110,7 +163,6 @@ export default function ContactUs() {
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [demoOpen]);
 
   const handleSendChat = (e) => {
@@ -131,10 +183,28 @@ export default function ContactUs() {
     setDemoForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleDemoSubmit = (e) => {
-    e.preventDefault();
-    setDemoSubmitted(true);
-  };
+  const handleDemoSubmit = async (e) => {
+   e.preventDefault();
+
+   try{
+      setDemoLoading(true);
+
+      const res = await API.post("/demo-booking",demoForm);
+
+      toast.success(res.data.message);
+
+      setDemoSubmitted(true);
+
+   }catch(err){
+
+      toast.error(err.response?.data?.message || "Something went wrong")
+
+   }finally{
+
+      setDemoLoading(false)
+
+   }
+}
 
   const scrollToForm = (e) => {
     e.preventDefault();
@@ -163,7 +233,7 @@ export default function ContactUs() {
   return (
     <div className="premium-contact-canvas">
 
-      {/* ── HERO — unchanged ── */}
+      {/* Hero Section */}
       <section className="contact-hero-banner">
         <div className="contact-hero-bg-overlay" />
         <div className="contact-hero-bg-grid" />
@@ -184,7 +254,7 @@ export default function ContactUs() {
         </div>
       </section>
 
-      {/* ── QUICK CONNECT: Live Chat / Book a Demo (featured) / WhatsApp ── */}
+      {/* Quick Connect Grid */}
       <section className="qc-section">
         <div className="premium-about-container">
           <motion.div
@@ -227,7 +297,7 @@ export default function ContactUs() {
               <span className="qc-arrow"><ArrowUpRight size={16} /></span>
             </motion.button>
 
-            {/* Book a Demo Card — featured, placed in the middle */}
+            {/* Book a Demo Card */}
             <motion.button
               type="button"
               className="qc-card qc-card-featured"
@@ -253,7 +323,7 @@ export default function ContactUs() {
               <span className="qc-arrow"><ArrowUpRight size={16} /></span>
             </motion.button>
 
-            {/* WhatsApp Card — real, functional link */}
+            {/* WhatsApp Card */}
             <motion.a
               href={whatsappLink}
               target="_blank"
@@ -280,55 +350,115 @@ export default function ContactUs() {
         </div>
       </section>
 
-      {/* ── WORKSPACE: Form + Sidebar ── */}
+      {/* Main Workspace Frame (Form + Meta Sidebar) */}
       <section className="contact-workspace-split-section" id="send-message">
         <div className="premium-about-container">
           <div className="contact-premium-asymmetric-layout-grid">
 
-            {/* Form Card */}
+            {/* Form Box */}
             <div className="contact-form-card">
               <h3>Send Us a Message</h3>
               <p>Fill in your details below and our team will get back to you shortly.</p>
 
               {!formSubmitted ? (
                 <form
-                  onSubmit={(e) => { e.preventDefault(); setFormSubmitted(true); }}
+                  onSubmit={handleContactSubmit}
                   className="contact-large-form-stack"
                 >
                   <div className="form-large-input-dual-row">
                     <div className="form-individual-input-cell">
                       <label className="premium-form-field-label">Full Name</label>
-                      <input type="text" required placeholder="e.g. Ravi Sharma" className="premium-form-input-element" />
+                      <input 
+                        type="text" 
+                        name="full_name"
+                        value={contactForm.full_name}
+                        onChange={handleChange}
+                        required 
+                        placeholder="e.g. Ravi Sharma" 
+                        className="premium-form-input-element" 
+                      />
                     </div>
                     <div className="form-individual-input-cell">
                       <label className="premium-form-field-label">Work Email</label>
-                      <input type="email" required placeholder="you@lawfirm.com" className="premium-form-input-element" />
+                      <input 
+                        type="email" 
+                        name="email"
+                        value={contactForm.email}
+                        onChange={handleChange}
+                        required 
+                        placeholder="you@lawfirm.com" 
+                        className="premium-form-input-element" 
+                      />
                     </div>
                   </div>
 
                   <div className="form-large-input-dual-row">
                     <div className="form-individual-input-cell">
                       <label className="premium-form-field-label">Phone Number</label>
-                      <input type="tel" placeholder="+91 98765 43210" className="premium-form-input-element" />
+                      <input 
+                        type="tel" 
+                        name="phone"
+                        value={contactForm.phone}
+                        onChange={handleChange}
+                        placeholder="+91 98765 43210" 
+                        className="premium-form-input-element" 
+                      />
                     </div>
                     <div className="form-individual-input-cell">
                       <label className="premium-form-field-label">Organisation / Firm Name (Optional)</label>
-                      <input type="text" placeholder="e.g. Sharma & Associates" className="premium-form-input-element" />
+                      <input 
+                        type="text" 
+                        name="company"
+                        value={contactForm.company}
+                        onChange={handleChange}
+                        placeholder="e.g. Sharma & Associates" 
+                        className="premium-form-input-element" 
+                      />
                     </div>
                   </div>
 
                   <div className="form-individual-input-cell">
                     <label className="premium-form-field-label">Subject</label>
-                    <input type="text" required placeholder="How can we help?" className="premium-form-input-element" />
+                    <input 
+                      type="text" 
+                      name="subject"
+                      value={contactForm.subject}
+                      onChange={handleChange}
+                      required 
+                      placeholder="How can we help?" 
+                      className="premium-form-input-element" 
+                    />
                   </div>
 
                   <div className="form-individual-input-cell">
                     <label className="premium-form-field-label">Message</label>
-                    <textarea required rows={6} placeholder="Tell us a bit about your practice and what you're looking for..." className="premium-form-textarea-element" />
+                    <textarea 
+                      name="message"
+                      value={contactForm.message}
+                      onChange={handleChange}
+                      required 
+                      rows={6} 
+                      placeholder="Tell us a bit about your practice and what you're looking for..." 
+                      className="premium-form-textarea-element" 
+                    />
                   </div>
 
-                  <button type="submit" className="premium-form-dispatch-btn-trigger-vibrant">
-                    Send Message <Send size={16} />
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="premium-form-dispatch-btn-trigger-vibrant"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 size={18} className="spin"/>
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send Message
+                        <Send size={18}/>
+                      </>
+                    )}
                   </button>
                 </form>
               ) : (
@@ -368,7 +498,7 @@ export default function ContactUs() {
                 <p className="card-value">{supportPhone}</p>
               </motion.div>
 
-              {/* Support availability — replaces old "Node Status" card */}
+              {/* Support availability */}
               <motion.div
                 className="availability-card"
                 initial={{ opacity: 0, y: 16 }}
@@ -398,7 +528,7 @@ export default function ContactUs() {
         </div>
       </section>
 
-      {/* ── FAQ ── */}
+      {/* FAQ Accordion */}
       <section className="faq-section-light">
         <div className="premium-about-container">
           <div className="faq-grid">
@@ -445,7 +575,7 @@ export default function ContactUs() {
         </div>
       </section>
 
-      {/* ── FLOATING QUICK-ACCESS BUTTONS ── */}
+      {/* Floating Action Buttons */}
       {!chatOpen && !demoOpen && (
         <div className="floating-stack">
           <motion.a
@@ -474,7 +604,7 @@ export default function ContactUs() {
         </div>
       )}
 
-      {/* ── LIVE CHAT PANEL ── */}
+      {/* Live Chat Drawer */}
       <AnimatePresence>
         {chatOpen && (
           <motion.div
@@ -534,7 +664,7 @@ export default function ContactUs() {
         )}
       </AnimatePresence>
 
-      {/* ── DEMO BOOKING MODAL — always perfectly centered on screen ── */}
+      {/* Demo Booking Modal Sheet */}
       <AnimatePresence>
         {demoOpen && (
           <motion.div
@@ -628,9 +758,23 @@ export default function ContactUs() {
                       </div>
                     </div>
 
-                    <button type="submit" className="demo-submit-btn">
-                      Confirm Booking <ArrowUpRight size={16} />
-                    </button>
+                    <button
+  type="submit"
+  className="demo-submit-btn"
+  disabled={demoLoading}
+>
+  {demoLoading ? (
+    <>
+      <Loader2 size={18} className="spin" />
+      Booking...
+    </>
+  ) : (
+    <>
+      Confirm Booking
+      <ArrowUpRight size={16}/>
+    </>
+  )}
+</button>
                   </form>
                 </React.Fragment>
               ) : (

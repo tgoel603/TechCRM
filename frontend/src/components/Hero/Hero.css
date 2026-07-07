@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HERO SECTION — LegalTech CRM | Purple Theme
+   HERO SECTION — LegalTech CRM | Updated Purple Palette
    ========================================================================== */
 
 .hero-section {
@@ -21,14 +21,14 @@
 .tech-bg-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(20,5,40,.82), rgba(55,15,110,.70), rgba(10,5,25,.80));
+  background: linear-gradient(135deg, rgba(61, 57, 80, 0.85), rgba(41,28,85,.75), rgba(74,46,128,.80));
   z-index: 1;
 }
 
 .radial-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(168,85,247,.06), rgba(15,10,30,.55));
+  background: radial-gradient(circle at center, rgba(74,46,128,.12), rgba(21,17,43,.65));
   pointer-events: none;
   z-index: 2;
 }
@@ -38,8 +38,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(168,85,247,.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168,85,247,.09) 1px, transparent 1px);
+    linear-gradient(rgba(73,56,119,.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73,56,119,.15) 1px, transparent 1px);
   background-size: 52px 52px;
   z-index: 2;
   pointer-events: none;
@@ -56,13 +56,13 @@
 
 .hero-glow--tl {
   width: 520px; height: 520px;
-  background: radial-gradient(circle, rgba(124,58,237,.28) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(74,46,128,.35) 0%, transparent 70%);
   top: -180px; left: -180px;
 }
 
 .hero-glow--br {
   width: 420px; height: 420px;
-  background: radial-gradient(circle, rgba(168,85,247,.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(73,56,119,.25) 0%, transparent 70%);
   bottom: -120px; right: -100px;
 }
 
@@ -81,9 +81,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(168,85,247,.15);
-  border: 1px solid rgba(168,85,247,.35);
-  color: #d8b4fe;
+  background: rgba(74,46,128,.25);
+  border: 1px solid rgba(73,56,119,.5);
+  color: #e2dbf0;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -95,8 +95,8 @@
 .hero-badge-dot {
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: #a855f7;
-  box-shadow: 0 0 8px #a855f7;
+  background: #4a2e80;
+  box-shadow: 0 0 8px #4a2e80;
   animation: heroPulse 2s ease-in-out infinite;
 }
 
@@ -121,7 +121,7 @@
 
 .title-italic-accent {
   font-weight: 400;
-  color: #a855f7;
+  color: #837A98;
   font-size: 42px;
 }
 
@@ -129,7 +129,7 @@
 @media (min-width: 1024px) { .title-italic-accent { font-size: 84px; } }
 
 .hero-title-gradient {
-  background: linear-gradient(90deg, #c4b5fd, #a855f7, #7c3aed);
+  background: linear-gradient(90deg, #837A98, #d7d2e0, #a39eb1);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -181,7 +181,7 @@
   justify-content: center;
   gap: 9px;
   width: 100%;
-  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  background: linear-gradient(135deg, #4a2e80, #291C55);
   color: #ffffff;
   font-weight: 700;
   padding: 15px 32px;
@@ -190,7 +190,7 @@
   cursor: pointer;
   font-size: 15px;
   transition: all 0.3s ease;
-  box-shadow: 0 12px 30px -6px rgba(124,58,237,.5);
+  box-shadow: 0 12px 30px -6px rgba(41,28,85,.5);
   overflow: hidden;
 }
 
@@ -200,7 +200,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  background: linear-gradient(135deg, #493877, #21194B);
   opacity: 0;
   transition: opacity 0.3s ease;
   border-radius: inherit;
@@ -209,7 +209,7 @@
 .btn-primary-pill:hover::before { opacity: 1; }
 .btn-primary-pill:hover {
   transform: translateY(-3px);
-  box-shadow: 0 20px 40px -6px rgba(124,58,237,.65);
+  box-shadow: 0 20px 40px -6px rgba(41,28,85,.65);
 }
 
 .btn-primary-pill:active { transform: translateY(-1px); }
@@ -295,7 +295,7 @@
 .trust-avatar {
   width: 30px; height: 30px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  background: linear-gradient(135deg, #4a2e80, #493877);
   border: 2px solid rgba(255,255,255,.3);
   display: flex;
   align-items: center;
@@ -315,7 +315,7 @@
 }
 
 .trust-text strong {
-  color: #d8b4fe;
+  color: #e2dbf0;
   font-weight: 800;
 }
 
@@ -340,7 +340,7 @@
 .premium-metric-card {
   background: rgba(255,255,255,.88);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(124,58,237,.15);
+  border: 1px solid rgba(74,46,128,.15);
   border-radius: 18px;
   padding: 20px 22px;
   text-align: left;
@@ -348,14 +348,14 @@
   flex-direction: column;
   justify-content: space-between;
   min-height: 200px;
-  box-shadow: 0 10px 30px -10px rgba(91,33,182,.08);
+  box-shadow: 0 10px 30px -10px rgba(41,28,85,.08);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .premium-metric-card:hover {
-  border-color: rgba(124,58,237,.4);
+  border-color: rgba(74,46,128,.4);
   background: #ffffff;
-  box-shadow: 0 24px 50px -12px rgba(91,33,182,.18);
+  box-shadow: 0 24px 50px -12px rgba(41,28,85,.18);
 }
 
 .metric-card-header {
@@ -366,7 +366,7 @@
 
 .metric-icon-box {
   width: 38px; height: 38px;
-  background: #f5f3ff;
+  background: #f4f2f8;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -375,7 +375,7 @@
 }
 
 .premium-metric-card:hover .metric-icon-box {
-  background: rgba(124,58,237,.1);
+  background: rgba(74,46,128,.1);
 }
 
 .metric-icon-element { width: 18px; height: 18px; }
@@ -383,14 +383,14 @@
 .live-pulse-tag {
   font-size: 10px;
   font-weight: 700;
-  color: #6b5b8a;
+  color: #493877;
   display: flex;
   align-items: center;
   gap: 5px;
-  background: #f5f3ff;
+  background: #f4f2f8;
   padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(124,58,237,.12);
+  border: 1px solid rgba(74,46,128,.12);
 }
 
 .pulse-dot {
@@ -410,7 +410,7 @@
 .metric-large-value {
   font-size: 34px;
   font-weight: 900;
-  color: #1e0a3c;
+  color: #21194B;
   letter-spacing: -0.03em;
   line-height: 1;
 }
@@ -426,13 +426,13 @@
 .metric-card-title {
   font-size: 14px;
   font-weight: 800;
-  color: #1e0a3c;
+  color: #21194B;
   letter-spacing: -0.01em;
 }
 
 .metric-card-desc {
   font-size: 12.5px;
-  color: #64748b;
+  color: #837A98;
   line-height: 1.5;
   margin-top: 3px;
   font-weight: 500;
